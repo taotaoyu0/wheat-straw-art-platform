@@ -202,6 +202,22 @@ public/js/assistant.js        AI 客服交互：发消息、实拍参考图、�
 test/smoke.test.mjs           node:test 冒烟测试（27 项）
 ```
 
+## 部署到 Vercel
+
+仓库自带 `vercel.json` 与 `api/index.js`，可以直接被 Vercel 当作 Serverless Function 运行：
+
+* `api/index.js` 只导出 Express app；`server.js` 里的 `app.listen()` 只在直接执行时触发，被 require 时不会监听端口。
+* `vercel.json` 用 `functions.includeFiles` 把 `views/`、`src/`、`public/` 打进入函数包——EJS 模板、语言字典，以及 `src/images.js` 运行时扫描作品目录都依赖这些文件。
+* 路由先 `handle: filesystem`（静态资源），未命中再兜底到 `/api`；即使静态未命中，Express 的 `express.static` 也会从函数包内 `public/` 返回。
+
+在 Vercel 控制台 Import 这个仓库即可，Framework Preset 选 **Other**，无需设置 Build Command 或 Output Directory。也可以本地先验证入口：
+
+```bash
+node -e "require('./api/index.js').listen(3000)"
+```
+
+Serverless 注意事项：实例无状态，订单只存在内存（换实例即丢）；`public/` 在函数内只读；演示足够，正式运营需换数据库与对象存储。
+
 ## 演示数据声明
 
 物流轨迹、汇率、关税与报价数值均为**示例数据**，用于说明产品形态与交互闭环；
