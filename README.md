@@ -1,5 +1,7 @@
 # 麦秆画跨境定制平台 / Wheat Straw Art Cross-border Platform
 
+[![CI](https://github.com/taotaoyu0/wheat-straw-art-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/taotaoyu0/wheat-straw-art-platform/actions/workflows/ci.yml)
+
 面向海外买家的麦秆画（麦秸画）跨境定制平台演示：讲清**背景**、**创新**、**价值**，并提供可交互的
 **参数化定制询价**、**物流查询服务**，以及一个**会找图的 AI 定制顾问**（说一句话就返回一张同类实拍参考
 概念图 + 参考报价）。全站支持 **6 种语言切换**（简体中文 / English / Français / Español / 日本語 / 한국어），
@@ -16,7 +18,9 @@ AI 顾问是本地规则引擎 + 参数化 SVG 渲染，**不调用外部大模�
 ```bash
 npm install
 npm start            # http://localhost:3000  (PORT 可覆盖，端口被占用时自动顺延)
-npm test             # 27 项冒烟测试（i18n / 报价 / 物流 / AI 顾问 / 实拍图 / HTTP 渲染）
+npm test             # 27 项领域/API 测试（i18n / 报价 / 物流 / AI 顾问 / 实拍图 / HTTP）
+npm run test:e2e     # 12 条浏览器流程（首次先 npx playwright install chromium）
+npm run test:all     # 上面两层一起跑
 ```
 
 访问 `/` 会按 `Cookie(wsa_locale)` → `Accept-Language` → `zh-CN` 的顺序决定语言并跳转。
@@ -199,7 +203,47 @@ public/css/style.css          深色轮播背景 + 麦秆色系 + 顶栏对话�
 public/images/works/          8 张实拍图 + credits.json（署名与许可）
 public/js/app.js              渐进增强：实时报价预览、编号复制
 public/js/assistant.js        AI 客服交互：发消息、实拍参考图、报价卡、快捷问法、点外关闭
-test/smoke.test.mjs           node:test 冒烟测试（27 项）
+test/smoke.test.mjs           node:test 领域/API 测试（27 项）
+test/e2e/*.spec.mjs           Playwright 浏览器流程（12 条：语言/询价/物流/AI/画廊）
+test/remote-smoke.mjs         线上冒烟脚本（BASE_URL 可指向任意部署）
+playwright.config.mjs         浏览器测试配置（自动拉起服务、失败留 trace）
+.github/workflows/            CI（push/PR）与线上定时冒烟
+```
+
+## 自动化测试流程
+
+三层，覆盖「逻辑 → 真浏览器 → 线上」，本地一条命令、CI 全自动：
+
+| 层 | 工具 | 覆盖 | 命令 |
+| --- | --- | --- | --- |
+| 领域与 API | `node:test` | i18n 键树、报价模型、物流合成、AI 顾问、HTTP 渲染（27 项） | `npm test` |
+| 浏览器流程 | Playwright | 语言切换、询价下单、物流查询、AI 对话、作品图加载（12 条） | `npm run test:e2e` |
+| 线上冒烟 | 原生 `fetch` | 6 语言页面、静态资源、AI 接口（每 6 小时 + 手动） | `BASE_URL=… npm run test:prod` |
+
+模拟的用户路径（每条都启动真实 Express 服务、用真实浏览器点击）：
+
+* `/zh-CN` → 语言菜单切到 `ja`：断言 URL、`<html lang>`、日文标题与导航；
+* `/zh-CN/custom` 填 60×90 并提交 → `/order/WSA-…`：断言合计、国际运费、作品编号，再点进物流页；
+* `/en/track?no=WSA-2026-8842`：断言 8 个节点、HS 编码、温湿度曲线；`WSA-2026-1007` 断言清关保留；
+* 顶栏 AI 客服：中文/日文提问 → 断言返回实拍图 `/images/works/*.jpg` 与报价卡，点外关闭、再打开；
+* `/ko/works`：8 张图全部 `naturalWidth > 0`、无占位角标；390px 视口下 AI 面板不溢出。
+
+CI（`.github/workflows/ci.yml`）：push / PR 触发两个 job——`Domain & API`（`npm ci` → `npm test`）与
+`Browser flows`（`npm ci` → `npx playwright install --with-deps chromium` → `npx playwright test`），
+失败时上传 `playwright-report/`、`test-results/` 与 trace，可直接用 `npx playwright show-trace` 回放。
+
+线上监控（`.github/workflows/prod-smoke.yml`）：每 6 小时与手动触发，`BASE_URL` 指向 Vercel 生产域名，
+页面或 AI 接口挂了就变红。
+
+本地跑浏览器流程：
+
+```bash
+npx playwright install chromium      # 首次，约 150 MB
+npm run test:e2e
+
+# 不想下载浏览器、直接用本机 Chrome：
+# macOS/Linux: PW_CHANNEL=chrome npm run test:e2e
+# Windows PowerShell: $env:PW_CHANNEL='chrome'; npm run test:e2e
 ```
 
 ## 部署到 Vercel

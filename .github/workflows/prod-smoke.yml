@@ -1,0 +1,19 @@
+name: Production smoke
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    name: Probe the live deployment
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node test/remote-smoke.mjs
+        env:
+          BASE_URL: https://wheat-straw-art-platform.vercel.app
