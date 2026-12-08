@@ -232,6 +232,12 @@ CI（`.github/workflows/ci.yml`）：push / PR 触发两个 job——`Domain & A
 `Browser flows`（`npm ci` → `npx playwright install --with-deps chromium` → `npx playwright test`），
 失败时上传 `playwright-report/`、`test-results/` 与 trace，可直接用 `npx playwright show-trace` 回放。
 
+浏览器报告会自动发布到 GitHub Pages，不需要登录也能看：
+
+**https://taotaoyu0.github.io/wheat-straw-art-platform/**
+
+每次 `main` 上的 CI 跑完更新；即使用例失败也会发布，点开就能看到失败截图与 trace。
+
 线上监控（`.github/workflows/prod-smoke.yml`）：每 6 小时与手动触发，`BASE_URL` 指向 Vercel 生产域名，
 页面或 AI 接口挂了就变红。
 
