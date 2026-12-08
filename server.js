@@ -1,0 +1,311 @@
+const path = require('path');
+const express = require('express');
+
+const i18n = require('./src/i18n');
+const { strawPanel, sparkline } = require('./src/art');
+const images = require('./src/images');
+const works = require('./src/data/works.json');
+const countryData = require('./src/data/countries.json');
+const pricing = require('./src/services/pricing');
+const logistics = require('./src/services/logistics');
+const orderService = require('./src/services/orders');
+const assistant = require('./src/services/assistant');
+
+const LOCALE_COOKIE = 'wsa_locale';
+const app = express();
+
+app.disable('x-powered-by');
+app.set('view engine', 'ejs');
+app.set('views', path.join(__dirname, 'views'));
+app.use(express.json({ limit: '32kb' }));
+app.use(express.urlencoded({ extended: false }));
+app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1h' }));
+
+// The generated straw panel is static per work, but the photo lookup re-runs on every request so
+// dropping a file into public/images/works shows up without restarting the server.
+const baseWorks = works.map((work) => ({ ...work, art: strawPanel(work.id, { alt: work.id, motif: work.motif }) }));
+const galleryWorks = () => baseWorks.map((work) => ({ ...work, artInfo: images.resolveArt(work) }));
+
+// The archive page is a 3-column CSS masonry; with unbreakable cards the browser can leave a tall
+// hole under one column. This order was measured to keep the columns level at 1440/1024/860 px.
+const GALLERY_ORDER = ['scroll', 'harvest', 'exhibition', 'lingtai', 'baili', 'qingming', 'wushan', 'peacock'];
+function orderedGallery() {
+  const list = galleryWorks();
+  const byId = new Map(list.map((work) => [work.id, work]));
+  const head = GALLERY_ORDER.map((id) => byId.get(id)).filter(Boolean);
+  const tail = list.filter((work) => !GALLERY_ORDER.includes(work.id));
+  return head.concat(tail);
+}
+
+function readBody(req) {
+  return { ...req.query, ...req.body };
+}
+
+function parseQuoteInput(source) {
+  return {
+    width: source.width,
+    height: source.height,
+    grade: String(source.grade || '').toUpperCase(),
+    theme: String(source.theme || '').toLowerCase(),
+    framing: String(source.framing || '').toLowerCase(),
+    quantity: source.quantity,
+    country: String(source.country || '').toUpperCase(),
+    rush: source.rush === true || String(source.rush || '').toLowerCase() === 'true' || source.rush === 'on',
+    notes: source.notes,
+  };
+}
+
+function resolveLocale(segment) {
+  if (!segment) return null;
+  const wanted = segment.toLowerCase();
+  return (
+    i18n.SUPPORTED.find((code) => code.toLowerCase() === wanted) ||
+    i18n.SUPPORTED.find((code) => code.toLowerCase().split('-')[0] === wanted.split('-')[0]) ||
+    null
+  );
+}
+
+// Locale-prefixed routing (/en/track, /zh-CN/…). The prefix is stripped so the route table below
+// stays locale-free; an unknown prefix simply does not match any route and ends up on the 404 page.
+app.use((req, res, next) => {
+  const [head, ...rest] = req.path.split('/').filter(Boolean);
+  const locale = resolveLocale(head);
+  req.hasLocale = Boolean(locale);
+  res.locals.lang = locale || i18n.DEFAULT_LOCALE;
+  res.locals.basePath = `/${rest.join('/')}`.replace(/\/$/, '') || '/';
+  res.locals.query = req.query;
+  if (locale) {
+    res.locals.L = i18n.dictionary(locale);
+    res.locals.localeTag = res.locals.L.meta.localeTag;
+    res.locals.t = (key, vars) => i18n.translate(locale, key, vars);
+    res.locals.money = (amountCny, currency) => i18n.formatMoney(amountCny, currency || res.locals.L.meta.currencyPrimary, locale);
+    res.locals.cny = (amount) => i18n.formatMoney(amount, 'CNY', locale);
+    res.locals.formatDate = (value) => i18n.formatDate(value, locale);
+    res.locals.formatDateTime = (value) => i18n.formatDateTime(value, locale);
+    res.locals.formatNumber = (value, options) => i18n.formatNumber(value, locale, options);
+    res.locals.countryName = (country) => i18n.countryName(country, locale);
+    res.cookie(LOCALE_COOKIE, locale, { maxAge: 365 * 24 * 3600 * 1000, sameSite: 'lax' });
+
+    const searchIndex = req.originalUrl.indexOf('?');
+    req.url = `${res.locals.basePath}${searchIndex >= 0 ? req.originalUrl.slice(searchIndex) : ''}`;
+  }
+  return next();
+});
+
+// Locals that do not depend on a locale being present in the URL, so the 404 page can render too.
+app.use((req, res, next) => {
+  if (!res.locals.L) {
+    const fromCookie = (req.headers.cookie || '').match(new RegExp(`${LOCALE_COOKIE}=([^;]+)`));
+    const candidate = fromCookie ? decodeURIComponent(fromCookie[1]) : null;
+    const fallback = resolveLocale(candidate) || i18n.detectLocale(req.headers['accept-language']);
+    res.locals.lang = fallback;
+    res.locals.L = i18n.dictionary(fallback);
+    res.locals.localeTag = res.locals.L.meta.localeTag;
+    res.locals.t = (key, vars) => i18n.translate(fallback, key, vars);
+    res.locals.formatDate = (value) => i18n.formatDate(value, fallback);
+  }
+  res.locals.locales = i18n.SUPPORTED.map((code) => ({ code, name: i18n.dictionary(code).meta.localeName }));
+  res.locals.langLink = (code) => {
+    const search = new URLSearchParams(req.query).toString();
+    return `/${code}${res.locals.basePath || '/'}${search ? `?${search}` : ''}`.replace(/\/$/, '') || `/${code}`;
+  };
+  res.locals.countries = pricing.listCountries();
+  res.locals.demoNumbers = logistics.demoNumbers;
+  res.locals.sparkline = sparkline;
+  // Backdrop slideshow: the archive photos themselves, slowly cross-faded behind a dark veil.
+  res.locals.backdrops = galleryWorks()
+    .slice(0, 6)
+    .map((work) => work.artInfo.src);
+  return next();
+});
+
+app.get('/', (req, res) => {
+  if (req.hasLocale) {
+    const preview = logistics.track('WSA-2026-8842', res.locals.lang).shipment;
+    const previewSteps = preview.timeline
+      .slice(0, 6)
+      .map((event) => [event.key, event.at, event.done ? (event.current ? 'is-current' : 'is-done') : 'is-pending']);
+    const works = galleryWorks();
+    // The AI demo card leads with a real archive photo, matching the photo the advisor itself returns.
+    const aiSample = works.find((work) => work.id === 'peacock') || works[0];
+    return res.render('home', {
+      works,
+      aiSample,
+      aiQuote: pricing.quote({ width: 60, height: 90, grade: 'AA', theme: 'floral', framing: 'museum', quantity: 1, country: 'DE' }),
+      previewSteps,
+      previewEta: preview.eta,
+    });
+  }
+  const fromCookie = (req.headers.cookie || '').match(new RegExp(`${LOCALE_COOKIE}=([^;]+)`));
+  const candidate = fromCookie ? decodeURIComponent(fromCookie[1]) : null;
+  const lang = resolveLocale(candidate) || i18n.detectLocale(req.headers['accept-language']);
+  return res.redirect(302, `/${lang}`);
+});
+
+app.get('/works', (req, res) => res.render('works', { works: orderedGallery() }));
+
+const CUSTOM_DEFAULTS = { width: 45, height: 60, grade: 'AA', theme: 'floral', framing: 'museum', quantity: 1, country: 'DE', rush: false, notes: '' };
+
+// The AI advisor links here with its parameters in the query string, so the form has to honour
+// them — otherwise "带参数去询价" would land on an empty default form.
+function customFormFromQuery(query) {
+  const form = { ...CUSTOM_DEFAULTS };
+  const width = Number(query.width);
+  const height = Number(query.height);
+  const quantity = Number(query.quantity);
+  if (Number.isFinite(width) && width >= pricing.LIMITS.minSide && width <= pricing.LIMITS.maxSide) form.width = Math.round(width);
+  if (Number.isFinite(height) && height >= pricing.LIMITS.minSide && height <= pricing.LIMITS.maxSide) form.height = Math.round(height);
+  if (Number.isFinite(quantity) && quantity >= pricing.LIMITS.minQty && quantity <= pricing.LIMITS.maxQty) form.quantity = Math.round(quantity);
+  if (pricing.GRADE_RATE[String(query.grade || '').toUpperCase()]) form.grade = String(query.grade).toUpperCase();
+  if (pricing.THEME_FACTOR[String(query.theme || '').toLowerCase()]) form.theme = String(query.theme).toLowerCase();
+  if (Object.prototype.hasOwnProperty.call(pricing.FRAMING_COST, String(query.framing || '').toLowerCase())) form.framing = String(query.framing).toLowerCase();
+  if (pricing.country(query.country)) form.country = String(query.country).toUpperCase();
+  if (String(query.rush || '').toLowerCase() === 'true') form.rush = true;
+  return form;
+}
+
+app.get('/custom', (req, res) => res.render('custom', { form: customFormFromQuery(req.query), errors: [] }));
+
+app.post('/custom', (req, res) => {
+  const form = parseQuoteInput(readBody(req));
+  const estimate = pricing.quote(form);
+  if (!estimate.ok) return res.status(422).render('custom', { form, errors: estimate.errors });
+
+  const created = orderService.createOrder(form);
+  if (!created.ok) return res.status(422).render('custom', { form, errors: created.errors });
+  return res.redirect(303, `/${res.locals.lang}/order/${created.order.trackingNo}`);
+});
+
+app.get('/order/:no', (req, res) => {
+  const record = orderService.getOrder(req.params.no);
+  if (!record) {
+    return res.status(404).render('notfound', { title: res.locals.t('common.notFoundTitle'), message: res.locals.t('logistics.errors.notFound') });
+  }
+  return res.render('order', { record, shipment: logistics.track(record.trackingNo, res.locals.lang).shipment });
+});
+
+app.get('/track', (req, res) => {
+  const raw = String(req.query.no || '').trim();
+  let shipment = null;
+  let errorKey = null;
+  if (raw) {
+    const result = logistics.track(raw, res.locals.lang);
+    if (result.ok) shipment = result.shipment;
+    else errorKey = result.errorKey;
+  }
+  return res.render('track', { query: raw, shipment, errorKey });
+});
+
+app.get('/logistics', (req, res) => res.redirect(302, `/${res.locals.lang}/track`));
+
+// ---------------------------------------------------------------- API
+app.get('/api/health', (req, res) => {
+  res.json({
+    status: 'ok',
+    service: 'wheat-straw-art-platform',
+    time: new Date().toISOString(),
+    locales: i18n.SUPPORTED,
+    defaultLocale: i18n.DEFAULT_LOCALE,
+    trackingPattern: logistics.TRACKING_PATTERN,
+    demoNumbers: logistics.demoNumbers,
+  });
+});
+
+app.get('/api/v1/countries', (req, res) => {
+  const lang = resolveLocale(req.query.lang) || i18n.DEFAULT_LOCALE;
+  res.json({
+    origin: { city: countryData.originCity, country: 'CN' },
+    count: pricing.listCountries().length,
+    countries: pricing.listCountries().map((country) => ({ ...country, displayName: i18n.countryName(country, lang) })),
+    fx: pricing.FX,
+  });
+});
+
+app.get('/api/v1/quote', (req, res) => {
+  const result = pricing.quote(parseQuoteInput(req.query));
+  return res.status(result.ok ? 200 : 422).json(result.ok ? { ok: true, ...result } : { ok: false, errors: result.errors });
+});
+
+app.post('/api/v1/quote', (req, res) => {
+  const result = pricing.quote(parseQuoteInput(req.body || {}));
+  return res.status(result.ok ? 200 : 422).json(result.ok ? { ok: true, ...result } : { ok: false, errors: result.errors });
+});
+
+app.post('/api/v1/orders', (req, res) => {
+  const created = orderService.createOrder(parseQuoteInput(req.body || {}));
+  if (!created.ok) return res.status(422).json({ ok: false, errors: created.errors });
+  return res.status(201).json({ ok: true, order: created.order, trackingUrl: `/api/v1/track/${created.order.trackingNo}` });
+});
+
+app.get('/api/v1/track/:no', (req, res) => {
+  const lang = resolveLocale(req.query.lang) || i18n.DEFAULT_LOCALE;
+  const result = logistics.track(req.params.no, lang);
+  if (!result.ok) {
+    return res.status(result.errorKey === 'logistics.errors.invalidFormat' ? 422 : 400).json({ ok: false, error: result.errorKey, trackingNo: result.trackingNo || null });
+  }
+  return res.json({ ok: true, shipment: result.shipment });
+});
+
+app.post('/api/v1/track', (req, res) => {
+  const numbers = Array.isArray((req.body || {}).numbers) ? req.body.numbers : [];
+  if (!numbers.length) return res.status(400).json({ ok: false, error: 'logistics.errors.empty', results: [] });
+  const lang = resolveLocale(req.body.lang) || i18n.DEFAULT_LOCALE;
+  const results = logistics.trackMany(numbers, lang);
+  return res.json({
+    ok: true,
+    requested: numbers.length,
+    returned: results.filter((entry) => entry.result.ok).length,
+    results: results.map((entry) => ({ input: entry.input, ok: entry.result.ok, shipment: entry.result.shipment || null, error: entry.result.errorKey || null })),
+  });
+});
+
+// ---------------------------------------------------------------- AI advisor
+// One sentence in → a freshly rendered straw-inlay concept + a reference quote. The drawing is
+// produced by src/art.js, the numbers by src/services/pricing.js, so the widget, the quote page and
+// the API never disagree. Stateless on purpose: nothing is stored, nothing leaves the process.
+app.post('/api/v1/assistant/chat', (req, res) => {
+  const body = req.body || {};
+  const lang = resolveLocale(body.lang) || resolveLocale(req.query.lang) || i18n.DEFAULT_LOCALE;
+  const result = assistant.chat({ message: body.message, lang });
+  return res.status(result.ok ? 200 : result.status || 400).json(result);
+});
+
+// GET mirror so the advisor can be tried with curl like the other demo endpoints.
+app.get('/api/v1/assistant/chat', (req, res) => {
+  const lang = resolveLocale(req.query.lang) || i18n.DEFAULT_LOCALE;
+  const result = assistant.chat({ message: req.query.q, lang });
+  return res.status(result.ok ? 200 : result.status || 400).json(result);
+});
+
+app.use((req, res) => {
+  res.status(404).render('notfound', { title: res.locals.t('common.notFoundTitle'), message: res.locals.t('common.notFoundText') });
+});
+
+// eslint-disable-next-line no-unused-vars
+app.use((err, req, res, next) => {
+  if (res.headersSent) return next(err);
+  console.error('[platform] request failed:', err);
+  return res.status(500).json({ ok: false, error: 'server_error', message: err.message });
+});
+
+function start(port, attemptsLeft = 8) {
+  const server = app.listen(port, () => {
+    console.log(`麦秆画跨境定制平台 / Wheat straw art platform → http://localhost:${port}`);
+    console.log(`locales: ${i18n.SUPPORTED.join(', ')} · default ${i18n.DEFAULT_LOCALE}`);
+  });
+  server.on('error', (err) => {
+    if (err.code === 'EADDRINUSE' && attemptsLeft > 0) {
+      console.warn(`port ${port} busy, retrying on ${port + 1}`);
+      start(port + 1, attemptsLeft - 1);
+    } else {
+      throw err;
+    }
+  });
+  return server;
+}
+
+if (require.main === module) {
+  start(Number.parseInt(process.env.PORT, 10) || 3000);
+}
+
+module.exports = { app, start, parseQuoteInput };

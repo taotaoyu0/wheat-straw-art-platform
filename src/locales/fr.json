@@ -1,0 +1,576 @@
+{
+  "meta": {
+    "siteName": "Art de paille de blé — Personnalisation transfrontalière",
+    "siteShort": "WHEATSTRAW",
+    "tagline": "La paille comme papier · le couteau comme pinceau · l'artisanat à l'export",
+    "description": "Plateforme de personnalisation transfrontalière d'art de paille de blé : contexte patrimonial, innovations, valeur, devis paramétrique et service de suivi des envois.",
+    "localeName": "Français",
+    "localeTag": "fr",
+    "currencyPrimary": "EUR",
+    "currencySecondary": [
+      "USD",
+      "CNY"
+    ]
+  },
+  "nav": {
+    "background": "Contexte",
+    "innovation": "Innovation",
+    "value": "Valeur",
+    "works": "Œuvres",
+    "process": "Processus",
+    "custom": "Devis",
+    "logistics": "Suivi d'envoi",
+    "language": "Langue",
+    "ai": "Studio IA"
+  },
+  "hero": {
+    "badge": "Artisanat patrimonial · Sur mesure à l'export · Multilingue",
+    "title": "De la paille de blé à une œuvre que le monde peut collectionner",
+    "subtitle": "Une seule chaîne, de la validation du motif au contrôle qualité classé, au dédouanement et au fret climatisé. Les acheteurs suivent chaque envoi en temps réel, dans six langues d'interface.",
+    "ctaCustom": "Demander un devis",
+    "ctaTrack": "Suivre un envoi",
+    "stats": [
+      {
+        "value": "1 400+ ans",
+        "label": "Filiation documentaire du savoir-faire"
+      },
+      {
+        "value": "12",
+        "label": "Étapes artisanales normalisées"
+      },
+      {
+        "value": "6",
+        "label": "Langues d'interface"
+      },
+      {
+        "value": "72 h",
+        "label": "Enlèvement pour une pièce standard"
+      }
+    ]
+  },
+  "background": {
+    "eyebrow": "Contexte",
+    "title": "Un savoir-faire resté sur l'étagère du souvenir",
+    "paragraphs": [
+      "L'art de la paille de blé — aussi appelé marquèterie de paille, ou « sculpture souple de paille » dans certaines régions — utilise des tiges de blé. Par plus de douze étapes (fumage, vapeur, blanchiment, raclage, lissage, repassage, découpe, gravure, agencement, collage), le soie naturel et le grain de la tige servent « de papier, le couteau tenant lieu de pinceau ». La technique remonte aux dynasties Sui et Tang, où elle ornait les fêtes et les offrandes bouddhistes — d'où l'ancienne expression « tiges d'or, feuilles d'argent ». Aux Ming et Qing, la pyrographie et la teinture mûrissent et fixent les trois sujets canoniques : fleurs et oiseaux, paysage, figures. Plusieurs bassins de production l'ont aujourd'hui inscrite aux inventaires provinciaux ou municipaux du patrimoine immatériel.",
+      "Pourtant l'artisanat est resté dans un cycle à faible valeur : stand de rue, boutique de site touristique, cadeau d'entreprise. La production dépend entièrement de la main, si bien qu'un même motif demande trois à cinq fois plus de temps chez un artisan que chez un autre. Le prix se construit par strates d'intermédiaires, et l'acheteur étranger ne voit pas ce qui rend une pièce chère. Surtout, le panneau de paille est très sensible à l'humidité — gauchissement, taches de moisissure, décoloration — épreuve que les colis internationaux ordinaires traversent rarement intacte. La plateforme existe pour combler précisément ces trois écarts : rendre l'artisanat lisible, donner un fondement au prix, et livrer l'œuvre intacte."
+    ],
+    "timelineTitle": "Chronologie de l'artisanat et du marché",
+    "timeline": [
+      {
+        "year": "Sui–Tang",
+        "title": "Origines",
+        "text": "Le collage de paille apparaît pour la décoration saisonnière et les offrandes bouddhistes."
+      },
+      {
+        "year": "Ming–Qing",
+        "title": "Technique accomplie",
+        "text": "Pyrographie, teinture et marquèterie structurent les trois sujets classiques."
+      },
+      {
+        "year": "2006–2010",
+        "title": "Inscription patrimoniale",
+        "text": "Plusieurs origines entrent aux inventaires provinciaux et municipaux ; les ateliers se constituent."
+      },
+      {
+        "year": "2015–2020",
+        "title": "E-commerce intérieur",
+        "text": "Les ventes passent en ligne au pays ; l'export reste en marque blanche, marges faibles."
+      },
+      {
+        "year": "2023–",
+        "title": "Export par plateforme",
+        "text": "Personnalisation, douane et fret forment une chaîne ; la paille devient une matière achetée."
+      }
+    ],
+    "painTitle": "Quatre points de rupture à l'international",
+    "pains": [
+      {
+        "title": "Production non standard",
+        "text": "Sans classement ni critères d'acceptation, les écarts de temps sont grands et le lecteur ne peut juger la valeur."
+      },
+      {
+        "title": "Prix opaques",
+        "text": "Les marges successives laissent moins de 30 % du prix de détail à l'artisan."
+      },
+      {
+        "title": "Logistique fragile",
+        "text": "Les variations d'humidité gauchent les panneaux ; les pièces vitrées cassent sur l'étape internationale."
+      },
+      {
+        "title": "Aucun dossier numérique",
+        "text": "Sans fiche d'œuvre ni traçabilité, les canaux muséaux et hôtelliers restent fermés."
+      }
+    ]
+  },
+  "innovation": {
+    "eyebrow": "Innovation",
+    "title": "Six mécanismes qui transforment l'artisanat en produit",
+    "intro": "La plateforme n'est pas un rayon en ligne. Elle convertit le savoir implicite d'un métier en entrées, en contrôles et en responsabilités, pour que la transaction transfrontalière tienne sans négociation en face à face.",
+    "items": [
+      {
+        "tag": "Moteur",
+        "title": "Personnalisation paramétrique",
+        "text": "Format, sujet, palette, encadrement et lettrage se décomposent automatiquement en liste de découpe et modèle de temps — devis et délai renvoyés aussitôt, sans rappel manuel."
+      },
+      {
+        "tag": "Design",
+        "title": "Traduction de motif par IA",
+        "text": "Une photo ou un logo client devient un motif de marquèterie de paille avec chemins de pose et cartes de tons : le brief flou se transforme en ordre d'atelier exécutable."
+      },
+      {
+        "tag": "Norme",
+        "title": "Classement A / AA / AAA",
+        "text": "Taux d'humidité, solidité des couleurs, tolérance des joints et profondeur de pyrographie sont chiffrés : l'acceptation a une base, le litige une référence, et la capacité de plusieurs bassins se mutualise."
+      },
+      {
+        "tag": "Chaîne",
+        "title": "Réseau souple au bassin",
+        "text": "Les agriculteurs vendent la paille → un centre régional fume et blanchit → les artisans travaillent en distribué → l'entrepôt hub recontrôle et exporte. Capacité ajustable en pic, matière traçable."
+      },
+      {
+        "tag": "Exécution",
+        "title": "Conformité et emballage climatique",
+        "text": "Palettes bois fumigées ISPM 15, classement en marchandises d'art et documents normalisés ; cartons alvéolaires avec dessiccant et témoin d'humidité, température, humidité et chocs relevés en route."
+      },
+      {
+        "tag": "Confiance",
+        "title": "Dossier numérique d'œuvre",
+        "text": "Chaque pièce porte un identifiant unique et un QR de traçabilité consignant artisan, origine, étapes et photos de contrôle — base de la revente, du prêt et de la vérification d'exposition."
+      }
+    ]
+  },
+  "value": {
+    "eyebrow": "Valeur",
+    "title": "Une commande, quatre types de retour",
+    "intro": "L'art de paille dépasse la décoration : il relie valorisation des résidus agricoles, emploi rural flexible et diffusion culturelle. La plateforme mesure la valeur sur quatre dimensions.",
+    "cards": [
+      {
+        "title": "Valeur culturelle",
+        "text": "Le patrimoine sort sous une forme que l'on possède plutôt que visita ; une fois les récits traduits, le coût de diffusion supplémentaire tend vers zéro.",
+        "metric": "8 sujets · 6 langues",
+        "metricLabel": "Actifs de contenu"
+      },
+      {
+        "title": "Valeur économique",
+        "text": "Vendre en direct aux acheteurs finaux réduit les intermédiaires et relève la part de l'artisan ; la paille brûlée ou enfouie devient une matière achetée.",
+        "metric": "Part 30 % → 50 %+",
+        "metricLabel": "Modèle illustratif"
+      },
+      {
+        "title": "Valeur sociale",
+        "text": "Le tri et la pose se font au niveau du district et s'accordent au calendrier agricole, laissant une place à l'emploi saisonnier et aux revenus des femmes rurales.",
+        "metric": "~60 % des étapes à domicile",
+        "metricLabel": "Structure de capacité"
+      },
+      {
+        "title": "Valeur environnementale",
+        "text": "Un résidu agricole remplace le décor plastique, sans nouvel émission de carbone à l'étape matière, et l'emballage est majoritairement recyclable.",
+        "metric": "1 kg de paille ≈ 3–5 petits panneaux",
+        "metricLabel": "Usage matière"
+      }
+    ],
+    "audienceTitle": "Quatre familles d'acheteurs servies",
+    "audiences": [
+      {
+        "title": "Particuliers",
+        "text": "Commandes d'emménagement, de mariage ou d'anniversaire — unicité et arrivée intacte avant tout."
+      },
+      {
+        "title": "Hôtels et agences de design",
+        "text": "Séries murales et scénographies — constance entre unités et cadence de livraison."
+      },
+      {
+        "title": "Musées et centres culturels",
+        "text": "Expositions, ateliers pédagogiques et boutique — dossiers d'artisanat et documents propres."
+      },
+      {
+        "title": "Marques et cadeaux d'entreprise",
+        "text": "Traduction de logo et cadeaux de séminaire — minimums souples et dates fiables."
+      }
+    ]
+  },
+  "works": {
+    "eyebrow": "Réalisations",
+    "title": "Peintures de paille, photographiées",
+    "intro": "Ces huit photographies montrent de véritables peintures chinoises en paille de blé (Gansu, Henan, Shandong, expositions du patrimoine), présentées à leur format d'origine, sans recadrage. Les valeurs indiquées sont des repères pour une commande du même genre ; chaque photo cite sa source.",
+    "more": "Obtenir un devis exact",
+    "attrSize": "Taille de référence",
+    "attrHours": "Délai de référence",
+    "attrGrade": "Classe",
+    "attrPrice": "Sur mesure dès",
+    "attrScene": "Note",
+    "photoPending": "Illustration · photo à ajouter",
+    "photoCredit": "Crédit image",
+    "gradeNote": "Base de classement : humidité 8–12 %, solidité des couleurs, tolérance des joints, profondeur de pyrographie.",
+    "items": {
+      "wushan": {
+        "title": "Peinture de paille de Wushan · Gansu",
+        "scene": "Photo · Tianshui Online"
+      },
+      "lingtai": {
+        "title": "Peinture de paille de Lingtai · Gansu",
+        "scene": "Photo · bureau culturel de Lingtai"
+      },
+      "peacock": {
+        "title": "Peinture de paille au paon · Puyang",
+        "scene": "Photo · 7788 collection"
+      },
+      "qingming": {
+        "title": "La Rivière au pont · détail",
+        "scene": "Photo · Sohu"
+      },
+      "baili": {
+        "title": "Image de paille de Baili · Qingdao",
+        "scene": "Photo · association d'art populaire du Shandong"
+      },
+      "scroll": {
+        "title": "Rouleau de peinture de paille · galerie",
+        "scene": "Photo · article Bilibili"
+      },
+      "harvest": {
+        "title": "L'art des champs · la paille comme matière",
+        "scene": "Photo · Southern Weekly"
+      },
+      "exhibition": {
+        "title": "Exposition de peintures de paille · sur site",
+        "scene": "Photo · Jiefang Daily"
+      }
+    }
+  },
+  "process": {
+    "eyebrow": "Processus",
+    "title": "Huit jalons, tous consultables",
+    "intro": "Chaque jalon écrit un événement de suivi, rattaché au même identifiant que le service d'expédition : l'acheteur n'a jamais à rapprocher deux systèmes.",
+    "steps": [
+      {
+        "title": "Brief",
+        "text": "Sujet, format, classe, encadrement et destination saisis ; devis et délai renvoyés immédiatement."
+      },
+      {
+        "title": "Validation du motif",
+        "text": "Motif de pose et épreuve de tons émis, puis l'ordre d'atelier est figé."
+      },
+      {
+        "title": "Devis et contrat",
+        "text": "Contrat avec fret et estimation de taxes, plus un identifiant d'œuvre unique."
+      },
+      {
+        "title": "Travail à la main",
+        "text": "La paille fumée et blanchie passe à la pose et à la pyrographie, filmée au fil de l'eau."
+      },
+      {
+        "title": "Contrôle et classement",
+        "text": "Le hub reteste humidité et solidité des couleurs, classe A/AA/AAA, garde un témoin."
+      },
+      {
+        "title": "Emballage et export",
+        "text": "Carton alvéolaire, dessiccant, témoin d'humidité ; palettes ISPM 15 ; dossier douanier."
+      },
+      {
+        "title": "Étape internationale",
+        "text": "Fret aérien ou maritime, suivi et relevés d'ambiance de caisse remontés."
+      },
+      {
+        "title": "Livraison et service",
+        "text": "Garantie casse et canal de remplacement ; le dossier passe au nom de l'acheteur."
+      }
+    ]
+  },
+  "custom": {
+    "eyebrow": "Devis",
+    "title": "Prix et délai générés en ligne",
+    "intro": "Renseignez les paramètres ci-dessous : la plateforme applique le modèle de temps par classe, le coût d'emballage et la bande de fret de destination. L'envoi crée un identifiant d'œuvre suivable dans le service de suivi.",
+    "formTitle": "Paramètres de commande",
+    "fieldTheme": "Sujet",
+    "fieldWidth": "Largeur du panneau (cm)",
+    "fieldHeight": "Hauteur du panneau (cm)",
+    "fieldGrade": "Classe d'artisanat",
+    "fieldFraming": "Encadrement",
+    "fieldQuantity": "Quantité (pièces)",
+    "fieldCountry": "Pays de destination",
+    "fieldRush": "Production accélérée (+18 % de main-d'œuvre, fret rapide)",
+    "fieldNotes": "Remarques (lettrage, préférences de palette…)",
+    "submit": "Générer le devis",
+    "reset": "Réinitialiser",
+    "themes": {
+      "floral": "Fleurs et oiseaux",
+      "landscape": "Paysage",
+      "figure": "Figures / copie d'un classique",
+      "calligraphy": "Calligraphie",
+      "abstract": "Géométrie abstraite",
+      "logo": "Emblème de marque",
+      "photo": "Traduction photographique"
+    },
+    "grades": {
+      "A": "Classe A · Standard",
+      "AA": "Classe AA · Sélection",
+      "AAA": "Classe AAA · Collection"
+    },
+    "framingOptions": {
+      "none": "Panneau seul (roulé)",
+      "wood": "Cadre bois massif",
+      "metal": "Cadre métal",
+      "museum": "Cadre anti-reflet muséal"
+    },
+    "resultTitle": "Devis et délai",
+    "resultLines": {
+      "labor": "Main-d'œuvre",
+      "framing": "Encadrement",
+      "packing": "Emballage export et fumigation",
+      "subtotal": "Sous-total marchandise",
+      "discount": "Remise volume",
+      "rush": "Supplément d'accélération",
+      "freight": "Fret international",
+      "duty": "Droits et taxes d'import. (est.)",
+      "total": "Total"
+    },
+    "resultMeta": {
+      "production": "Production",
+      "transit": "Transit",
+      "arrival": "Arrivée estimée",
+      "weight": "Poids taxé",
+      "pieces": "Pièces",
+      "area": "Surface du panneau",
+      "tracking": "Identifiant d'œuvre"
+    },
+    "notes": {
+      "fx": "Taux illustratifs : 1 USD = 7,15 CNY, 1 EUR = 7,75 CNY ; la facture utilise le taux du jour d'expédition.",
+      "duty": "Les droits sont une estimation incluant TVA et taxes à la consommation ; l'administration douanière tranche.",
+      "demo": "Environnement de démonstration : modèle de prix et données de suivi sont illustratifs et non persistés."
+    },
+    "errors": {
+      "size": "Le format doit être compris entre 10 et 200 cm de côté.",
+      "quantity": "La quantité doit être comprise entre 1 et 500 pièces.",
+      "country": "Choisissez un code de pays de destination valide.",
+      "grade": "La classe doit être A, AA ou AAA.",
+      "theme": "Type de sujet inconnu.",
+      "framing": "Option d'encadrement inconnue."
+    },
+    "viewTrack": "Voir le suivi d'envoi",
+    "apiHint": "Le même modèle est appelable : POST /api/v1/orders ou GET /api/v1/quote"
+  },
+  "logistics": {
+    "eyebrow": "Service de suivi",
+    "title": "Un identifiant, et bien plus qu'une ligne sur une carte",
+    "intro": "Le service de suivi réunit les jalons de production et le trajet international dans une seule chronologie, avec l'état douanier et la température, l'humidité et les chocs mesurés en caisse. Chaque anomalie s'accompagne d'une action recommandée.",
+    "formLabel": "Identifiant d'œuvre / n° de lettre de transport",
+    "formPlaceholder": "ex. WSA-2026-8842",
+    "submit": "Suivre",
+    "demoHint": "Identifiants de démo",
+    "loading": "Recherche…",
+    "sampleBadge": "Données d'exemple",
+    "sections": {
+      "summary": "Aperçu de l'envoi",
+      "timeline": "Chronologie de suivi",
+      "customs": "Douane et conformité",
+      "condition": "Conditions en caisse",
+      "package": "Emballage et poids"
+    },
+    "fields": {
+      "status": "État actuel",
+      "carrier": "Transporteur",
+      "service": "Service",
+      "origin": "Origine",
+      "destination": "Destination",
+      "awb": "LTA (air waybill)",
+      "eta": "Arrivée estimée",
+      "lastUpdate": "Dernière mise à jour",
+      "pieces": "Pièces",
+      "weight": "Poids taxé",
+      "box": "Carton extérieur",
+      "fumigation": "Fumigation des calages bois",
+      "hsCode": "Classement HS",
+      "declared": "Valeur déclarée",
+      "customsStatus": "Statut douanier",
+      "temperature": "Température",
+      "humidity": "Humidité relative",
+      "shock": "Choc de crête",
+      "humidityNote": "Conservation conseillée du panneau de paille : 15–25 °C, 45–60 % HR."
+    },
+    "statuses": {
+      "production": "En production",
+      "packed": "Emballé, en attente d'enlèvement",
+      "in_transit": "En transit international",
+      "customs_hold": "Blocage douanier",
+      "out_for_delivery": "En livraison",
+      "delivered": "Livré",
+      "exception": "Anomalie"
+    },
+    "milestones": {
+      "order_confirmed": "Commande confirmée",
+      "quality_check": "Contrôle et classement",
+      "packed": "Emballage export et fumigation",
+      "export_customs": "Dédouanement export",
+      "line_haul": "Transport international",
+      "import_customs": "Dédouanement import",
+      "out_for_delivery": "Dernier kilomètre",
+      "delivered": "Livraison effectuée"
+    },
+    "alerts": {
+      "humidity_high": "L'humidité en caisse est sortie de la bande sûre. Déballez dans une pièce sèche et ventilée, sans soleil direct.",
+      "customs_hold": "La douane demande des pièces complémentaires. Notre transitaire est engagé ; mainlevée sous 1 à 3 jours ouvrés.",
+      "shock": "Un pic de choc anormal a été enregistré. Filmez l'ouverture à la réception — la casse est couverte.",
+      "on_time": "Chronogramme nominal ; livraison attendue à l'ETA indiquée."
+    },
+    "errors": {
+      "notFound": "Aucun envoi pour cet identifiant. Vérifiez-le ou utilisez un identifiant de démo ci-dessous.",
+      "invalidFormat": "Format d'identifiant invalide. Les identifiants de plateforme ressemblent à WSA-2026-8842.",
+      "empty": "Saisissez un identifiant d'œuvre ou un n° de transport."
+    },
+    "place": {
+      "origin": "Hub d'origine / port d'exportation",
+      "linehaul": "Transport international",
+      "destination": "Destination"
+    },
+    "documents": [
+      "Facture commerciale",
+      "Colisage",
+      "Certificat de fumigation NIMP 15",
+      "Déclaration d'œuvre"
+    ],
+    "apiTitle": "API développeur",
+    "apiIntro": "Le même service est exposé en JSON HTTP, pour l'intégrer à votre boutique, ERP ou console de support.",
+    "apiEndpoint": "Point d'entrée",
+    "apiDesc": "Description",
+    "apiRows": [
+      {
+        "endpoint": "GET /api/v1/track/:no",
+        "desc": "Suivi par identifiant : état, chronologie, douane et données d'ambiance."
+      },
+      {
+        "endpoint": "POST /api/v1/track",
+        "desc": "Suivi en lot, corps { \"numbers\": [\"WSA-2026-8842\", …] }, 20 maximum par appel."
+      },
+      {
+        "endpoint": "GET /api/v1/quote?…",
+        "desc": "Essai du modèle de prix avec les mêmes paramètres que le formulaire de devis."
+      },
+      {
+        "endpoint": "POST /api/v1/orders",
+        "desc": "Crée une commande : détail de prix et nouvel identifiant d'œuvre."
+      },
+      {
+        "endpoint": "GET /api/v1/countries",
+        "desc": "Destinations supportées, zones de fret et base fiscale."
+      },
+      {
+        "endpoint": "GET /api/health",
+        "desc": "État du service et langues chargées."
+      }
+    ],
+    "apiNote": "En production : authentification (signature HMAC ou OAuth2), limitation de débit et clés d'idempotence. Absentes de la démo."
+  },
+  "order": {
+    "title": "Commande créée",
+    "intro": "Voici l'identifiant d'œuvre et le résumé du devis. Utilisez cet identifiant dans le service de suivi.",
+    "trackingLabel": "Identifiant d'œuvre",
+    "copy": "Copier l'identifiant",
+    "copied": "Copié",
+    "trackNow": "Suivre cet envoi",
+    "again": "Demander un autre devis"
+  },
+  "footer": {
+    "columns": {
+      "platform": "Plateforme",
+      "service": "Services",
+      "notice": "Mentions"
+    },
+    "disclaimer": "Démonstration produit : événements de suivi, taux de change, droits de douane et modèle de prix sont illustratifs. L'exploitation réelle suppose une API transporteur, un système douanier et une revue de conformité.",
+    "rights": "Plateforme transfrontalière d'art de paille de blé · démo",
+    "backToTop": "Haut de page"
+  },
+  "common": {
+    "skip": "Aller au contenu principal",
+    "days": "jours",
+    "pieces": "pièces",
+    "perPiece": "pc",
+    "copy": "Copier",
+    "notFoundTitle": "Page introuvable",
+    "notFoundText": "Reprenez par la navigation ou retournez à l'accueil.",
+    "home": "Retour à l'accueil",
+    "invalidRequest": "Paramètres de requête invalides.",
+    "serverError": "Service temporairement indisponible, réessayez."
+  },
+  "assistant": {
+    "launcher": "Studio IA",
+    "title": "Studio IA · aperçu en paille",
+    "subtitle": "Nommez un sujet, voyez une pièce réelle avant le devis",
+    "open": "Ouvrir le studio IA",
+    "close": "Fermer le studio IA",
+    "placeholder": "Décrivez l'idée — ex. chrysanthème et oiseau, 60×90 cm, pour un client allemand",
+    "send": "Envoyer",
+    "thinking": "Pose de la paille…",
+    "welcome": "Bonjour, je suis votre conseiller IA. Indiquez un sujet, une taille ou une occasion : je dessine un motif en marqueterie de paille et j'estime le prix.",
+    "disclaimer": "Les photos de référence sont de vraies peintures de paille ; l'atelier confirme le dessin final et les dimensions.",
+    "error": "L'envoi a échoué. Réessayez ou passez par la page de devis.",
+    "labelArt": "Photo de référence",
+    "labelQuote": "Estimation",
+    "labelProduction": "Fabrication",
+    "labelTransit": "Transit",
+    "ctaCustom": "Demander ce devis",
+    "ctaTrack": "Suivre un envoi",
+    "ctaWorks": "Voir les archives",
+    "chips": [
+      "Dessine un chrysanthème et un oiseau",
+      "Combien coûte un 60×90 paysage ?",
+      "Où est mon colis ?",
+      "Un cadeau pour un client"
+    ],
+    "motifs": {
+      "chrysanthemum-bird": "Chrysanthème et oiseau",
+      "panda-bamboo": "Panda dans les bambous",
+      "horse": "Huit chevaux",
+      "huangshan": "Nuages du Huangshan",
+      "apsara": "Apsara de Dunhuang",
+      "opera-mask": "Masque d'opéra de Pékin",
+      "river-bridge": "Rouleau du pont",
+      "geometric": "Marqueterie géométrique",
+      "logo": "Monogramme de blé"
+    },
+    "replies": {
+      "greeting": "Bonjour, je suis le conseiller IA. Donnez-moi un sujet, une taille ou une occasion : je sors d'abord une vraie référence de l'archive, puis le prix et le délai.",
+      "draw": "Voici une pièce réelle de l'archive, la plus proche de « {{motif}} » : une commande de {{w}}×{{h}} cm peut suivre cette composition. Donnez un autre sujet ou une taille pour une autre référence.",
+      "price": "Pour {{w}}×{{h}} cm, {{grade}}, sujet {{theme}}, {{framing}} : environ {{price}} tout compris, {{days}} jours de fabrication, {{transit}} jours de transit, livraison en {{country}} vers {{arrival}}.",
+      "craft": "La paille est fumée, blanchie puis teintée, refendue en lamelles. Le brûlage crée les ombres ; les pièces sont découpées et posées couche par couche sur un fond sombre. Aucun pigment : le lustre vient de la paille.",
+      "gift": "Pour un cadeau client, je conseille une pièce AA de 30 à 60 cm — chrysanthème, paysage ou logo — avec boîte et certificat bilingue. L'emballage export est inclus dans le devis.",
+      "wholesale": "Dès 10 pièces, nous planifions sur notre réseau d'ateliers et verrouillons un même bain de teinture ; le délai suit le sujet, les expéditions partielles sont possibles.",
+      "size": "Tailles courantes : 30×40 petit, 45×60 standard, 90×50 grand ; tout côté de 10 à 200 cm est réalisable.",
+      "track": "{{no}} est actuellement {{status}} ; livraison prévue {{eta}}. Le détail est sur la page de suivi.",
+      "trackMissing": "Numéro introuvable. Vérifiez le format WSA-AAAA-NNNN ou ouvrez la page de suivi.",
+      "human": "Un conseiller atelier prend le relais du lundi au vendredi, 9h–18h (UTC+8). Vous pouvez aussi déposer un devis : nous répondons avec vos paramètres exacts.",
+      "fallback": "Je peux ① sortir une photo de référence réelle, ② estimer prix et délai, ③ suivre un envoi. Commencez par un sujet et une taille.",
+      "priceFallback": "Ces dimensions sortent de notre atelier — de 10 à 200 cm par côté. Donnez une autre taille et je recalcule."
+    },
+    "errors": {
+      "empty": "Dites-moi quelque chose — par exemple « dessine un panda »."
+    },
+    "section": {
+      "eyebrow": "Service IA",
+      "title": "Un conseiller IA qui montre de vraies pièces",
+      "intro": "Sur mesure rime souvent avec attente : le croquis, puis le devis. Ici le croquis, le prix et le numéro de suivi vivent dans une seule conversation, en six langues.",
+      "steps": [
+        {
+          "title": "Une phrase suffit",
+          "text": "Sujet, taille, occasion — en chinois, anglais, français, espagnol, japonais ou coréen."
+        },
+        {
+          "title": "Voir une vraie pièce",
+          "text": "Il sort une photo réelle du même genre — pas de collage de banque d'images."
+        },
+        {
+          "title": "Le devis suit",
+          "text": "Le même modèle renvoie prix, délai de fabrication et fenêtre de transit vers votre pays."
+        }
+      ],
+      "prompts": [
+        "Dessine un sujet floral, 60×90 cm",
+        "Prix et délai pour un paysage",
+        "Où est mon colis ?"
+      ],
+      "cta": "Ouvrir le conseiller IA",
+      "note": "Les photos sont de vraies pièces ; le dessin final est validé par l'atelier."
+    },
+    "launcherShort": "Studio IA"
+  }
+}

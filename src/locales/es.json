@@ -1,0 +1,576 @@
+{
+  "meta": {
+    "siteName": "Arte en paja de trigo — Personalización transfronteriza",
+    "siteShort": "WHEATSTRAW",
+    "tagline": "Paja como papel · cuchillo como pincel · artesanía al mundo",
+    "description": "Plataforma transfronteriza de personalización de arte en paja de trigo: contexto patrimonial, innovación, valor, cotización paramétrica y servicio de seguimiento de envíos.",
+    "localeName": "Español",
+    "localeTag": "es",
+    "currencyPrimary": "EUR",
+    "currencySecondary": [
+      "USD",
+      "CNY"
+    ]
+  },
+  "nav": {
+    "background": "Contexto",
+    "innovation": "Innovación",
+    "value": "Valor",
+    "works": "Obras",
+    "process": "Proceso",
+    "custom": "Cotizar",
+    "logistics": "Seguimiento",
+    "language": "Idioma",
+    "ai": "Estudio IA"
+  },
+  "hero": {
+    "badge": "Artesanía patrimonial · Personalización export · Multilingüe",
+    "title": "Convertir un manojo de paja en una obra coleccionable",
+    "subtitle": "Una sola cadena: del diseño aprobado y el control por grados al despacho aduanero y el flete con control climático. Los compradores siguen cada envío en tiempo real, en seis idiomas de interfaz.",
+    "ctaCustom": "Solicitar cotización",
+    "ctaTrack": "Rastrear un envío",
+    "stats": [
+      {
+        "value": "1.400+ años",
+        "label": "Linaje documental del oficio"
+      },
+      {
+        "value": "12",
+        "label": "Procesos manuales estandarizados"
+      },
+      {
+        "value": "6",
+        "label": "Idiomas de interfaz"
+      },
+      {
+        "value": "72 h",
+        "label": "Salida de obra estándar"
+      }
+    ]
+  },
+  "background": {
+    "eyebrow": "Contexto",
+    "title": "Un oficio atrapado en la estantería de souvenirs",
+    "paragraphs": [
+      "El arte en paja de trigo —también llamado marquetería de paja o, en algunas regiones, «escultura blanda de paja»— parte de tallos de trigo. Mediante más de doce pasos (ahumado, vapor, blanqueo, raspado, bruñido, planchado, corte, grabado, disposición y pegado) se aprovechan el brillo sedoso y la veta natural del tallo «como papel, con el cuchillo en lugar de pincel». La técnica se remonta a las dinastías Sui y Tang, donde decoraba fiestas y ofrendas budistas; de ahí el antiguo dicho «tallos de oro, hojas de plata». En Ming y Qing maduran el pirograbado y el teñido y se fijan los tres temas canónicos: flores y pájaros, paisaje y figuras. Varias regiones productoras lo han inscrito ya en inventarios provinciales o municipales de patrimonio inmaterial.",
+      "Sin embargo, el oficio ha quedado dentro de un ciclo de bajo valor: puesto callejero, tienda de atracción turística y regalo corporativo. La producción depende por completo de la mano, de modo que un mismo motivo puede exigir entre tres y cinco veces más tiempo a un artesano que a otro. El precio se fija capa a capa por intermediarios, así que el comprador extranjero no distingue qué encarece una pieza. Y el panel de paja es muy sensible a la humedad —alabeo, manchas de moho, decoloración—, prueba que los paquetes internacionales corrientes rara vez superan intactos. Esta plataforma existe para cerrar exactamente esas tres brechas: volver legible el oficio, dar base al precio y entregar la obra ilesa."
+    ],
+    "timelineTitle": "Cronología del oficio y del mercado",
+    "timeline": [
+      {
+        "year": "Sui–Tang",
+        "title": "Origen",
+        "text": "El collage de paja aparece en decoración estacional y ofrendas budistas."
+      },
+      {
+        "year": "Ming–Qing",
+        "title": "Técnica madura",
+        "text": "Pirograbado, teñido y marquetería consolidan los tres temas clásicos."
+      },
+      {
+        "year": "2006–2010",
+        "title": "Declaración patrimonial",
+        "text": "Varios orígenes entran en inventarios provinciales y municipales; nacen los talleres."
+      },
+      {
+        "year": "2015–2020",
+        "title": "Comercio interno",
+        "text": "Las ventas se digitalizan dentro del país; la exportación sigue siendo OEM, con márgenes estrechos."
+      },
+      {
+        "year": "2023–",
+        "title": "Exportación por plataforma",
+        "text": "Personalización, aduana y flete se integran; la paja pasa a ser materia comprada."
+      }
+    ],
+    "painTitle": "Cuatro puntos de ruptura en la exportación",
+    "pains": [
+      {
+        "title": "Producción no estandarizada",
+        "text": "Sin grados ni criterios de aceptación; las horas varían mucho y el comprador no puede juzgar el valor."
+      },
+      {
+        "title": "Precios opacos",
+        "text": "Los márgenes sucesivos dejan al artesano menos del 30 % del precio final."
+      },
+      {
+        "title": "Logística frágil",
+        "text": "Los cambios de humedad alabean los paneles; las piezas acristaladas se rompen en la etapa internacional."
+      },
+      {
+        "title": "Sin registro digital",
+        "text": "Sin ficha de obra ni trazabilidad, los canales de museos y hotelería permanecen cerrados."
+      }
+    ]
+  },
+  "innovation": {
+    "eyebrow": "Innovación",
+    "title": "Seis mecanismos que vuelven producto el oficio",
+    "intro": "La plataforma no es un escaparate en línea: convierte el conocimiento tácito de un oficio en entradas, controles y responsabilidades, para que la compraventa transfronteriza funcione sin negociación cara a cara.",
+    "items": [
+      {
+        "tag": "Motor",
+        "title": "Personalización paramétrica",
+        "text": "Tamaño, tema, paleta, marco y lettering se descomponen solos en lista de corte y modelo de tiempos; cotización y plazo se devuelven al instante, sin respuesta manual."
+      },
+      {
+        "tag": "Diseño",
+        "title": "Traducción de motivos con IA",
+        "text": "Una foto o un logo del cliente se convierte en motivo de marquetería con rutas de colocación y mapas tonales: el brief difuso pasa a orden de taller ejecutable."
+      },
+      {
+        "tag": "Norma",
+        "title": "Grados A / AA / AAA",
+        "text": "Humedad, solidez del color, tolerancia de junta y profundidad de pirograbado se cuantifican: la aceptación tiene base y la disputa una referencia, y la capacidad de varias regiones se pone en paralelo."
+      },
+      {
+        "tag": "Cadena",
+        "title": "Red flexible de origen",
+        "text": "Los agricultores venden la paja → un centro comarcal ahúma y blanquea → los artesanos trabajan distribuidos → el almacén central reinspecciona y exporta. Capacidad elástica en campaña, materia trazable."
+      },
+      {
+        "tag": "Ejecución",
+        "title": "Cumplimiento y embalaje climático",
+        "text": "Palets de madera fumigados conforme a la NIMF 15, clasificación como obra de arte y documentación tipificada; cajas honeycomb con desecante e indicador de humedad, con temperatura, humedad y golpes registrados en ruta."
+      },
+      {
+        "tag": "Confianza",
+        "title": "Ficha digital de la obra",
+        "text": "Cada pieza lleva un identificador único y un QR de trazabilidad con artesano, origen, procesos y fotos de control: sirve en reventa, préstamo y verificación de exposición."
+      }
+    ]
+  },
+  "value": {
+    "eyebrow": "Valor",
+    "title": "Un pedido, cuatro clases de retorno",
+    "intro": "El arte en paja va más allá de la decoración: enlaza el uso de residuos agrícolas, el empleo rural flexible y la difusión cultural. La plataforma mide el valor en cuatro dimensiones.",
+    "cards": [
+      {
+        "title": "Valor cultural",
+        "text": "El patrimonio sale en forma de algo que se posee, no solo de algo que se visita; una vez traducidas las fichas, el coste de difusión adicional tiende a cero.",
+        "metric": "8 temas · 6 idiomas",
+        "metricLabel": "Activos de contenido"
+      },
+      {
+        "title": "Valor económico",
+        "text": "Vender directo al comprador final recorta intermediarios y eleva la parte del artesano; la paja que se quemaba o enterraba pasa a tener precio de compra.",
+        "metric": "Parte 30 % → 50 %+",
+        "metricLabel": "Modelo ilustrativo"
+      },
+      {
+        "title": "Valor social",
+        "text": "La clasificación y el empastado pueden hacerse en el municipio y resultar compatibles con el calendario agrario, abriendo hueco al empleo estacional y a los ingresos de las mujeres rurales.",
+        "metric": "~60 % de pasos a domicilio",
+        "metricLabel": "Estructura de capacidad"
+      },
+      {
+        "title": "Valor ambiental",
+        "text": "Un residuo agrícola sustituye al adorno plástico sin emisiones nuevas en la fase de materia, y el embalaje es mayoritariamente reciclable.",
+        "metric": "1 kg de paja ≈ 3–5 paneles pequeños",
+        "metricLabel": "Uso de materia"
+      }
+    ],
+    "audienceTitle": "Cuatro grupos de compradores atendidos",
+    "audiences": [
+      {
+        "title": "Hogares y particulares",
+        "text": "Encargos de mudanza, boda o aniversario: importan la unicidad y que llegue intacto."
+      },
+      {
+        "title": "Hoteles y estudios de diseño",
+        "text": "Series murales y ambientaciones: consistencia entre unidades y cadencia de entrega."
+      },
+      {
+        "title": "Museos y centros culturales",
+        "text": "Exposiciones, talleres educativos y tienda: fichas de oficio y documentación limpia."
+      },
+      {
+        "title": "Marcas y regalo corporativo",
+        "text": "Traducción de logotipo y obsequios de congreso: mínimos flexibles y fechas fiables."
+      }
+    ]
+  },
+  "works": {
+    "eyebrow": "Obras",
+    "title": "Pinturas de paja, fotografiadas",
+    "intro": "Estas ocho fotografías muestran auténticas pinturas chinas de paja de trigo (Gansu, Henan, Shandong y exposiciones del patrimonio), sin recortes y en su proporción original. Los datos adjuntos son referencias para un encargo del mismo género; cada foto indica su fuente.",
+    "more": "Obtener cotización exacta",
+    "attrSize": "Medida de referencia",
+    "attrHours": "Plazo de referencia",
+    "attrGrade": "Grado",
+    "attrPrice": "A medida desde",
+    "attrScene": "Nota",
+    "photoPending": "Ilustración · falta la foto",
+    "photoCredit": "Crédito de la imagen",
+    "gradeNote": "Base de gradación: humedad 8–12 %, solidez del color, tolerancia de junta, profundidad de pirograbado.",
+    "items": {
+      "wushan": {
+        "title": "Pintura de paja de Wushan · Gansu",
+        "scene": "Foto · Tianshui Online"
+      },
+      "lingtai": {
+        "title": "Pintura de paja de Lingtai · Gansu",
+        "scene": "Foto · oficina de cultura de Lingtai"
+      },
+      "peacock": {
+        "title": "Pintura de paja con pavo real · Puyang",
+        "scene": "Foto · 7788 coleccionismo"
+      },
+      "qingming": {
+        "title": "El río durante Qingming · detalle",
+        "scene": "Foto · Sohu"
+      },
+      "baili": {
+        "title": "Estampa de paja de Baili · Qingdao",
+        "scene": "Foto · asociación de arte popular de Shandong"
+      },
+      "scroll": {
+        "title": "Rollo de paja · galería",
+        "scene": "Foto · artículo de Bilibili"
+      },
+      "harvest": {
+        "title": "Arte del campo · la paja como material",
+        "scene": "Foto · Southern Weekly"
+      },
+      "exhibition": {
+        "title": "Exposición de pinturas de paja · en vivo",
+        "scene": "Foto · Jiefang Daily"
+      }
+    }
+  },
+  "process": {
+    "eyebrow": "Proceso",
+    "title": "Ocho hitos, todos consultables",
+    "intro": "Cada hito escribe un evento de seguimiento ligado al mismo identificador que el servicio de envíos, de modo que el comprador nunca tenga que conciliar dos sistemas.",
+    "steps": [
+      {
+        "title": "Brief",
+        "text": "Se indican tema, tamaño, grado, marco y destino; cotización y plazo vuelven de inmediato."
+      },
+      {
+        "title": "Aprobación del motivo",
+        "text": "Se emite el motivo de colocación y la prueba tonal; luego la orden de taller se bloquea."
+      },
+      {
+        "title": "Cotización y contrato",
+        "text": "Contrato con flete y estimación de aranceles, más un identificador de obra único."
+      },
+      {
+        "title": "Trabajo a mano",
+        "text": "La paja ahumada y blanqueada pasa a empastado y pirograbado, filmado conforme avanza."
+      },
+      {
+        "title": "Control y gradación",
+        "text": "El almacén central vuelve a comprobar humedad y solidez, asigna A/AA/AAA y guarda una muestra."
+      },
+      {
+        "title": "Embalaje y exportación",
+        "text": "Caja honeycomb, desecante e indicador de humedad; palets NIMF 15; documentación aduanera."
+      },
+      {
+        "title": "Etapa internacional",
+        "text": "Flete aéreo o marítimo, con trazabilidad y datos ambientales de la caja remitidos."
+      },
+      {
+        "title": "Entrega y posventa",
+        "text": "Cobertura por rotura y canal de reposición; la ficha pasa a nombre del comprador."
+      }
+    ]
+  },
+  "custom": {
+    "eyebrow": "Cotización",
+    "title": "Precio y plazo generados en línea",
+    "intro": "Rellene los parámetros y la plataforma aplica el modelo de tiempos por grado, el coste de embalaje y la banda de flete del destino. Al enviar se crea un identificador de obra que puede seguirse en el servicio de rastreo.",
+    "formTitle": "Parámetros del encargo",
+    "fieldTheme": "Tema",
+    "fieldWidth": "Ancho del panel (cm)",
+    "fieldHeight": "Alto del panel (cm)",
+    "fieldGrade": "Grado artesanal",
+    "fieldFraming": "Encuadre",
+    "fieldQuantity": "Cantidad (piezas)",
+    "fieldCountry": "País de destino",
+    "fieldRush": "Producción urgente (+18 % de mano de obra, flete rápido)",
+    "fieldNotes": "Notas (texto, preferencias de paleta…)",
+    "submit": "Generar cotización",
+    "reset": "Reiniciar",
+    "themes": {
+      "floral": "Flores y pájaros",
+      "landscape": "Paisaje",
+      "figure": "Figuras / copia de clásico",
+      "calligraphy": "Caligrafía",
+      "abstract": "Geometría abstracta",
+      "logo": "Emblema de marca",
+      "photo": "Traducción fotográfica"
+    },
+    "grades": {
+      "A": "Grado A · Estándar",
+      "AA": "Grado AA · Selección",
+      "AAA": "Grado AAA · Colección"
+    },
+    "framingOptions": {
+      "none": "Solo panel (en rollo)",
+      "wood": "Marco de madera maciza",
+      "metal": "Marco metálico",
+      "museum": "Marco antirreflejo de museo"
+    },
+    "resultTitle": "Cotización y plazo",
+    "resultLines": {
+      "labor": "Mano de obra",
+      "framing": "Encuadre",
+      "packing": "Embalaje de exportación y fumigación",
+      "subtotal": "Subtotal de mercancía",
+      "discount": "Descuento por volumen",
+      "rush": "Recargo por urgencia",
+      "freight": "Flete internacional",
+      "duty": "Aranceles e impuestos (est.)",
+      "total": "Total"
+    },
+    "resultMeta": {
+      "production": "Producción",
+      "transit": "Tránsito",
+      "arrival": "Llegada estimada",
+      "weight": "Peso taxable",
+      "pieces": "Piezas",
+      "area": "Superficie del panel",
+      "tracking": "Identificador de obra"
+    },
+    "notes": {
+      "fx": "Tipos ilustrativos: 1 USD = 7,15 CNY; 1 EUR = 7,75 CNY. La factura usa el tipo del día de embarque.",
+      "duty": "El arancel es una estimación que incluye IVA/impuestos especiales; la aduana de destino decide.",
+      "demo": "Entorno de demostración: el modelo de precios y las trazas son ilustrativos y no se guardan."
+    },
+    "errors": {
+      "size": "El tamaño del panel debe estar entre 10 y 200 cm por lado.",
+      "quantity": "La cantidad debe estar entre 1 y 500 piezas.",
+      "country": "Elija un código de país de destino válido.",
+      "grade": "El grado debe ser A, AA o AAA.",
+      "theme": "Tipo de tema desconocido.",
+      "framing": "Opción de encuadre desconocida."
+    },
+    "viewTrack": "Ver el seguimiento",
+    "apiHint": "El mismo modelo es invocable: POST /api/v1/orders o GET /api/v1/quote"
+  },
+  "logistics": {
+    "eyebrow": "Servicio de seguimiento",
+    "title": "Introduce un número: hay más que una línea en un mapa",
+    "intro": "El servicio de seguimiento une los hitos de producción y la etapa internacional en una sola cronología, y añade estado aduanero más temperatura, humedad y golpes dentro de la caja. Cada anomalía llega con una acción recomendada.",
+    "formLabel": "Identificador de obra / número de guía",
+    "formPlaceholder": "p. ej. WSA-2026-8842",
+    "submit": "Rastrear",
+    "demoHint": "Números de demo",
+    "loading": "Consultando…",
+    "sampleBadge": "Datos de ejemplo",
+    "sections": {
+      "summary": "Resumen del envío",
+      "timeline": "Cronología de seguimiento",
+      "customs": "Aduana y cumplimiento",
+      "condition": "Condiciones dentro de la caja",
+      "package": "Embalaje y peso"
+    },
+    "fields": {
+      "status": "Estado actual",
+      "carrier": "Transportista",
+      "service": "Servicio",
+      "origin": "Origen",
+      "destination": "Destino",
+      "awb": "Guía aérea",
+      "eta": "Llegada estimada",
+      "lastUpdate": "Última actualización",
+      "pieces": "Piezas",
+      "weight": "Peso taxable",
+      "box": "Caja exterior",
+      "fumigation": "Fumigación de embalaje de madera",
+      "hsCode": "Clasificación HS",
+      "declared": "Valor declarado",
+      "customsStatus": "Estado aduanero",
+      "temperature": "Temperatura",
+      "humidity": "Humedad relativa",
+      "shock": "Golpe máximo",
+      "humidityNote": "Conservación recomendada del panel de paja: 15–25 °C, 45–60 % HR."
+    },
+    "statuses": {
+      "production": "En producción",
+      "packed": "Embalado, listo para recogida",
+      "in_transit": "En tránsito internacional",
+      "customs_hold": "Retenido en aduana",
+      "out_for_delivery": "En reparto",
+      "delivered": "Entregado",
+      "exception": "Incidencia"
+    },
+    "milestones": {
+      "order_confirmed": "Pedido confirmado",
+      "quality_check": "Control y gradación",
+      "packed": "Embalaje de exportación y fumigación",
+      "export_customs": "Despacho de exportación",
+      "line_haul": "Transporte internacional",
+      "import_customs": "Despacho de importación",
+      "out_for_delivery": "Última milla",
+      "delivered": "Entrega completada"
+    },
+    "alerts": {
+      "humidity_high": "La humedad dentro de la caja salió de la banda segura. Desembale en una habitación seca y ventilada, sin sol directo.",
+      "customs_hold": "La aduana pide documentación adicional. Nuestro agente ya actúa; la liberación suele tardar 1–3 días hábiles.",
+      "shock": "Se registró un pico de golpe anormal. Grabe la apertura al recibir: la rotura está cubierta.",
+      "on_time": "Cronograma normal; entrega prevista según la ETA indicada."
+    },
+    "errors": {
+      "notFound": "No hay ningún envío con ese número. Revíselo o use uno de los números de demo de abajo.",
+      "invalidFormat": "Formato de número no válido. Los identificadores tienen la forma WSA-2026-8842.",
+      "empty": "Introduzca un identificador de obra o un número de guía."
+    },
+    "place": {
+      "origin": "Centro de origen / puerto de exportación",
+      "linehaul": "Transporte internacional",
+      "destination": "Destino"
+    },
+    "documents": [
+      "Factura comercial",
+      "Lista de embalaje",
+      "Certificado de fumigación NIMF 15",
+      "Declaración de la obra"
+    ],
+    "apiTitle": "API para desarrolladores",
+    "apiIntro": "El mismo servicio se expone como JSON HTTP para integrarlo en su tienda, ERP o consola de atención.",
+    "apiEndpoint": "Endpoint",
+    "apiDesc": "Descripción",
+    "apiRows": [
+      {
+        "endpoint": "GET /api/v1/track/:no",
+        "desc": "Seguimiento por número: estado, cronología, aduana y datos ambientales."
+      },
+      {
+        "endpoint": "POST /api/v1/track",
+        "desc": "Consulta por lotes con cuerpo { \"numbers\": [\"WSA-2026-8842\", …] }, hasta 20 por llamada."
+      },
+      {
+        "endpoint": "GET /api/v1/quote?…",
+        "desc": "Prueba del modelo de precios con los mismos parámetros del formulario."
+      },
+      {
+        "endpoint": "POST /api/v1/orders",
+        "desc": "Crea un encargo: devuelve el detalle del precio y un nuevo identificador."
+      },
+      {
+        "endpoint": "GET /api/v1/countries",
+        "desc": "Destinos admitidos, zonas de flete y base imponible."
+      },
+      {
+        "endpoint": "GET /api/health",
+        "desc": "Estado del servicio e idiomas cargados."
+      }
+    ],
+    "apiNote": "En producción conviene añadir autenticación (firma HMAC u OAuth2), límites de caudal y claves de idempotencia; la demo no las tiene."
+  },
+  "order": {
+    "title": "Pedido creado",
+    "intro": "Este es el identificador de obra y el resumen de la cotización. Úselo en el servicio de seguimiento.",
+    "trackingLabel": "Identificador de obra",
+    "copy": "Copiar número",
+    "copied": "Copiado",
+    "trackNow": "Rastrear este envío",
+    "again": "Pedir otra cotización"
+  },
+  "footer": {
+    "columns": {
+      "platform": "Plataforma",
+      "service": "Servicios",
+      "notice": "Avisos"
+    },
+    "disclaimer": "Demostración de producto: trazas, tipos de cambio, aranceles y modelo de precios son ilustrativos. La operación real exige APIs de transportistas, sistema aduanero y revisión de cumplimiento.",
+    "rights": "Plataforma transfronteriza de arte en paja de trigo · demo",
+    "backToTop": "Volver arriba"
+  },
+  "common": {
+    "skip": "Saltar al contenido principal",
+    "days": "días",
+    "pieces": "piezas",
+    "perPiece": "pza",
+    "copy": "Copiar",
+    "notFoundTitle": "Página no encontrada",
+    "notFoundText": "Vuelva por la navegación o regrese al inicio.",
+    "home": "Volver al inicio",
+    "invalidRequest": "Parámetros de solicitud no válidos.",
+    "serverError": "Servicio no disponible temporalmente, reinténtelo."
+  },
+  "assistant": {
+    "launcher": "Estudio IA",
+    "title": "Estudio IA · vista previa en paja",
+    "subtitle": "Di un tema y verás una pieza real antes del presupuesto",
+    "open": "Abrir el estudio IA",
+    "close": "Cerrar el estudio IA",
+    "placeholder": "Cuéntame la idea — p. ej. crisantemo y pájaro, 60×90 cm, para un cliente en Alemania",
+    "send": "Enviar",
+    "thinking": "Colocando la paja…",
+    "welcome": "Hola, soy tu asesor IA. Dime tema, tamaño u ocasión y dibujaré un boceto en marquetería de paja con precio y plazo orientativos.",
+    "disclaimer": "Las fotos de referencia son pinturas de paja reales; el taller confirma el dibujo y las medidas finales.",
+    "error": "No se pudo enviar. Inténtalo de nuevo o usa la página de cotización.",
+    "labelArt": "Referencia real",
+    "labelQuote": "Estimación",
+    "labelProduction": "Producción",
+    "labelTransit": "Tránsito",
+    "ctaCustom": "Cotizar con estos datos",
+    "ctaTrack": "Ver seguimiento",
+    "ctaWorks": "Ver el archivo",
+    "chips": [
+      "Dibuja un crisantemo y un pájaro",
+      "¿Cuánto cuesta un paisaje 60×90?",
+      "¿Dónde está mi paquete?",
+      "Un regalo para un cliente"
+    ],
+    "motifs": {
+      "chrysanthemum-bird": "Crisantemo y pájaro",
+      "panda-bamboo": "Panda entre bambú",
+      "horse": "Ocho caballos",
+      "huangshan": "Nubes de Huangshan",
+      "apsara": "Apsara de Dunhuang",
+      "opera-mask": "Máscara de ópera de Pekín",
+      "river-bridge": "Rollo del puente",
+      "geometric": "Marquetería geométrica",
+      "logo": "Monograma de trigo"
+    },
+    "replies": {
+      "greeting": "Hola, soy el asesor IA. Dime tema, tamaño u ocasión y primero sacaré una referencia real del archivo, luego precio y plazo.",
+      "draw": "Aquí tienes una pieza real del archivo, la más cercana a «{{motif}}»: un encargo de {{w}}×{{h}} cm puede seguir esta composición. Dime otro tema o tamaño para otra referencia.",
+      "price": "Para {{w}}×{{h}} cm, {{grade}}, tema {{theme}}, {{framing}}: unos {{price}} todo incluido, {{days}} días de fabricación, {{transit}} días de tránsito, llegada a {{country}} hacia {{arrival}}.",
+      "craft": "La paja se ahuma, se blanquea y se tiñe, y se corta en láminas. El tostado crea las sombras; las piezas se recortan y se incrustan capa a capa sobre un fondo oscuro. Sin pigmentos: el brillo es de la paja.",
+      "gift": "Para regalo de empresa elegiría una pieza AA de 30 a 60 cm — crisantemo, paisaje o logo — con caja y certificado bilingüe. El embalaje de exportación ya está en la cotización.",
+      "wholesale": "Desde 10 piezas planificamos en nuestra red de talleres y fijamos un mismo baño de tinte; el plazo depende del tema y se pueden hacer envíos parciales.",
+      "size": "Tamaños habituales: 30×40 pequeño, 45×60 estándar, 90×50 grande; cualquier lado entre 10 y 200 cm es posible.",
+      "track": "{{no}} está ahora en {{status}}; entrega prevista {{eta}}. El detalle está en la página de seguimiento.",
+      "trackMissing": "No encuentro ese número. Revisa el formato WSA-AAAA-NNNN o abre la página de seguimiento.",
+      "human": "Un asesor del taller atiende de lunes a viernes, 9:00–18:00 (UTC+8). También puedes enviar una cotización y respondemos con tus datos exactos.",
+      "fallback": "Puedo ① sacar una foto de referencia real, ② estimar precio y plazo, ③ seguir un envío. Empieza por un tema y un tamaño.",
+      "priceFallback": "Esas medidas se salen del taller: de 10 a 200 cm por lado. Dime otro tamaño y recalculo."
+    },
+    "errors": {
+      "empty": "Dime algo — por ejemplo «dibuja un panda»."
+    },
+    "section": {
+      "eyebrow": "Servicio IA",
+      "title": "Un asesor IA que enseña piezas reales",
+      "intro": "Lo artesanal suele implicar esperas: primero el boceto, luego el precio. Aquí el boceto, el precio y el número de seguimiento viven en una sola conversación, en seis idiomas.",
+      "steps": [
+        {
+          "title": "Una frase basta",
+          "text": "Tema, tamaño, ocasión — en chino, inglés, francés, español, japonés o coreano."
+        },
+        {
+          "title": "Ver una pieza real",
+          "text": "Saca una foto real del mismo género, sin collages de banco de imágenes."
+        },
+        {
+          "title": "El precio viene incluido",
+          "text": "El mismo modelo devuelve precio, plazo de producción y ventana de tránsito a tu país."
+        }
+      ],
+      "prompts": [
+        "Dibuja un tema floral, 60×90 cm",
+        "Precio y plazo de un paisaje",
+        "¿Dónde está mi paquete?"
+      ],
+      "cta": "Abrir el asesor IA",
+      "note": "Las fotos son piezas reales; el dibujo final lo confirma el taller."
+    },
+    "launcherShort": "Estudio IA"
+  }
+}

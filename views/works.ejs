@@ -1,0 +1,25 @@
+<%- include('partials/head', { title: t('nav.works'), bodyClass: 'works' }) %>
+<%- include('partials/header') %>
+
+<section class="page-head">
+  <div class="shell">
+    <p class="eyebrow"><%= L.works.eyebrow %></p>
+    <h1><%= L.works.title %></h1>
+    <p class="lede"><%= L.works.intro %></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="shell">
+    <div class="works-grid">
+<% works.forEach(function (work) { %>      <%- include('partials/work-card', { work: work }) %>
+<% }) %>    </div>
+    <p class="grade-note"><%= L.works.gradeNote %></p>
+    <p class="section-actions">
+      <a class="btn btn-primary" href="/<%= lang %>/custom"><%= L.works.more %></a>
+      <a class="btn btn-ghost" href="/<%= lang %>/track"><%= t('nav.logistics') %></a>
+    </p>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

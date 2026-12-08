@@ -1,0 +1,10 @@
+[
+  { "id": "wushan", "motif": "huangshan", "theme": "landscape", "grade": "AAA", "width": 70, "height": 70, "hours": 150, "priceCny": [6800, 9200], "image": "/images/works/wushan.jpg" },
+  { "id": "lingtai", "motif": "huangshan", "theme": "landscape", "grade": "AA", "width": 90, "height": 60, "hours": 110, "priceCny": [4200, 5800], "image": "/images/works/lingtai.jpg" },
+  { "id": "peacock", "motif": "chrysanthemum-bird", "theme": "floral", "grade": "AA", "width": 45, "height": 46, "hours": 70, "priceCny": [2600, 3600], "image": "/images/works/peacock.jpg" },
+  { "id": "qingming", "motif": "river-bridge", "theme": "figure", "grade": "AAA", "width": 150, "height": 90, "hours": 260, "priceCny": [12000, 16800], "image": "/images/works/qingming.jpg" },
+  { "id": "baili", "motif": "huangshan", "theme": "landscape", "grade": "AA", "width": 80, "height": 45, "hours": 95, "priceCny": [3600, 4800], "image": "/images/works/baili.jpg" },
+  { "id": "scroll", "motif": "river-bridge", "theme": "figure", "grade": "AAA", "width": 120, "height": 60, "hours": 210, "priceCny": [9600, 13800], "image": "/images/works/scroll.jpg" },
+  { "id": "harvest", "motif": "chrysanthemum-bird", "theme": "landscape", "grade": "AA", "width": 110, "height": 50, "hours": 120, "priceCny": [4800, 6400], "image": "/images/works/harvest.jpg" },
+  { "id": "exhibition", "motif": "apsara", "theme": "figure", "grade": "AAA", "width": 60, "height": 45, "hours": 120, "priceCny": [5200, 7200], "image": "/images/works/exhibition.jpg" }
+]

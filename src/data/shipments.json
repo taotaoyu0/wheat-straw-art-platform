@@ -1,0 +1,78 @@
+{
+  "note": "Demo shipment seeds. Progress is expressed as the index of the last completed milestone (see countries.json). Dates are derived from `daysAgo` at request time so the demo never shows a stale timeline.",
+  "shipments": [
+    {
+      "trackingNo": "WSA-2026-8842",
+      "country": "DE",
+      "carrier": "sf-intl",
+      "progressIndex": 4,
+      "daysAgo": 11,
+      "theme": "landscape",
+      "grade": "AA",
+      "width": 60,
+      "height": 90,
+      "pieces": 1,
+      "declaredCny": 3480,
+      "condition": { "temperatureC": 21.4, "humidityPct": 52, "peakShockG": 1.6 }
+    },
+    {
+      "trackingNo": "WSA-2026-1007",
+      "country": "US",
+      "carrier": "dhl",
+      "progressIndex": 4,
+      "daysAgo": 14,
+      "theme": "figure",
+      "grade": "AAA",
+      "width": 45,
+      "height": 65,
+      "pieces": 2,
+      "declaredCny": 8600,
+      "customsStatus": "hold",
+      "customsNote": { "zh-CN": "海关要求补充作品材质与产地说明", "en": "Additional material and origin statement requested", "fr": "Déclaration complémentaire de matière et d'origine demandée", "es": "Se pide declaración adicional de material y origen" },
+      "condition": { "temperatureC": 24.8, "humidityPct": 63, "peakShockG": 2.1 }
+    },
+    {
+      "trackingNo": "WSA-2025-3312",
+      "country": "JP",
+      "carrier": "cainiao",
+      "progressIndex": 7,
+      "daysAgo": 26,
+      "theme": "apsara",
+      "grade": "AA",
+      "width": 40,
+      "height": 55,
+      "pieces": 1,
+      "declaredCny": 2260,
+      "condition": { "temperatureC": 19.6, "humidityPct": 48, "peakShockG": 1.2 }
+    },
+    {
+      "trackingNo": "WSA-2026-0518",
+      "country": "FR",
+      "carrier": "ems",
+      "progressIndex": 1,
+      "daysAgo": 4,
+      "theme": "calligraphy",
+      "grade": "AAA",
+      "width": 32,
+      "height": 120,
+      "pieces": 1,
+      "declaredCny": 4120,
+      "condition": { "temperatureC": 18.2, "humidityPct": 44, "peakShockG": 0.4 }
+    },
+    {
+      "trackingNo": "WSA-2026-4200",
+      "country": "SG",
+      "carrier": "sf-intl",
+      "progressIndex": 6,
+      "status": "exception",
+      "daysAgo": 9,
+      "theme": "logo",
+      "grade": "A",
+      "width": 35,
+      "height": 35,
+      "pieces": 12,
+      "declaredCny": 9600,
+      "condition": { "temperatureC": 27.3, "humidityPct": 68, "peakShockG": 4.2, "shockEvent": { "zh-CN": "干线段装卸记录到 4.2 G 峰值", "en": "4.2 G peak logged during line-haul handling", "fr": "Pic de 4,2 G relevé pendant la manutention", "es": "Pico de 4,2 G registrado en la manipulación" } }
+    }
+  ]
+}

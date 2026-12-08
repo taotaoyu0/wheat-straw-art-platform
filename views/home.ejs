@@ -1,0 +1,190 @@
+<%- include('partials/head', { title: L.meta.siteName, bodyClass: 'home' }) %>
+<%- include('partials/header') %>
+
+<section class="hero">
+  <div class="shell hero-inner">
+    <p class="eyebrow hero-badge"><%= L.hero.badge %></p>
+    <h1><%= L.hero.title %></h1>
+    <p class="lede"><%= L.hero.subtitle %></p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/<%= lang %>/custom"><%= L.hero.ctaCustom %></a>
+      <a class="btn btn-ghost" href="/<%= lang %>/track"><%= L.hero.ctaTrack %></a>
+    </div>
+    <dl class="hero-stats">
+<% L.hero.stats.forEach(function (stat) { %>      <div><dt><%= stat.value %></dt><dd><%= stat.label %></dd></div>
+<% }) %>    </dl>
+  </div>
+</section>
+
+<section class="section" id="background">
+  <div class="shell">
+    <header class="section-head">
+      <p class="eyebrow"><%= L.background.eyebrow %></p>
+      <h2><%= L.background.title %></h2>
+    </header>
+    <div class="two-col">
+      <div class="prose">
+<% L.background.paragraphs.forEach(function (para) { %>        <p><%= para %></p>
+<% }) %>      </div>
+      <ol class="timeline-list">
+        <li class="timeline-title"><%= L.background.timelineTitle %></li>
+<% L.background.timeline.forEach(function (item) { %>        <li>
+          <span class="timeline-year"><%= item.year %></span>
+          <div><strong><%= item.title %></strong><p><%= item.text %></p></div>
+        </li>
+<% }) %>      </ol>
+    </div>
+    <h3 class="sub-head"><%= L.background.painTitle %></h3>
+    <div class="grid grid-4">
+<% L.background.pains.forEach(function (pain) { %>      <article class="card pain">
+        <h4><%= pain.title %></h4>
+        <p><%= pain.text %></p>
+      </article>
+<% }) %>    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="innovation">
+  <div class="shell">
+    <header class="section-head">
+      <p class="eyebrow"><%= L.innovation.eyebrow %></p>
+      <h2><%= L.innovation.title %></h2>
+      <p class="lede"><%= L.innovation.intro %></p>
+    </header>
+    <div class="grid grid-3">
+<% L.innovation.items.forEach(function (item, index) { %>      <article class="card innovation">
+        <span class="chip"><%= String(index + 1).padStart(2, '0') %> · <%= item.tag %></span>
+        <h3><%= item.title %></h3>
+        <p><%= item.text %></p>
+      </article>
+<% }) %>    </div>
+  </div>
+</section>
+
+<section class="section" id="value">
+  <div class="shell">
+    <header class="section-head">
+      <p class="eyebrow"><%= L.value.eyebrow %></p>
+      <h2><%= L.value.title %></h2>
+      <p class="lede"><%= L.value.intro %></p>
+    </header>
+    <div class="grid grid-4 value-grid">
+<% L.value.cards.forEach(function (card) { %>      <article class="card value">
+        <h3><%= card.title %></h3>
+        <p><%= card.text %></p>
+        <p class="metric"><strong><%= card.metric %></strong><span><%= card.metricLabel %></span></p>
+      </article>
+<% }) %>    </div>
+    <h3 class="sub-head"><%= L.value.audienceTitle %></h3>
+    <div class="grid grid-4">
+<% L.value.audiences.forEach(function (audience) { %>      <article class="audience">
+        <h4><%= audience.title %></h4>
+        <p><%= audience.text %></p>
+      </article>
+<% }) %>    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="works">
+  <div class="shell">
+    <header class="section-head">
+      <p class="eyebrow"><%= L.works.eyebrow %></p>
+      <h2><%= L.works.title %></h2>
+      <p class="lede"><%= L.works.intro %></p>
+    </header>
+    <div class="works-grid works-grid--teaser">
+<% works.slice(0, 4).forEach(function (work) { %>      <%- include('partials/work-card', { work: work }) %>
+<% }) %>    </div>
+    <p class="section-actions">
+      <a class="btn btn-ghost" href="/<%= lang %>/works"><%= t('nav.works') %> →</a>
+      <a class="btn btn-primary" href="/<%= lang %>/custom"><%= L.works.more %></a>
+    </p>
+  </div>
+</section>
+
+<section class="section section-ai" id="ai">
+  <div class="shell ai-split">
+    <div class="ai-copy">
+      <p class="eyebrow"><%= L.assistant.section.eyebrow %></p>
+      <h2><%= L.assistant.section.title %></h2>
+      <p class="lede"><%= L.assistant.section.intro %></p>
+      <ol class="ai-steps">
+<% L.assistant.section.steps.forEach(function (step, index) { %>        <li>
+          <span class="ai-step-no"><%= String(index + 1).padStart(2, '0') %></span>
+          <div><strong><%= step.title %></strong><p><%= step.text %></p></div>
+        </li>
+<% }) %>      </ol>
+      <div class="section-actions">
+        <button class="btn btn-primary" type="button" data-ai-open data-ai-prompt="<%= L.assistant.section.prompts[0] %>"><%= L.assistant.section.cta %></button>
+        <a class="btn btn-ghost" href="/<%= lang %>/works"><%= L.assistant.ctaWorks %></a>
+      </div>
+      <p class="note ai-note"><%= L.assistant.section.note %></p>
+    </div>
+    <figure class="ai-mock">
+      <div class="ai-mock-head">
+        <span class="ai-live-dot" aria-hidden="true"></span>
+        <%= L.assistant.title %>
+      </div>
+      <div class="ai-mock-log">
+        <p class="ai-mock-user"><%= L.assistant.section.prompts[0] %></p>
+        <div class="ai-mock-art">
+          <img src="<%= aiSample.artInfo.src %>" alt="<%= t('works.items.' + aiSample.id + '.title') %>" loading="lazy" decoding="async">
+        </div>
+        <p class="ai-mock-meta"><span class="chip"><%= L.assistant.labelArt %></span> <strong><%= t('works.items.' + aiSample.id + '.title') %></strong> · 60 × 90 cm</p>
+        <p class="ai-mock-credit">
+<% if (aiSample.artInfo.credit) { %>          <a href="<%= aiSample.artInfo.credit.source %>" rel="noopener nofollow" target="_blank"><%= t('works.photoCredit') %>: <%= aiSample.artInfo.credit.author %></a>
+<% } %>        </p>
+        <p class="ai-mock-quote"><span><%= L.assistant.labelQuote %></span><strong><%= aiQuote.ok ? money(aiQuote.lines.total) : '' %></strong><em><%= aiQuote.ok ? aiQuote.days.production + ' ' + t('common.days') : '' %></em></p>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="process">
+  <div class="shell">
+    <header class="section-head">
+      <p class="eyebrow"><%= L.process.eyebrow %></p>
+      <h2><%= L.process.title %></h2>
+      <p class="lede"><%= L.process.intro %></p>
+    </header>
+    <ol class="process-grid">
+<% L.process.steps.forEach(function (step, index) { %>      <li class="card process-step">
+        <span class="step-no"><%= String(index + 1).padStart(2, '0') %></span>
+        <h3><%= step.title %></h3>
+        <p><%= step.text %></p>
+      </li>
+<% }) %>    </ol>
+  </div>
+</section>
+
+<section class="section section-track" id="track">
+  <div class="shell track-split">
+    <div>
+      <p class="eyebrow"><%= L.logistics.eyebrow %></p>
+      <h2><%= L.logistics.title %></h2>
+      <p class="lede"><%= L.logistics.intro %></p>
+      <form class="track-form" method="get" action="/<%= lang %>/track">
+        <label for="hero-track"><%= L.logistics.formLabel %></label>
+        <div class="track-row">
+          <input id="hero-track" name="no" inputmode="text" autocomplete="off" placeholder="<%= L.logistics.formPlaceholder %>" pattern="WSA-\d{4}-\d{4}" required>
+          <button class="btn btn-primary" type="submit"><%= L.logistics.submit %></button>
+        </div>
+      </form>
+      <p class="demo-hint"><%= L.logistics.demoHint %>:
+<% demoNumbers.forEach(function (no, index) { %><a href="/<%= lang %>/track?no=<%= no %>"><%= no %></a><%= index === demoNumbers.length - 1 ? '' : ' · ' %>
+<% }) %>      </p>
+    </div>
+    <div class="track-preview">
+      <div class="preview-head">
+        <span class="status-chip status-in_transit"><%= t('logistics.statuses.in_transit') %></span>
+        <strong>WSA-2026-8842</strong>
+      </div>
+      <ul class="mini-timeline">
+<% previewSteps.forEach(function (row) { %>        <li class="<%= row[2] %>"><span class="dot"></span><%= t('logistics.milestones.' + row[0]) %><em><%= row[1] === null ? t('logistics.fields.eta') + ': ' + formatDate(previewEta) : formatDate(row[1]) %></em></li>
+<% }) %>      </ul>
+      <a class="btn btn-ghost" href="/<%= lang %>/track?no=WSA-2026-8842"><%= L.order.trackNow %> →</a>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

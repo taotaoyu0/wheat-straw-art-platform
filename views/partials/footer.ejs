@@ -1,0 +1,35 @@
+</main>
+<footer class="site-footer">
+  <div class="shell footer-grid">
+    <div>
+      <h3><%= t('footer.columns.platform') %></h3>
+      <ul>
+        <li><a href="/<%= lang %>#background"><%= t('nav.background') %></a></li>
+        <li><a href="/<%= lang %>#innovation"><%= t('nav.innovation') %></a></li>
+        <li><a href="/<%= lang %>#value"><%= t('nav.value') %></a></li>
+        <li><a href="/<%= lang %>/works"><%= t('nav.works') %></a></li>
+      </ul>
+    </div>
+    <div>
+      <h3><%= t('footer.columns.service') %></h3>
+      <ul>
+        <li><a href="/<%= lang %>/custom"><%= t('nav.custom') %></a></li>
+        <li><a href="/<%= lang %>/track"><%= t('nav.logistics') %></a></li>
+        <li><a href="/<%= lang %>/custom#process"><%= t('nav.process') %></a></li>
+        <li><a href="/api/health">GET /api/health</a></li>
+      </ul>
+    </div>
+    <div class="footer-note">
+      <h3><%= t('footer.columns.notice') %></h3>
+      <p><%= t('footer.disclaimer') %></p>
+      <p class="footer-meta"><%= t('footer.rights') %> · <%= locales.map(function (item) { return item.name; }).join(' / ') %></p>
+    </div>
+  </div>
+  <div class="shell footer-bottom">
+    <a href="#main"><%= t('footer.backToTop') %> ↑</a>
+  </div>
+</footer>
+<script src="/js/app.js?v=20261215" defer></script>
+<script src="/js/assistant.js?v=20261215" defer></script>
+</body>
+</html>

@@ -1,0 +1,466 @@
+{
+  "originCity": {
+    "zh-CN": "安徽阜阳",
+    "en": "Fuyang, Anhui",
+    "fr": "Fuyang, Anhui",
+    "es": "Fuyang, Anhui",
+    "ja": "中国安徽省阜陽",
+    "ko": "중국 안후이성 푸양"
+  },
+  "hsCode": "4602.19",
+  "countries": [
+    {
+      "code": "US",
+      "names": {
+        "zh-CN": "美国",
+        "en": "United States",
+        "fr": "États-Unis",
+        "es": "Estados Unidos",
+        "ja": "アメリカ",
+        "ko": "미국"
+      },
+      "city": "Los Angeles",
+      "zone": "americas",
+      "transitDays": [
+        7,
+        11
+      ],
+      "freightRate": 46,
+      "dutyRate": 0.08
+    },
+    {
+      "code": "CA",
+      "names": {
+        "zh-CN": "加拿大",
+        "en": "Canada",
+        "fr": "Canada",
+        "es": "Canadá",
+        "ja": "カナダ",
+        "ko": "캐나다"
+      },
+      "city": "Toronto",
+      "zone": "americas",
+      "transitDays": [
+        8,
+        12
+      ],
+      "freightRate": 45,
+      "dutyRate": 0.1
+    },
+    {
+      "code": "MX",
+      "names": {
+        "zh-CN": "墨西哥",
+        "en": "Mexico",
+        "fr": "Mexique",
+        "es": "México",
+        "ja": "メキシコ",
+        "ko": "멕시코"
+      },
+      "city": "Mexico City",
+      "zone": "americas",
+      "transitDays": [
+        10,
+        15
+      ],
+      "freightRate": 48,
+      "dutyRate": 0.16
+    },
+    {
+      "code": "BR",
+      "names": {
+        "zh-CN": "巴西",
+        "en": "Brazil",
+        "fr": "Brésil",
+        "es": "Brasil",
+        "ja": "ブラジル",
+        "ko": "브라질"
+      },
+      "city": "São Paulo",
+      "zone": "americas",
+      "transitDays": [
+        12,
+        18
+      ],
+      "freightRate": 52,
+      "dutyRate": 0.2
+    },
+    {
+      "code": "GB",
+      "names": {
+        "zh-CN": "英国",
+        "en": "United Kingdom",
+        "fr": "Royaume-Uni",
+        "es": "Reino Unido",
+        "ja": "イギリス",
+        "ko": "영국"
+      },
+      "city": "London",
+      "zone": "europe",
+      "transitDays": [
+        7,
+        10
+      ],
+      "freightRate": 44,
+      "dutyRate": 0.2
+    },
+    {
+      "code": "DE",
+      "names": {
+        "zh-CN": "德国",
+        "en": "Germany",
+        "fr": "Allemagne",
+        "es": "Alemania",
+        "ja": "ドイツ",
+        "ko": "독일"
+      },
+      "city": "Munich",
+      "zone": "europe",
+      "transitDays": [
+        7,
+        11
+      ],
+      "freightRate": 43,
+      "dutyRate": 0.19
+    },
+    {
+      "code": "FR",
+      "names": {
+        "zh-CN": "法国",
+        "en": "France",
+        "fr": "France",
+        "es": "Francia",
+        "ja": "フランス",
+        "ko": "프랑스"
+      },
+      "city": "Paris",
+      "zone": "europe",
+      "transitDays": [
+        7,
+        11
+      ],
+      "freightRate": 43,
+      "dutyRate": 0.2
+    },
+    {
+      "code": "IT",
+      "names": {
+        "zh-CN": "意大利",
+        "en": "Italy",
+        "fr": "Italie",
+        "es": "Italia",
+        "ja": "イタリア",
+        "ko": "이탈리아"
+      },
+      "city": "Milan",
+      "zone": "europe",
+      "transitDays": [
+        8,
+        12
+      ],
+      "freightRate": 45,
+      "dutyRate": 0.22
+    },
+    {
+      "code": "ES",
+      "names": {
+        "zh-CN": "西班牙",
+        "en": "Spain",
+        "fr": "Espagne",
+        "es": "España",
+        "ja": "スペイン",
+        "ko": "스페인"
+      },
+      "city": "Madrid",
+      "zone": "europe",
+      "transitDays": [
+        8,
+        12
+      ],
+      "freightRate": 45,
+      "dutyRate": 0.21
+    },
+    {
+      "code": "NL",
+      "names": {
+        "zh-CN": "荷兰",
+        "en": "Netherlands",
+        "fr": "Pays-Bas",
+        "es": "Países Bajos",
+        "ja": "オランダ",
+        "ko": "네덜란드"
+      },
+      "city": "Amsterdam",
+      "zone": "europe",
+      "transitDays": [
+        7,
+        10
+      ],
+      "freightRate": 42,
+      "dutyRate": 0.21
+    },
+    {
+      "code": "SE",
+      "names": {
+        "zh-CN": "瑞典",
+        "en": "Sweden",
+        "fr": "Suède",
+        "es": "Suecia",
+        "ja": "スウェーデン",
+        "ko": "스웨덴"
+      },
+      "city": "Stockholm",
+      "zone": "europe",
+      "transitDays": [
+        8,
+        12
+      ],
+      "freightRate": 46,
+      "dutyRate": 0.25
+    },
+    {
+      "code": "JP",
+      "names": {
+        "zh-CN": "日本",
+        "en": "Japan",
+        "fr": "Japon",
+        "es": "Japón",
+        "ja": "日本",
+        "ko": "일본"
+      },
+      "city": "Tokyo",
+      "zone": "asia",
+      "transitDays": [
+        4,
+        7
+      ],
+      "freightRate": 32,
+      "dutyRate": 0.1
+    },
+    {
+      "code": "KR",
+      "names": {
+        "zh-CN": "韩国",
+        "en": "South Korea",
+        "fr": "Corée du Sud",
+        "es": "Corea del Sur",
+        "ja": "韓国",
+        "ko": "한국"
+      },
+      "city": "Seoul",
+      "zone": "asia",
+      "transitDays": [
+        4,
+        6
+      ],
+      "freightRate": 30,
+      "dutyRate": 0.1
+    },
+    {
+      "code": "SG",
+      "names": {
+        "zh-CN": "新加坡",
+        "en": "Singapore",
+        "fr": "Singapour",
+        "es": "Singapur",
+        "ja": "シンガポール",
+        "ko": "싱가포르"
+      },
+      "city": "Singapore",
+      "zone": "asia",
+      "transitDays": [
+        5,
+        8
+      ],
+      "freightRate": 29,
+      "dutyRate": 0.09
+    },
+    {
+      "code": "TH",
+      "names": {
+        "zh-CN": "泰国",
+        "en": "Thailand",
+        "fr": "Thaïlande",
+        "es": "Tailandia",
+        "ja": "タイ",
+        "ko": "태국"
+      },
+      "city": "Bangkok",
+      "zone": "asia",
+      "transitDays": [
+        5,
+        9
+      ],
+      "freightRate": 28,
+      "dutyRate": 0.12
+    },
+    {
+      "code": "AE",
+      "names": {
+        "zh-CN": "阿联酋",
+        "en": "United Arab Emirates",
+        "fr": "Émirats arabes unis",
+        "es": "Emiratos Árabes Unidos",
+        "ja": "アラブ首長国連邦",
+        "ko": "아랍에미리트"
+      },
+      "city": "Dubai",
+      "zone": "mideast",
+      "transitDays": [
+        9,
+        13
+      ],
+      "freightRate": 41,
+      "dutyRate": 0.05
+    },
+    {
+      "code": "AU",
+      "names": {
+        "zh-CN": "澳大利亚",
+        "en": "Australia",
+        "fr": "Australie",
+        "es": "Australia",
+        "ja": "オーストラリア",
+        "ko": "호주"
+      },
+      "city": "Melbourne",
+      "zone": "oceania",
+      "transitDays": [
+        8,
+        12
+      ],
+      "freightRate": 40,
+      "dutyRate": 0.1
+    },
+    {
+      "code": "NZ",
+      "names": {
+        "zh-CN": "新西兰",
+        "en": "New Zealand",
+        "fr": "Nouvelle-Zélande",
+        "es": "Nueva Zelanda",
+        "ja": "ニュージーランド",
+        "ko": "뉴질랜드"
+      },
+      "city": "Auckland",
+      "zone": "oceania",
+      "transitDays": [
+        9,
+        14
+      ],
+      "freightRate": 42,
+      "dutyRate": 0.12
+    },
+    {
+      "code": "ZA",
+      "names": {
+        "zh-CN": "南非",
+        "en": "South Africa",
+        "fr": "Afrique du Sud",
+        "es": "Sudáfrica",
+        "ja": "南アフリカ",
+        "ko": "남아프리카"
+      },
+      "city": "Cape Town",
+      "zone": "africa",
+      "transitDays": [
+        12,
+        18
+      ],
+      "freightRate": 51,
+      "dutyRate": 0.15
+    }
+  ],
+  "carriers": [
+    {
+      "id": "sf-intl",
+      "name": "SF International",
+      "service": {
+        "zh-CN": "国际空运专线",
+        "en": "Air express line",
+        "fr": "Ligne aérienne express",
+        "es": "Línea aérea exprés",
+        "ja": "国際航空専線",
+        "ko": "국제 항공 전용선"
+      }
+    },
+    {
+      "id": "cainiao",
+      "name": "Cainiao Global",
+      "service": {
+        "zh-CN": "跨境电商优先",
+        "en": "Cross-border e-commerce priority",
+        "fr": "Priorité e-commerce transfrontalier",
+        "es": "Prioridad e-commerce transfronterizo",
+        "ja": "越境EC優先",
+        "ko": "크로스보더 이커머스 우선"
+      }
+    },
+    {
+      "id": "dhl",
+      "name": "DHL Express",
+      "service": {
+        "zh-CN": "门到门快件",
+        "en": "Door-to-door express",
+        "fr": "Express porte à porte",
+        "es": "Mensajería puerta a puerta",
+        "ja": "ドアツードア宅配",
+        "ko": "도어투도어 특송"
+      }
+    },
+    {
+      "id": "ems",
+      "name": "China EMS",
+      "service": {
+        "zh-CN": "文化产物专邮",
+        "en": "Cultural goods postal",
+        "fr": "Courrier biens culturels",
+        "es": "Correo de bienes culturales",
+        "ja": "文化財専用郵便",
+        "ko": "문화재 전용 우편"
+      }
+    }
+  ],
+  "milestones": [
+    {
+      "key": "order_confirmed",
+      "daysFromStart": 0,
+      "place": "origin"
+    },
+    {
+      "key": "quality_check",
+      "daysFromStart": 6,
+      "place": "origin"
+    },
+    {
+      "key": "packed",
+      "daysFromStart": 8,
+      "place": "origin"
+    },
+    {
+      "key": "export_customs",
+      "daysFromStart": 9,
+      "place": "origin"
+    },
+    {
+      "key": "line_haul",
+      "daysFromStart": 10,
+      "place": "transit"
+    },
+    {
+      "key": "import_customs",
+      "daysFromStart": 15,
+      "place": "destination"
+    },
+    {
+      "key": "out_for_delivery",
+      "daysFromStart": 17,
+      "place": "destination"
+    },
+    {
+      "key": "delivered",
+      "daysFromStart": 18,
+      "place": "destination"
+    }
+  ]
+}

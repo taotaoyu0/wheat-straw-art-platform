@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="<%= localeTag %>">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <% const pageTitle = (typeof title !== 'undefined' && title) ? title : null; %>
+  <title><%= pageTitle && pageTitle !== L.meta.siteName ? `${pageTitle} · ${L.meta.siteName}` : L.meta.siteName %></title>
+  <meta name="description" content="<%= L.meta.description %>">
+  <meta property="og:title" content="<%= L.meta.siteName %>">
+  <meta property="og:description" content="<%= L.meta.description %>">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#f6eedc">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css?v=20261215">
+<% locales.forEach(function (item) { %>  <link rel="alternate" hreflang="<%= item.code %>" href="/<%= item.code %>">
+<% }) %>  <link rel="alternate" hreflang="x-default" href="/<%= locales[0].code %>">
+</head>
+<body class="page-<%= typeof bodyClass !== 'undefined' ? bodyClass : 'home' %>">
+<div class="bg-carousel" aria-hidden="true">
+<% (backdrops || []).forEach(function (src) { %>  <span class="slide" style="background-image:url('<%= src %>')"></span>
+<% }) %></div>

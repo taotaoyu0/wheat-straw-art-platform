@@ -1,0 +1,430 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const { app } = require('../server.js');
+const images = require('../src/images.js');
+const pricing = require('../src/services/pricing.js');
+const logistics = require('../src/services/logistics.js');
+const orderService = require('../src/services/orders.js');
+const assistant = require('../src/services/assistant.js');
+const i18n = require('../src/i18n.js');
+
+const server = app.listen(0);
+const origin = () => `http://127.0.0.1:${server.address().port}`;
+
+test.after(() => server.close());
+
+test('locales: all dictionaries expose the same key tree', () => {
+  const paths = (node, prefix = '') =>
+    Object.entries(node).flatMap(([key, value]) =>
+      value && typeof value === 'object' && !Array.isArray(value) ? paths(value, `${prefix}${key}.`) : [`${prefix}${key}`]
+    );
+  const baseline = paths(i18n.dictionary('zh-CN')).sort();
+  for (const locale of i18n.SUPPORTED.filter((code) => code !== 'zh-CN')) {
+    assert.deepEqual(paths(i18n.dictionary(locale)).sort(), baseline, `${locale} key tree differs from zh-CN`);
+  }
+});
+
+test('i18n: translates, interpolates and falls back to zh-CN', () => {
+  assert.equal(i18n.translate('en', 'nav.background'), 'Background');
+  assert.equal(i18n.translate('fr', 'nav.logistics'), "Suivi d'envoi");
+  assert.equal(i18n.translate('es', 'nav.custom'), 'Cotizar');
+  assert.equal(i18n.translate('en', 'does.not.exist'), 'does.not.exist');
+});
+
+test('i18n: detectLocale honours Accept-Language weights', () => {
+  assert.equal(i18n.detectLocale('fr-CA,fr;q=0.9,en;q=0.5'), 'fr');
+  assert.equal(i18n.detectLocale('de,ja;q=0.8,es-MX;q=0.9'), 'es');
+  assert.equal(i18n.detectLocale('zh-TW,zh;q=0.9'), 'zh-CN');
+  assert.equal(i18n.detectLocale(undefined), 'zh-CN');
+});
+
+test('pricing: quote is deterministic and includes freight, duty and lead time', () => {
+  const params = { width: 60, height: 90, grade: 'AA', theme: 'landscape', framing: 'museum', quantity: 2, country: 'DE' };
+  const { generatedAt: _a, arrival: _b, ...first } = pricing.quote(params);
+  const { generatedAt: _c, arrival: _d, ...second } = pricing.quote(params);
+  assert.deepEqual(first, second);
+  const result = pricing.quote(params);
+  assert.ok(result.ok, JSON.stringify(result));
+  assert.equal(result.lines.total, result.lines.subtotal + result.lines.discount + result.lines.packing + result.lines.rush + result.lines.freight + result.lines.duty);
+  assert.ok(result.lines.discount <= 0, 'volume discount must not increase the price');
+  assert.ok(result.lines.freight > 0 && result.lines.duty > 0);
+  assert.ok(result.days.production > 0 && result.days.transitMin <= result.days.transitMax);
+  assert.ok(new Date(result.arrival.latest) > new Date(result.arrival.earliest));
+  assert.ok(new Date(result.arrival.earliest) >= new Date(result.generatedAt));
+});
+
+test('pricing: rejects invalid parameters with localizable error keys', () => {
+  const result = pricing.quote({ width: 5, height: 90, grade: 'X', theme: 'nope', framing: 'museum', quantity: 0, country: 'ZZ' });
+  assert.equal(result.ok, false);
+  const fields = result.errors.map((error) => error.field);
+  for (const field of ['size', 'quantity', 'grade', 'theme', 'country']) {
+    assert.ok(fields.includes(field), `missing error for ${field}`);
+  }
+});
+
+test('pricing: lead time stays plausible and the tracking ETA lands in the quoted window', () => {
+  const params = { width: 80, height: 120, grade: 'AAA', theme: 'figure', framing: 'museum', quantity: 6, country: 'US' };
+  const estimate = pricing.quote(params);
+  assert.ok(estimate.days.production > 20 && estimate.days.production <= 140, `production ${estimate.days.production}d out of range`);
+
+  const created = orderService.createOrder(params);
+  assert.ok(created.ok, JSON.stringify(created.errors));
+  const shipment = logistics.track(created.order.trackingNo, 'en').shipment;
+  const eta = new Date(shipment.eta).getTime();
+  const earliest = new Date(`${estimate.arrival.earliest}T00:00:00Z`).getTime();
+  const latest = new Date(`${estimate.arrival.latest}T23:59:59Z`).getTime();
+  assert.ok(eta >= earliest && eta <= latest, `ETA ${shipment.eta} outside ${estimate.arrival.earliest}..${estimate.arrival.latest}`);
+  assert.equal(shipment.status, 'production');
+  assert.equal(shipment.timeline.filter((event) => event.done).length, 1);
+  assert.ok(new Date(shipment.lastUpdate).getTime() <= Date.now());
+});
+
+test('logistics: demo shipment yields a full timeline with no future completed events', () => {
+  const { shipment } = logistics.track('WSA-2026-8842', 'en');
+  assert.equal(shipment.sample, false);
+  assert.equal(shipment.timeline.length, 8);
+  assert.equal(shipment.status, 'in_transit');
+  const now = Date.now();
+  shipment.timeline.filter((event) => event.done).forEach((event) => {
+    assert.ok(new Date(event.at).getTime() <= now + 60_000, `${event.key} completed in the future`);
+  });
+  assert.ok(shipment.timeline.every((event) => Boolean(event.at || event.plannedAt)));
+  const stamps = shipment.timeline.map((event) => new Date(event.at || event.plannedAt).getTime());
+  assert.deepEqual([...stamps].sort((a, b) => a - b), stamps, 'timeline is not chronologically ordered');
+  assert.ok(new Date(shipment.eta).getTime() >= stamps[stamps.length - 2], 'eta precedes the planned tail of the timeline');
+  assert.ok(shipment.customs.hsCode);
+  assert.ok(shipment.condition.alerts.length >= 1);
+});
+
+test('logistics: a customs hold surfaces as a hold status with clearance stuck at current', () => {
+  const { shipment } = logistics.track('WSA-2026-1007', 'zh-CN');
+  assert.equal(shipment.status, 'customs_hold');
+  assert.equal(shipment.customs.status, 'hold');
+  assert.ok(shipment.customs.note, 'hold reason should be explained');
+  const clearance = shipment.timeline.find((event) => event.key === 'import_customs');
+  assert.equal(clearance.done, false);
+  assert.equal(clearance.current, true);
+  assert.ok(shipment.condition.alerts.includes('customs_hold'));
+  assert.equal(shipment.timeline.filter((event) => event.current).length, 1);
+});
+
+test('logistics: unknown but well-formed IDs synthesise deterministic sample data', () => {
+  const a = logistics.track('WSA-2024-1234', 'en').shipment;
+  const b = logistics.track('wsa-2024-1234', 'fr').shipment;
+  assert.equal(a.sample, true);
+  assert.equal(a.trackingNo, b.trackingNo);
+  assert.equal(a.status, b.status);
+  assert.equal(a.destination.country, b.destination.country);
+});
+
+test('logistics: malformed IDs are refused', () => {
+  assert.equal(logistics.track('nope', 'en').errorKey, 'logistics.errors.invalidFormat');
+  assert.equal(logistics.track('', 'en').errorKey, 'logistics.errors.empty');
+});
+
+test('logistics: humidity outside the safe band raises an alert', () => {
+  const { shipment } = logistics.track('WSA-2026-4200', 'en');
+  assert.ok(shipment.condition.outOfRange.includes('humidity'));
+  assert.ok(shipment.condition.alerts.includes('humidity_high'));
+  assert.equal(shipment.status, 'exception');
+});
+
+test('http: redirects, renders every locale and switches language in the markup', async () => {
+  const redirect = await fetch(`${origin()}/`, { redirect: 'manual' });
+  assert.equal(redirect.status, 302);
+  assert.match(redirect.headers.get('location'), /^\/(zh-CN|en|fr|es|ja|ko)$/);
+
+  const expectations = {
+    'zh-CN': '让一束麦秆',
+    en: 'Wheat straw, turned into art',
+    fr: 'De la paille de blé',
+    es: 'Convertir un manojo',
+    ja: '一本の麦わらが',
+    ko: '한 줌의 밀짚이',
+  };
+  for (const [locale, needle] of Object.entries(expectations)) {
+    const response = await fetch(`${origin()}/${locale}`, { headers: { 'Accept-Language': locale } });
+    assert.equal(response.status, 200, `${locale} home failed`);
+    const html = await response.text();
+    assert.ok(html.includes(needle), `${locale} hero copy missing`);
+    assert.ok(html.includes(`lang="${locale}"`), `${locale} html lang attribute missing`);
+    assert.ok(html.includes(`href="/${locale}`), `${locale} self link missing`);
+    i18n.SUPPORTED.forEach((other) => assert.ok(html.includes(`href="/${other}`), `${locale} is missing a link to ${other}`));
+    for (const section of ['id="background"', 'id="innovation"', 'id="value"', 'id="process"']) {
+      assert.ok(html.includes(section), `${locale} missing ${section}`);
+    }
+  }
+});
+
+test('http: tracking page renders a result in the requested language', async () => {
+  const response = await fetch(`${origin()}/en/track?no=WSA-2026-8842`);
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.ok(html.includes('WSA-2026-8842'));
+  assert.ok(html.includes('In international transit'), 'localized status label missing');
+  assert.ok(html.includes('Export clearance'), 'localized milestone missing');
+  assert.ok(html.includes('4602.19'), 'HS code missing');
+});
+
+test('http: tracking page reports format errors', async () => {
+  const response = await fetch(`${origin()}/en/track?no=BAD-123`);
+  const html = await response.text();
+  assert.equal(response.status, 200);
+  assert.ok(html.includes('Invalid ID format'));
+});
+
+test('http: api health, quote, order creation and tracking round-trip', async () => {
+  const health = await (await fetch(`${origin()}/api/health`)).json();
+  assert.equal(health.status, 'ok');
+  assert.deepEqual(health.locales.sort(), ['en', 'es', 'fr', 'ja', 'ko', 'zh-CN'].sort());
+
+  const quote = await (await fetch(`${origin()}/api/v1/quote?width=45&height=60&grade=AA&theme=floral&framing=wood&quantity=3&country=JP`)).json();
+  assert.equal(quote.ok, true);
+
+  const bad = await fetch(`${origin()}/api/v1/quote?width=abc`);
+  assert.equal(bad.status, 422);
+
+  const created = await (await fetch(`${origin()}/api/v1/orders`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ width: 50, height: 70, grade: 'AAA', theme: 'figure', framing: 'museum', quantity: 1, country: 'FR' }),
+  })).json();
+  assert.equal(created.ok, true);
+  assert.match(created.order.trackingNo, /^WSA-\d{4}-\d{4}$/);
+
+  const tracked = await (await fetch(`${origin()}/api/v1/track/${created.order.trackingNo}?lang=en`)).json();
+  assert.equal(tracked.shipment.status, 'production');
+  assert.equal(tracked.shipment.sample, false);
+
+  const batch = await (await fetch(`${origin()}/api/v1/track`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ numbers: ['WSA-2025-3312', 'oops'], lang: 'en' }),
+  })).json();
+  assert.equal(batch.returned, 1);
+  assert.equal(batch.results[1].ok, false);
+
+  const countries = await (await fetch(`${origin()}/api/v1/countries?lang=es`)).json();
+  assert.ok(countries.count >= 18);
+  assert.equal(countries.countries.find((country) => country.code === 'JP').displayName, 'Japón');
+});
+
+test('http: quote form creates an order and the order page shows the breakdown', async () => {
+  const form = new URLSearchParams({ width: '40', height: '55', grade: 'AA', theme: 'floral', framing: 'wood', quantity: '2', country: 'US' });
+  const response = await fetch(`${origin()}/zh-CN/custom`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: form,
+    redirect: 'manual',
+  });
+  assert.equal(response.status, 303);
+  const location = response.headers.get('location');
+  assert.match(location, /^\/zh-CN\/order\/WSA-\d{4}-\d{4}$/);
+  assert.match(response.headers.get('set-cookie') || '', /wsa_locale=zh-CN/);
+
+  const page = await fetch(`${origin()}${location}`);
+  assert.equal(page.status, 200);
+  const html = await page.text();
+  assert.ok(html.includes('国际运费'), 'freight line missing');
+  assert.ok(html.includes('合计'), 'total line missing');
+  assert.ok(html.includes('订单已生成'), 'order heading missing');
+
+  const invalid = await fetch(`${origin()}/en/custom`, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'width=2&grade=X&theme=floral&framing=wood&quantity=1&country=US&height=3' });
+  assert.equal(invalid.status, 422);
+  const invalidHtml = await invalid.text();
+  assert.match(invalidHtml, /Panel size must be between/);
+  assert.match(invalidHtml, /Grade must be A, AA or AAA/);
+});
+
+test('images: a dropped-in photo replaces the generated placeholder', () => {
+  const fixture = path.join(images.WORKS_ROOT, '_fixture.JPG');
+  const remote = { id: 'milestone', image: 'https://example.org/works/milestone.jpg' };
+  const local = { id: '_fixture', image: '/images/works/_fixture.jpg' };
+
+  assert.equal(images.resolveArt({ id: 'milestone' }).kind, 'placeholder', 'a work without a file must stay a placeholder');
+  assert.equal(images.resolveArt(remote).kind, 'photo');
+  assert.equal(images.resolveArt(remote).remote, true);
+  assert.equal(images.resolveArt(remote).src, 'https://example.org/works/milestone.jpg');
+
+  fs.writeFileSync(fixture, Buffer.from('00', 'hex'));
+  try {
+    images.refresh();
+    const resolved = images.resolveArt(local);
+    assert.equal(resolved.kind, 'photo', 'uppercase extension should still resolve');
+    assert.equal(resolved.src, '/images/works/_fixture.JPG');
+    assert.equal(resolved.credit, null);
+  } finally {
+    fs.unlinkSync(fixture);
+    images.refresh();
+  }
+  assert.equal(images.resolveArt(local).kind, 'placeholder');
+});
+
+test('http: works page flags missing photos instead of pretending they are real', async () => {
+  const works = require('../src/data/works.json');
+  const withPhotos = works.filter((work) => images.resolveArt(work).kind === 'photo').length;
+
+  const zh = await (await fetch(`${origin()}/zh-CN/works`)).text();
+  assert.equal((zh.match(/class="art-flag"/g) || []).length, works.length - withPhotos, 'badge count should match works without photos');
+  assert.equal((zh.match(/<img src="\/images\/works\//g) || []).length, withPhotos, 'img count should match works with photos');
+  assert.ok(zh.includes('待替换实拍图') || withPhotos === works.length, 'localized badge copy missing');
+
+  const en = await (await fetch(`${origin()}/en/works`)).text();
+  assert.ok(en.includes('Placeholder') || withPhotos === works.length, 'English badge missing');
+});
+
+test('http: unknown paths and unsupported locales render 404', async () => {
+  const response = await fetch(`${origin()}/en/definitely-not-a-page`);
+  assert.equal(response.status, 404);
+  assert.match(await response.text(), /Page not found/);
+
+  const badLocale = await fetch(`${origin()}/de`);
+  assert.equal(badLocale.status, 404);
+});
+
+test('works: every case is a real photograph with an attribution', () => {
+  const works = require('../src/data/works.json');
+  const credits = require('../public/images/works/credits.json');
+  for (const work of works) {
+    const art = images.resolveArt(work);
+    assert.equal(art.kind, 'photo', `${work.id} should resolve to a real photo`);
+    assert.ok(art.credit && art.credit.license, `${work.id} needs a licence`);
+    assert.ok(art.credit.source, `${work.id} needs a source link`);
+    assert.match(art.src, /^\/images\/works\/.+\.jpg$/);
+  }
+  assert.equal(Object.keys(credits).length, works.filter((work) => work.image).length);
+});
+
+test('assistant: a sentence yields the motif, the size and a rendered drawing', () => {
+  const result = assistant.chat({ message: '画一张 60×90 的菊花小鸟，送给德国客户', lang: 'zh-CN' });
+  assert.equal(result.ok, true);
+  assert.equal(result.motif, 'chrysanthemum-bird');
+  assert.equal(result.artwork.cm.width, 60);
+  assert.equal(result.artwork.cm.height, 90);
+  assert.equal(result.artwork.mode, 'photo', 'the advisor should answer with a real archive photo');
+  assert.match(result.artwork.photo.src, /^\/images\/works\/.+\.jpg$/);
+  assert.ok(fs.existsSync(path.join(images.WORKS_ROOT, path.basename(result.artwork.photo.src))));
+  assert.ok(result.artwork.photo.credit && result.artwork.photo.credit.license, 'the reference photo needs a credit');
+  assert.ok(result.reply.includes('60×90'));
+  assert.equal(result.quote.country, 'DE');
+  assert.ok(result.quote.totalCny > 0);
+  assert.ok(result.links.custom.includes('/zh-CN/custom?'));
+});
+
+test('assistant: answers in the requested language and keeps the quote consistent', () => {
+  const en = assistant.chat({ message: 'Draw a panda 30x40 in Spain', lang: 'en' });
+  assert.equal(en.motif, 'panda-bamboo');
+  assert.equal(en.quote.country, 'ES');
+  assert.ok(en.reply.includes('30×40'));
+  assert.match(en.quote.totalFormatted, /[€$¥]/);
+
+  const direct = pricing.quote({ width: 30, height: 40, grade: 'AA', theme: 'floral', framing: 'museum', quantity: 1, country: 'ES' });
+  assert.equal(en.quote.totalCny, direct.lines.total, 'the advisor must use the same pricing model as the quote page');
+
+  const fr = assistant.chat({ message: 'Combien coûte un paysage 45x60 ?', lang: 'fr' });
+  assert.equal(fr.intent, 'price');
+  assert.equal(fr.motif, 'huangshan');
+  assert.equal(fr.artwork.cm.width, 45);
+});
+
+test('assistant: tracking questions reuse logistics and skip the drawing', () => {
+  const result = assistant.chat({ message: '我的包裹到哪了 WSA-2026-8842', lang: 'zh-CN' });
+  assert.equal(result.intent, 'tracking');
+  assert.equal(result.shipment.status, 'in_transit');
+  assert.equal(result.artwork, null);
+  assert.equal(result.quote, undefined);
+
+  const missing = assistant.chat({ message: 'where is WSA-2026-0001', lang: 'en' });
+  assert.equal(missing.intent, 'tracking');
+  assert.equal(missing.artwork, null);
+});
+
+test('assistant: understands Japanese and Korean sentences', () => {
+  const ja = assistant.chat({ message: '菊と小鳥、60×90cm、ドイツ向けの見積は？', lang: 'ja' });
+  assert.equal(ja.ok, true);
+  assert.equal(ja.intent, 'price');
+  assert.equal(ja.motif, 'chrysanthemum-bird');
+  assert.equal(ja.quote.country, 'DE');
+  assert.equal(ja.artwork.mode, 'photo');
+  assert.ok(ja.reply.includes('60×90'), ja.reply);
+
+  const ko = assistant.chat({ message: '국화와 새 60×90, 독일 가격은?', lang: 'ko' });
+  assert.equal(ko.ok, true);
+  assert.equal(ko.intent, 'price');
+  assert.equal(ko.motif, 'chrysanthemum-bird');
+  assert.equal(ko.quote.country, 'DE');
+  assert.match(ko.quote.totalFormatted, /[₩¥]/);
+  // JPY/KRW must be converted from CNY, not printed 1:1.
+  assert.match(ja.quote.totalFormatted, /￥[\d,]{6,}/, ja.quote.totalFormatted);
+  assert.match(ko.quote.totalFormatted, /₩[\d,]{6,}/, ko.quote.totalFormatted);
+});
+
+test('assistant: refuses empty input, caps the input and never echoes markup', () => {
+  const empty = assistant.chat({ message: '   ', lang: 'en' });
+  assert.equal(empty.ok, false);
+  assert.equal(empty.status, 400);
+  assert.equal(empty.error, 'assistant.errors.empty');
+
+  const hostile = assistant.chat({ message: '<img src=x onerror=alert(1)> 画熊猫', lang: 'en' });
+  assert.equal(hostile.ok, true);
+  assert.ok(!hostile.reply.includes('<img'));
+  assert.ok(!JSON.stringify(hostile.artwork).includes('onerror'));
+  assert.equal(assistant.clampMessage('a'.repeat(900)).length, assistant.MAX_INPUT);
+});
+
+test('http: the AI advisor endpoint and the embedded widget work in every language', async () => {
+  const response = await fetch(`${origin()}/api/v1/assistant/chat`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message: '¿Cuánto cuesta un panda 60x90?', lang: 'es' }),
+  });
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  assert.equal(body.ok, true);
+  assert.equal(body.motif, 'panda-bamboo');
+  assert.equal(body.artwork.mode, 'photo');
+  assert.match(body.artwork.photo.src, /^\/images\/works\/.+\.jpg$/);
+  assert.ok(body.reply.includes('60×90'));
+
+  const viaGet = await (await fetch(`${origin()}/api/v1/assistant/chat?q=hello&lang=en`)).json();
+  assert.equal(viaGet.ok, true);
+  assert.equal(viaGet.lang, 'en');
+
+  const blank = await fetch(`${origin()}/api/v1/assistant/chat`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message: '', lang: 'en' }),
+  });
+  assert.equal(blank.status, 400);
+
+  for (const locale of i18n.SUPPORTED) {
+    const page = await (await fetch(`${origin()}/${locale}/works`)).text();
+    assert.ok(page.includes('id="ai-widget"'), `${locale} page is missing the advisor widget`);
+    assert.ok(page.includes('/js/assistant.js'), `${locale} page is missing the advisor script`);
+    assert.ok(page.includes('data-endpoint="/api/v1/assistant/chat"'), `${locale} widget endpoint missing`);
+    const widgetAt = page.indexOf('id="ai-widget"');
+    const mainAt = page.indexOf('<main');
+    assert.ok(widgetAt > 0 && widgetAt < mainAt, `${locale} advisor should live in the header, not the footer`);
+  }
+});
+
+test('http: the advisor deep-link pre-fills the quote form', async () => {
+  const advice = await (await fetch(`${origin()}/api/v1/assistant/chat`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message: '60×90 山水油画风格，送法国客户', lang: 'zh-CN' }),
+  })).json();
+
+  const page = await fetch(`${origin()}${advice.links.custom}`);
+  assert.equal(page.status, 200);
+  const html = await page.text();
+  assert.ok(html.includes('value="60"'), 'width should be pre-filled from the advisor link');
+  assert.ok(html.includes('value="90"'), 'height should be pre-filled from the advisor link');
+  assert.match(html, /<option value="landscape" selected>/, 'theme should be pre-selected');
+  assert.match(html, /<option value="FR" selected>/, 'destination country should be pre-selected');
+});

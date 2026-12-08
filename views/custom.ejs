@@ -1,0 +1,91 @@
+<%- include('partials/head', { title: t('nav.custom'), bodyClass: 'custom' }) %>
+<%- include('partials/header') %>
+
+<section class="page-head">
+  <div class="shell">
+    <p class="eyebrow"><%= L.custom.eyebrow %></p>
+    <h1><%= L.custom.title %></h1>
+    <p class="lede"><%= L.custom.intro %></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="shell custom-split">
+    <form class="card quote-form" method="post" action="/<%= lang %>/custom">
+      <h2><%= L.custom.formTitle %></h2>
+<% if (errors && errors.length) { %>      <p class="form-errors" role="alert">
+<% errors.forEach(function (error) { %>        <span><%= t(error.messageKey) %></span>
+<% }) %>      </p>
+<% } %>      <div class="field">
+        <label for="theme"><%= L.custom.fieldTheme %></label>
+        <select id="theme" name="theme" required>
+<% Object.keys(L.custom.themes).forEach(function (key) { %>          <option value="<%= key %>"<%= form.theme === key ? ' selected' : '' %>><%= L.custom.themes[key] %></option>
+<% }) %>        </select>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="width"><%= L.custom.fieldWidth %></label>
+          <input id="width" name="width" type="number" min="10" max="200" step="1" value="<%= form.width %>" required>
+        </div>
+        <div class="field">
+          <label for="height"><%= L.custom.fieldHeight %></label>
+          <input id="height" name="height" type="number" min="10" max="200" step="1" value="<%= form.height %>" required>
+        </div>
+        <div class="field">
+          <label for="quantity"><%= L.custom.fieldQuantity %></label>
+          <input id="quantity" name="quantity" type="number" min="1" max="500" step="1" value="<%= form.quantity %>" required>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="grade"><%= L.custom.fieldGrade %></label>
+          <select id="grade" name="grade" required>
+<% Object.keys(L.custom.grades).forEach(function (key) { %>            <option value="<%= key %>"<%= form.grade === key ? ' selected' : '' %>><%= L.custom.grades[key] %></option>
+<% }) %>          </select>
+        </div>
+        <div class="field">
+          <label for="framing"><%= L.custom.fieldFraming %></label>
+          <select id="framing" name="framing" required>
+<% Object.keys(L.custom.framingOptions).forEach(function (key) { %>            <option value="<%= key %>"<%= form.framing === key ? ' selected' : '' %>><%= L.custom.framingOptions[key] %></option>
+<% }) %>          </select>
+        </div>
+        <div class="field">
+          <label for="country"><%= L.custom.fieldCountry %></label>
+          <select id="country" name="country" required>
+<% countries.forEach(function (country) { %>            <option value="<%= country.code %>"<%= form.country === country.code ? ' selected' : '' %>><%= countryName(country) %> (<%= country.code %>)</option>
+<% }) %>          </select>
+        </div>
+      </div>
+      <label class="field check">
+        <input type="checkbox" name="rush" value="true"<%= form.rush ? ' checked' : '' %>>
+        <span><%= L.custom.fieldRush %></span>
+      </label>
+      <div class="field">
+        <label for="notes"><%= L.custom.fieldNotes %></label>
+        <textarea id="notes" name="notes" rows="3" maxlength="500"><%= form.notes || '' %></textarea>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit"><%= L.custom.submit %></button>
+        <button class="btn btn-ghost" type="reset"><%= L.custom.reset %></button>
+      </div>
+      <div class="live-quote" id="live-quote" hidden
+        data-total="<%= L.custom.resultLines.total %>"
+        data-production="<%= L.custom.resultMeta.production %>"
+        data-arrival="<%= L.custom.resultMeta.arrival %>"
+        data-days="<%= t('common.days') %>"></div>
+      <p class="api-hint"><code><%= L.custom.apiHint %></code></p>
+    </form>
+
+    <aside class="quote-aside">
+      <h2><%= L.process.title %></h2>
+      <ol class="aside-steps">
+<% L.process.steps.forEach(function (step) { %>        <li><strong><%= step.title %></strong><span><%= step.text %></span></li>
+<% }) %>      </ol>
+      <p class="note"><%= L.custom.notes.duty %></p>
+      <p class="note"><%= L.custom.notes.fx %></p>
+      <p class="note"><%= L.custom.notes.demo %></p>
+    </aside>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

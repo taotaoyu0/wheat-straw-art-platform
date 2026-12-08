@@ -1,0 +1,131 @@
+<%- include('partials/head', { title: t('nav.logistics'), bodyClass: 'track' }) %>
+<%- include('partials/header') %>
+
+<section class="page-head">
+  <div class="shell">
+    <p class="eyebrow"><%= L.logistics.eyebrow %></p>
+    <h1><%= L.logistics.title %></h1>
+    <p class="lede"><%= L.logistics.intro %></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="shell">
+    <form class="card track-search" method="get" action="/<%= lang %>/track">
+      <label for="no"><%= L.logistics.formLabel %></label>
+      <div class="track-row">
+        <input id="no" name="no" value="<%= query %>" autocomplete="off" placeholder="<%= L.logistics.formPlaceholder %>" pattern="WSA-\d{4}-\d{4}" required>
+        <button class="btn btn-primary" type="submit"><%= L.logistics.submit %></button>
+      </div>
+      <p class="demo-hint"><%= L.logistics.demoHint %>:
+<% demoNumbers.forEach(function (no, index) { %> <a href="/<%= lang %>/track?no=<%= no %>"><%= no %></a><%= index === demoNumbers.length - 1 ? '' : ' ·' %>
+<% }) %>      </p>
+    </form>
+
+<% if (errorKey) { %>    <p class="alert alert-warn" role="alert"><%= t(errorKey) %></p>
+<% } %>
+<% if (shipment) { %>
+    <article class="card shipment">
+      <header class="shipment-head">
+        <div>
+          <span class="status-chip status-<%= shipment.status %>"><%= t('logistics.statuses.' + shipment.status) %></span>
+<% if (shipment.sample) { %>          <span class="badge-sample"><%= L.logistics.sampleBadge %></span>
+<% } %>          <h2 class="mono"><%= shipment.trackingNo %></h2>
+        </div>
+        <p class="shipment-route"><%= shipment.origin.city %> → <%= shipment.destination.city %> <%= shipment.destination.country %></p>
+      </header>
+
+<% if (shipment.condition.alerts.length) { %>      <ul class="alert-list">
+<% shipment.condition.alerts.forEach(function (alert) { %>        <li class="alert alert-<%= alert === 'on_time' ? 'ok' : 'warn' %>"><%= t('logistics.alerts.' + alert) %></li>
+<% }) %>      </ul>
+<% } %>
+
+      <h3 class="block-title"><%= L.logistics.sections.summary %></h3>
+      <dl class="summary-grid">
+        <div><dt><%= L.logistics.fields.carrier %></dt><dd><%= shipment.carrier %><span><%= shipment.carrierService %></span></dd></div>
+        <div><dt><%= L.logistics.fields.destination %></dt><dd><%= shipment.destination.countryName %> · <%= shipment.destination.city %><span><%= shipment.destination.zone %></span></dd></div>
+        <div><dt><%= L.logistics.fields.awb %></dt><dd class="mono"><%= shipment.awb %></dd></div>
+        <div><dt><%= L.logistics.fields.status %></dt><dd><%= t('logistics.statuses.' + shipment.status) %></dd></div>
+        <div><dt><%= L.logistics.fields.eta %></dt><dd><%= formatDate(shipment.eta) %></dd></div>
+        <div><dt><%= L.logistics.fields.lastUpdate %></dt><dd><%= formatDateTime(shipment.lastUpdate) %></dd></div>
+        <div><dt><%= L.logistics.fields.pieces %></dt><dd><%= shipment.pieces %> <%= t('common.pieces') %></dd></div>
+        <div><dt><%= L.logistics.fields.weight %></dt><dd><%= shipment.weight.chargeableKg %> kg<span><%= t('logistics.sections.package') %>: <%= shipment.weight.actualKg %> / <%= shipment.weight.volumetricKg %> kg</span></dd></div>
+      </dl>
+
+      <h3 class="block-title"><%= L.logistics.sections.timeline %></h3>
+      <ol class="timeline">
+<% shipment.timeline.forEach(function (event) { %>        <li class="<%= event.done ? (event.current ? 'is-current' : 'is-done') : 'is-pending' %>">
+          <span class="dot" aria-hidden="true"></span>
+          <div class="event-body">
+            <strong><%= t('logistics.milestones.' + event.key) %></strong>
+            <span class="event-place"><%= t('logistics.place.' + event.placeKey) %><% if (event.placeKey !== 'origin') { %> · <%= shipment.destination.city %><% } %></span>
+            <time datetime="<%= event.at || event.plannedAt %>"><%= formatDateTime(event.at || event.plannedAt) %></time>
+          </div>
+        </li>
+<% }) %>      </ol>
+
+      <div class="panel-row">
+        <section class="panel">
+          <h3 class="block-title"><%= L.logistics.sections.customs %></h3>
+          <dl class="kv">
+            <div><dt><%= L.logistics.fields.hsCode %></dt><dd class="mono"><%= shipment.customs.hsCode %></dd></div>
+            <div><dt><%= L.logistics.fields.declared %></dt><dd><%= shipment.customs.declaredCny ? cny(shipment.customs.declaredCny) : '—' %></dd></div>
+            <div><dt><%= L.logistics.fields.customsStatus %></dt><dd><span class="customs-<%= shipment.customs.status %>"><%= shipment.customs.status %></span></dd></div>
+            <div><dt><%= L.logistics.fields.fumigation %></dt><dd><%= shipment.customs.fumigation %></dd></div>
+          </dl>
+<% if (shipment.customs.note) { %>          <p class="note note-warn"><%= shipment.customs.note %></p>
+<% } %>          <ul class="doc-list">
+<% L.logistics.documents.forEach(function (doc) { %>            <li><%= doc %></li>
+<% }) %>          </ul>
+        </section>
+
+        <section class="panel">
+          <h3 class="block-title"><%= L.logistics.sections.condition %></h3>
+          <dl class="kv">
+            <div><dt><%= L.logistics.fields.temperature %></dt><dd><%= shipment.condition.temperatureC %> °C</dd></div>
+            <div><dt><%= L.logistics.fields.humidity %></dt><dd><%= shipment.condition.humidityPct %> %</dd></div>
+            <div><dt><%= L.logistics.fields.shock %></dt><dd><%= shipment.condition.peakShockG %> G</dd></div>
+            <div><dt><%= L.logistics.fields.box %></dt><dd><%= shipment.box.widthCm %> × <%= shipment.box.heightCm %> × <%= shipment.box.depthCm %> cm</dd></div>
+          </dl>
+          <div class="spark-block">
+            <span class="spark-label"><%= L.logistics.fields.humidity %> <em>45–60%</em></span>
+            <%- sparkline(shipment.condition.trend.map(function (row) { return row.humidityPct; }), { band: [shipment.condition.safeRange.humidityPct.min, shipment.condition.safeRange.humidityPct.max], stroke: '#c9a227', alt: 'humidity trend' }) %>
+          </div>
+          <div class="spark-block">
+            <span class="spark-label"><%= L.logistics.fields.temperature %> <em>15–25°C</em></span>
+            <%- sparkline(shipment.condition.trend.map(function (row) { return row.temperatureC; }), { band: [shipment.condition.safeRange.temperatureC.min, shipment.condition.safeRange.temperatureC.max], stroke: '#8b5a2b', alt: 'temperature trend' }) %>
+          </div>
+          <p class="note"><%= L.logistics.fields.humidityNote %></p>
+        </section>
+      </div>
+    </article>
+<% } else if (!errorKey) { %>
+    <p class="empty-hint"><%= L.logistics.errors.empty %></p>
+<% } %>
+  </div>
+</section>
+
+<section class="section section-alt" id="api">
+  <div class="shell">
+    <header class="section-head">
+      <h2><%= L.logistics.apiTitle %></h2>
+      <p class="lede"><%= L.logistics.apiIntro %></p>
+    </header>
+    <div class="table-wrap">
+      <table class="api-table">
+        <thead><tr><th><%= L.logistics.apiEndpoint %></th><th><%= L.logistics.apiDesc %></th></tr></thead>
+        <tbody>
+<% L.logistics.apiRows.forEach(function (row) { %>          <tr><td class="mono"><%= row.endpoint %></td><td><%= row.desc %></td></tr>
+<% }) %>        </tbody>
+      </table>
+    </div>
+    <pre class="code-block"><code>curl "http://localhost:3000/api/v1/track/WSA-2026-8842?lang=<%= lang %>"
+
+curl -X POST "http://localhost:3000/api/v1/track" \
+  -H "Content-Type: application/json" \
+  -d '{"numbers":["WSA-2026-8842","WSA-2025-3312"],"lang":"<%= lang %>"}'</code></pre>
+    <p class="note"><%= L.logistics.apiNote %></p>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

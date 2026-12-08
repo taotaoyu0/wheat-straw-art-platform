@@ -1,0 +1,19 @@
+{
+  "name": "wheat-straw-art-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "麦秆画跨境定制平台 — 背景/创新/价值展示 + 多语言切换 + 物流查询服务",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^5.1.0"
+  }
+}

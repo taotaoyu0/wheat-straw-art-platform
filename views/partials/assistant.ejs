@@ -1,0 +1,43 @@
+<div class="ai-widget" id="ai-widget"
+     data-endpoint="/api/v1/assistant/chat"
+     data-lang="<%= lang %>"
+     data-welcome="<%= t('assistant.welcome') %>"
+     data-thinking="<%= t('assistant.thinking') %>"
+     data-error="<%= t('assistant.error') %>"
+     data-label-art="<%= t('assistant.labelArt') %>"
+     data-label-quote="<%= t('assistant.labelQuote') %>"
+     data-label-production="<%= t('assistant.labelProduction') %>"
+     data-label-transit="<%= t('assistant.labelTransit') %>"
+     data-cta-custom="<%= t('assistant.ctaCustom') %>"
+     data-cta-track="<%= t('assistant.ctaTrack') %>"
+     data-disclaimer="<%= t('assistant.disclaimer') %>">
+  <button class="ai-launcher" id="ai-launcher" type="button" aria-expanded="false" aria-controls="ai-panel">
+    <span class="ai-launcher-icon" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="22" height="22"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 29V9"/><path d="M16 14 10 8"/><path d="M16 14 22 8"/><path d="M16 21 9 15"/><path d="M16 21 23 15"/><path d="M16 27 10 21"/><path d="M16 27 22 21"/></g><circle cx="16" cy="6" r="2.4" fill="currentColor"/></svg>
+    </span>
+    <span class="ai-launcher-text"><%= t('assistant.launcherShort') %></span>
+  </button>
+
+  <section class="ai-panel" id="ai-panel" role="dialog" aria-modal="false" aria-labelledby="ai-title" hidden>
+    <header class="ai-head">
+      <div class="ai-head-copy">
+        <p class="ai-kicker"><span class="ai-live-dot" aria-hidden="true"></span><%= t('assistant.subtitle') %></p>
+        <h2 id="ai-title"><%= t('assistant.title') %></h2>
+      </div>
+      <button class="ai-close" type="button" aria-label="<%= t('assistant.close') %>" id="ai-close">×</button>
+    </header>
+
+    <div class="ai-log" id="ai-log" role="log" aria-live="polite"></div>
+
+    <div class="ai-chips" id="ai-chips">
+<% L.assistant.chips.forEach(function (chip) { %>      <button class="ai-chip" type="button" data-ai-chip><%= chip %></button>
+<% }) %>    </div>
+
+    <form class="ai-form" id="ai-form" autocomplete="off">
+      <label class="visually-hidden" for="ai-input"><%= t('assistant.placeholder') %></label>
+      <input id="ai-input" name="message" type="text" maxlength="480" placeholder="<%= t('assistant.placeholder') %>" required>
+      <button class="btn btn-primary" type="submit"><%= t('assistant.send') %></button>
+    </form>
+    <p class="ai-disclaimer"><%= t('assistant.disclaimer') %></p>
+  </section>
+</div>

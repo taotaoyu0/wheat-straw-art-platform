@@ -1,0 +1,576 @@
+{
+  "meta": {
+    "siteName": "Wheat Straw Art — Cross-border Customization",
+    "siteShort": "WHEATSTRAW",
+    "tagline": "Straw as paper · Knife as brush · Craft to the world",
+    "description": "A cross-border customization platform for Chinese wheat straw art: heritage background, business innovation and value, with parametric quoting and an end-to-end shipment tracking service.",
+    "localeName": "English",
+    "localeTag": "en",
+    "currencyPrimary": "USD",
+    "currencySecondary": [
+      "CNY",
+      "EUR"
+    ]
+  },
+  "nav": {
+    "background": "Background",
+    "innovation": "Innovation",
+    "value": "Value",
+    "works": "Works",
+    "process": "Process",
+    "custom": "Get a Quote",
+    "logistics": "Track Shipment",
+    "language": "Language",
+    "ai": "AI Studio"
+  },
+  "hero": {
+    "badge": "Intangible heritage · Cross-border custom · Multilingual",
+    "title": "Wheat straw, turned into art the world can collect",
+    "subtitle": "One chain from artwork approval and graded QC to customs clearance and climate-controlled freight. Overseas buyers can follow every shipment live, in six interface languages.",
+    "ctaCustom": "Start a custom quote",
+    "ctaTrack": "Track a shipment",
+    "stats": [
+      {
+        "value": "1,400+ yrs",
+        "label": "Documented craft lineage"
+      },
+      {
+        "value": "12",
+        "label": "Standardised hand processes"
+      },
+      {
+        "value": "6",
+        "label": "Interface languages"
+      },
+      {
+        "value": "72 h",
+        "label": "Dispatch for standard work"
+      }
+    ]
+  },
+  "background": {
+    "eyebrow": "Background",
+    "title": "A craft left standing on the souvenir shelf",
+    "paragraphs": [
+      "Wheat straw art — also called straw inlay or, in some regions, \"soft straw sculpture\" — is made from wheat stalks. Through more than a dozen steps (smoking, steaming, bleaching, scraping, burnishing, ironing, cutting, engraving, arranging and pasting) the stalk's natural sheen and grain are used \"as paper, with the knife in place of a brush\". The technique dates back to the Sui and Tang dynasties, where it decorated festivals and Buddhist offerings — hence the old phrase \"golden stalks, silver leaves\". By the Ming and Qing it had matured into the three canonical subjects of flowers-and-birds, landscape and figures, and today several producing regions list it on provincial or municipal intangible cultural heritage registers.",
+      "Yet the craft has stayed inside a low-value loop of street stalls, scenic-spot shops and gift orders. Output depends entirely on hand work, so the same motif can take three to five times longer for one maker than another. Pricing is set layer by layer by intermediaries, so overseas buyers cannot tell what makes a piece expensive. And the straw panel is extremely sensitive to humidity — warping, mould spots, fading — which ordinary cross-border parcels rarely survive. This platform exists to close exactly those three gaps: make the craft legible, give pricing a basis, and deliver the work intact."
+    ],
+    "timelineTitle": "Craft and industry timeline",
+    "timeline": [
+      {
+        "year": "Sui–Tang",
+        "title": "Origins",
+        "text": "Straw collage emerges for seasonal decoration and Buddhist offerings."
+      },
+      {
+        "year": "Ming–Qing",
+        "title": "Technique matures",
+        "text": "Pyrography, dyeing and inlay systems complete the three classic subjects."
+      },
+      {
+        "year": "2006–2010",
+        "title": "Heritage listing",
+        "text": "Several origins enter provincial and municipal ICH registers; studios form."
+      },
+      {
+        "year": "2015–2020",
+        "title": "Domestic e-commerce",
+        "text": "Sales move online at home; exports stay OEM-led, with thin maker margins."
+      },
+      {
+        "year": "2023–",
+        "title": "Platform-led export",
+        "text": "Customization, customs and freight merge into one chain; straw becomes a purchased crop residue."
+      }
+    ],
+    "painTitle": "Four breakpoints in going global",
+    "pains": [
+      {
+        "title": "Unstandardised output",
+        "text": "No grading or acceptance criteria; effort varies widely and buyers cannot judge value."
+      },
+      {
+        "title": "Opaque pricing",
+        "text": "Layered mark-ups leave makers with under 30% of the retail price."
+      },
+      {
+        "title": "Fragile logistics",
+        "text": "Moisture swings warp panels; glazed pieces break on the international leg."
+      },
+      {
+        "title": "No digital record",
+        "text": "Without artwork dossiers and provenance, museum and hospitality channels stay closed."
+      }
+    ]
+  },
+  "innovation": {
+    "eyebrow": "Innovation",
+    "title": "Six mechanisms that turn craft into a product",
+    "intro": "The platform is not an online shelf. It converts the tacit knowledge of a handcraft into inputs, checks and accountabilities, so cross-border transactions hold up without face-to-face negotiation.",
+    "items": [
+      {
+        "tag": "Engine",
+        "title": "Parametric customization",
+        "text": "Size, subject, palette, framing and lettering decompose automatically into a cutting list and an effort model — quote and lead time returned instantly, no manual callback."
+      },
+      {
+        "tag": "Design",
+        "title": "AI pattern translation",
+        "text": "A client photo or brand mark is converted into a straw inlay pattern with placement paths and tonal maps, turning a vague brief into a work order a maker can execute."
+      },
+      {
+        "tag": "Standard",
+        "title": "A / AA / AAA grading",
+        "text": "Moisture content, colour fastness, seam tolerance and pyrography depth are quantified, so acceptance has a basis and disputes a reference — and capacity across regions can be pooled."
+      },
+      {
+        "tag": "Supply chain",
+        "title": "Flexible origin network",
+        "text": "Farmers sell straw → a regional centre smokes and bleaches it → makers work distributed → the hub warehouse re-inspects and exports. Capacity flexes in peak season, material stays traceable."
+      },
+      {
+        "tag": "Fulfilment",
+        "title": "Compliance and climate packaging",
+        "text": "Wood pallets fumigated to ISPM 15, art-ware classification and paperwork templated; honeycomb cartons with desiccant and humidity indicator cards, with in-box temperature, humidity and shock logged en route."
+      },
+      {
+        "tag": "Trust",
+        "title": "Digital artwork dossier",
+        "text": "Each piece carries a unique ID and provenance QR code recording maker, origin, process and QC imagery — supporting resale, loans and exhibition verification."
+      }
+    ]
+  },
+  "value": {
+    "eyebrow": "Value",
+    "title": "One order, four kinds of return",
+    "intro": "Wheat straw art is more than decoration: it links crop-residue use, rural flexible employment and cultural export. The platform measures value on four dimensions.",
+    "cards": [
+      {
+        "title": "Cultural value",
+        "text": "Heritage goes abroad as something ownable rather than merely visitable; once story pages are multilingual, further distribution costs approach zero.",
+        "metric": "8 subjects · 6 languages",
+        "metricLabel": "Content assets"
+      },
+      {
+        "title": "Economic value",
+        "text": "Selling straight to end buyers compresses intermediary layers, lifting the maker's share; straw that was burned or ploughed under becomes a crop with a purchase price.",
+        "metric": "Share 30% → 50%+",
+        "metricLabel": "Illustrative model"
+      },
+      {
+        "title": "Social value",
+        "text": "Sorting and inlay can be done at county level and around the farm calendar, leaving room for seasonal flexible work and rural women's income.",
+        "metric": "~60% of steps home-based",
+        "metricLabel": "Capacity structure"
+      },
+      {
+        "title": "Environmental value",
+        "text": "Crop residue replaces plastic décor with almost no new carbon at the material stage, and the packaging is largely recyclable.",
+        "metric": "1 kg straw ≈ 3–5 small panels",
+        "metricLabel": "Material use"
+      }
+    ],
+    "audienceTitle": "Four buyer groups the platform serves",
+    "audiences": [
+      {
+        "title": "Households and individuals",
+        "text": "Housewarming, wedding and anniversary commissions — uniqueness and undamaged arrival matter most."
+      },
+      {
+        "title": "Hotels and design studios",
+        "text": "Batch wall pieces and Chinese-interior schemes — consistency across units and delivery cadence."
+      },
+      {
+        "title": "Museums and cultural centres",
+        "text": "Exhibitions, education workshops and retail — craft dossiers and clean documentation."
+      },
+      {
+        "title": "Brands and corporate gifting",
+        "text": "Logo translation and conference gifts — flexible minimums and reliable dates."
+      }
+    ]
+  },
+  "works": {
+    "eyebrow": "Works",
+    "title": "Straw paintings, photographed",
+    "intro": "These eight photographs show real Chinese wheat-straw paintings from Gansu, Henan, Shandong and non-heritage exhibitions, displayed at their original proportions and never cropped. The figures beside each piece are reference specs for a custom work in the same genre; every photo credits its source.",
+    "more": "Get an exact quote",
+    "attrSize": "Reference size",
+    "attrHours": "Benchmark lead time",
+    "attrGrade": "Grade",
+    "attrPrice": "Custom from",
+    "attrScene": "Note",
+    "photoPending": "Placeholder · photo to be added",
+    "photoCredit": "Image credit",
+    "gradeNote": "Grading basis: moisture 8–12%, colour fastness, seam tolerance, pyrography depth.",
+    "items": {
+      "wushan": {
+        "title": "Wushan straw painting · Gansu",
+        "scene": "Photo · Tianshui Online"
+      },
+      "lingtai": {
+        "title": "Lingtai straw painting · Gansu",
+        "scene": "Photo · Lingtai culture bureau"
+      },
+      "peacock": {
+        "title": "Peacock straw painting · Puyang",
+        "scene": "Photo · 7788 collectibles"
+      },
+      "qingming": {
+        "title": "Along the River During Qingming · detail",
+        "scene": "Photo · Sohu"
+      },
+      "baili": {
+        "title": "Baili wheat-straw picture · Qingdao",
+        "scene": "Photo · Shandong folk art association"
+      },
+      "scroll": {
+        "title": "Straw-painting scroll · gallery",
+        "scene": "Photo · Bilibili essay"
+      },
+      "harvest": {
+        "title": "Art from the field · straw as medium",
+        "scene": "Photo · Southern Weekly"
+      },
+      "exhibition": {
+        "title": "Straw-painting exhibition · on site",
+        "scene": "Photo · Jiefang Daily"
+      }
+    }
+  },
+  "process": {
+    "eyebrow": "Process",
+    "title": "Eight checkpoints, all traceable",
+    "intro": "Every checkpoint writes one tracking event, sharing the same ID as the shipment service, so buyers never have to reconcile two systems.",
+    "steps": [
+      {
+        "title": "Brief",
+        "text": "Subject, size, grade, framing and destination entered; quote and lead time returned at once."
+      },
+      {
+        "title": "Artwork approval",
+        "text": "Inlay pattern and tonal proof issued, then the work order is locked."
+      },
+      {
+        "title": "Quote & contract",
+        "text": "Contract with freight and duty estimate, plus a unique artwork ID."
+      },
+      {
+        "title": "Handwork",
+        "text": "Smoked and bleached straw goes to inlay and pyrography, filmed as it proceeds."
+      },
+      {
+        "title": "Grading QC",
+        "text": "Hub re-tests moisture and colour fastness, assigns A/AA/AAA, keeps a reference sample."
+      },
+      {
+        "title": "Packing & export",
+        "text": "Honeycomb carton, desiccant, humidity card; ISPM 15 pallets; customs set documented."
+      },
+      {
+        "title": "International leg",
+        "text": "Air or sea freight, with tracking and in-box environment data streamed back."
+      },
+      {
+        "title": "Delivery & aftercare",
+        "text": "Breakage cover and replacement channel; the dossier transfers to the buyer."
+      }
+    ]
+  },
+  "custom": {
+    "eyebrow": "Get a quote",
+    "title": "Quote and lead time, generated online",
+    "intro": "Enter the parameters below and the platform prices them live from the grade effort model, packing cost and destination freight band. Submitting creates an artwork ID you can follow in the tracking service.",
+    "formTitle": "Commission parameters",
+    "fieldTheme": "Subject",
+    "fieldWidth": "Panel width (cm)",
+    "fieldHeight": "Panel height (cm)",
+    "fieldGrade": "Craft grade",
+    "fieldFraming": "Framing",
+    "fieldQuantity": "Quantity (pieces)",
+    "fieldCountry": "Destination country",
+    "fieldRush": "Rush production (+18% labour, faster freight)",
+    "fieldNotes": "Notes (lettering, palette preferences…)",
+    "submit": "Generate quote",
+    "reset": "Reset",
+    "themes": {
+      "floral": "Flowers & birds",
+      "landscape": "Landscape",
+      "figure": "Figures / classic copy",
+      "calligraphy": "Calligraphy",
+      "abstract": "Abstract geometry",
+      "logo": "Brand mark",
+      "photo": "Photo translation"
+    },
+    "grades": {
+      "A": "Grade A · Standard",
+      "AA": "Grade AA · Selected",
+      "AAA": "Grade AAA · Collector"
+    },
+    "framingOptions": {
+      "none": "Panel only (rolled)",
+      "wood": "Solid wood frame",
+      "metal": "Metal frame",
+      "museum": "Museum anti-glare frame"
+    },
+    "resultTitle": "Quote & lead time",
+    "resultLines": {
+      "labor": "Handwork",
+      "framing": "Framing",
+      "packing": "Export packing & fumigation",
+      "subtotal": "Goods subtotal",
+      "discount": "Volume discount",
+      "rush": "Rush labour surcharge",
+      "freight": "International freight",
+      "duty": "Duties & import taxes (est.)",
+      "total": "Total"
+    },
+    "resultMeta": {
+      "production": "Production",
+      "transit": "Transit",
+      "arrival": "Estimated arrival",
+      "weight": "Chargeable weight",
+      "pieces": "Pieces",
+      "area": "Panel area",
+      "tracking": "Artwork ID"
+    },
+    "notes": {
+      "fx": "Illustrative rates: 1 USD = 7.15 CNY, 1 EUR = 7.75 CNY; invoicing uses the dispatch-date rate.",
+      "duty": "Duty is an estimate including VAT/consumption tax; the destination customs authority has the final say.",
+      "demo": "Demo environment: the pricing model and tracking data are illustrative and not persisted."
+    },
+    "errors": {
+      "size": "Panel size must be between 10 and 200 cm per side.",
+      "quantity": "Quantity must be between 1 and 500 pieces.",
+      "country": "Choose a valid destination country code.",
+      "grade": "Grade must be A, AA or AAA.",
+      "theme": "Unknown subject type.",
+      "framing": "Unknown framing option."
+    },
+    "viewTrack": "View shipment tracking",
+    "apiHint": "The same model is callable: POST /api/v1/orders or GET /api/v1/quote"
+  },
+  "logistics": {
+    "eyebrow": "Tracking service",
+    "title": "Enter an ID — you get more than a line on a map",
+    "intro": "The tracking service merges production checkpoints with the international leg into a single timeline, and adds customs status plus in-box temperature, humidity and shock. Every anomaly comes with a recommended next step.",
+    "formLabel": "Artwork ID / waybill number",
+    "formPlaceholder": "e.g. WSA-2026-8842",
+    "submit": "Track",
+    "demoHint": "Demo IDs",
+    "loading": "Querying…",
+    "sampleBadge": "Sample data",
+    "sections": {
+      "summary": "Shipment overview",
+      "timeline": "Tracking timeline",
+      "customs": "Customs & compliance",
+      "condition": "In-box conditions",
+      "package": "Packing & weight"
+    },
+    "fields": {
+      "status": "Current status",
+      "carrier": "Carrier",
+      "service": "Service",
+      "origin": "Origin",
+      "destination": "Destination",
+      "awb": "Air waybill",
+      "eta": "Estimated arrival",
+      "lastUpdate": "Last update",
+      "pieces": "Pieces",
+      "weight": "Chargeable weight",
+      "box": "Outer carton",
+      "fumigation": "Wood packaging fumigation",
+      "hsCode": "HS classification",
+      "declared": "Declared value",
+      "customsStatus": "Customs status",
+      "temperature": "Temperature",
+      "humidity": "Relative humidity",
+      "shock": "Peak shock",
+      "humidityNote": "Recommended storage for straw panels: 15–25 °C, 45–60% RH."
+    },
+    "statuses": {
+      "production": "In production",
+      "packed": "Packed, awaiting pickup",
+      "in_transit": "In international transit",
+      "customs_hold": "Customs hold",
+      "out_for_delivery": "Out for delivery",
+      "delivered": "Delivered",
+      "exception": "Exception"
+    },
+    "milestones": {
+      "order_confirmed": "Order confirmed",
+      "quality_check": "Grading QC",
+      "packed": "Export packing & fumigation",
+      "export_customs": "Export clearance",
+      "line_haul": "International line haul",
+      "import_customs": "Import clearance",
+      "out_for_delivery": "Last-mile delivery",
+      "delivered": "Delivered"
+    },
+    "alerts": {
+      "humidity_high": "In-box humidity left the safe band. Unpack in a dry, ventilated room and keep the panel out of direct sunlight.",
+      "customs_hold": "Customs requested extra documents. Our broker is engaged; release usually takes 1–3 working days.",
+      "shock": "An abnormal shock peak was logged. Film the unboxing on receipt — breakage is covered.",
+      "on_time": "On schedule; delivery expected by the quoted ETA."
+    },
+    "errors": {
+      "notFound": "No shipment found for that ID. Check it, or use one of the demo IDs below.",
+      "invalidFormat": "Invalid ID format. Platform IDs look like WSA-2026-8842.",
+      "empty": "Enter an artwork ID or waybill number."
+    },
+    "place": {
+      "origin": "Origin hub / export port",
+      "linehaul": "International line haul",
+      "destination": "Destination"
+    },
+    "documents": [
+      "Commercial invoice",
+      "Packing list",
+      "ISPM 15 fumigation certificate",
+      "Artwork declaration"
+    ],
+    "apiTitle": "Developer API",
+    "apiIntro": "The same service is exposed as HTTP JSON so it can be embedded in your own storefront, ERP or support console.",
+    "apiEndpoint": "Endpoint",
+    "apiDesc": "Description",
+    "apiRows": [
+      {
+        "endpoint": "GET /api/v1/track/:no",
+        "desc": "Track by ID: status, timeline, customs and environment data."
+      },
+      {
+        "endpoint": "POST /api/v1/track",
+        "desc": "Batch tracking with body { \"numbers\": [\"WSA-2026-8842\", …] }, up to 20 per call."
+      },
+      {
+        "endpoint": "GET /api/v1/quote?…",
+        "desc": "Dry-run the pricing model with the same parameters as the quote form."
+      },
+      {
+        "endpoint": "POST /api/v1/orders",
+        "desc": "Create a commission; returns the price breakdown and a new artwork ID."
+      },
+      {
+        "endpoint": "GET /api/v1/countries",
+        "desc": "Supported destinations, freight zones and tax basis."
+      },
+      {
+        "endpoint": "GET /api/health",
+        "desc": "Health check and loaded locales."
+      }
+    ],
+    "apiNote": "Production should add authentication (HMAC signature or OAuth2), rate limiting and idempotency keys; the demo does not."
+  },
+  "order": {
+    "title": "Order created",
+    "intro": "Here is the artwork ID and a summary of the quote. Use the ID with the tracking service.",
+    "trackingLabel": "Artwork ID",
+    "copy": "Copy ID",
+    "copied": "Copied",
+    "trackNow": "Track this shipment",
+    "again": "Request another quote"
+  },
+  "footer": {
+    "columns": {
+      "platform": "Platform",
+      "service": "Services",
+      "notice": "Notices"
+    },
+    "disclaimer": "This is a product demo: tracking events, FX rates, duty and the pricing model are illustrative. Live operation requires carrier APIs, a customs system and compliance review.",
+    "rights": "Wheat Straw Art Cross-border Platform · demo",
+    "backToTop": "Back to top"
+  },
+  "common": {
+    "skip": "Skip to main content",
+    "days": "days",
+    "pieces": "pieces",
+    "perPiece": "pc",
+    "copy": "Copy",
+    "notFoundTitle": "Page not found",
+    "notFoundText": "Use the navigation, or go back to the home page.",
+    "home": "Back to home",
+    "invalidRequest": "Invalid request parameters.",
+    "serverError": "Service temporarily unavailable, please retry."
+  },
+  "assistant": {
+    "launcher": "AI Studio",
+    "title": "AI Studio · straw preview",
+    "subtitle": "Name a subject, see a real piece before the quote",
+    "open": "Open the AI studio",
+    "close": "Close the AI studio",
+    "placeholder": "Tell me the idea — e.g. a chrysanthemum and bird, 60×90 cm, for a client in Germany",
+    "send": "Send",
+    "thinking": "Laying straw…",
+    "welcome": "Hi, I'm your AI custom advisor. Give me a subject, a size or an occasion and I'll draw a straw-inlay concept plus a reference quote.",
+    "disclaimer": "Reference photos are real straw paintings; the final artwork and size are confirmed by the craftsperson.",
+    "error": "That didn't go through. Please try again, or use the custom quote page.",
+    "labelArt": "Real reference",
+    "labelQuote": "Reference quote",
+    "labelProduction": "Making",
+    "labelTransit": "Transit",
+    "ctaCustom": "Quote these specs",
+    "ctaTrack": "Track a shipment",
+    "ctaWorks": "See the archive",
+    "chips": [
+      "Draw a chrysanthemum and bird",
+      "What does a 60×90 landscape cost?",
+      "Where is my parcel?",
+      "A gift for a client"
+    ],
+    "motifs": {
+      "chrysanthemum-bird": "Chrysanthemum & bird",
+      "panda-bamboo": "Panda in bamboo",
+      "horse": "Eight horses",
+      "huangshan": "Huangshan clouds",
+      "apsara": "Dunhuang apsara",
+      "opera-mask": "Peking opera mask",
+      "river-bridge": "River-bridge scroll",
+      "geometric": "Geometric inlay",
+      "logo": "Wheat monogram"
+    },
+    "replies": {
+      "greeting": "Hi, I'm the AI custom advisor. Tell me a subject, size or occasion and I'll pull a real reference from the archive first, then quote price and lead time.",
+      "draw": "Here is a real piece from the archive closest to “{{motif}}” — a {{w}}×{{h}} cm custom can follow this composition. Reply with another subject or size for a different reference.",
+      "price": "For {{w}}×{{h}} cm, {{grade}}, {{theme}} subject, {{framing}}: about {{price}} all-in, {{days}} days of making, {{transit}} days in transit, reaching {{country}} around {{arrival}}.",
+      "craft": "The straw is fumigated, bleached and dyed, then split into slivers. Heat scorching builds the shadows; the pieces are cut and inlaid layer by layer on a dark ground. No pigment — the sheen is the straw itself.",
+      "gift": "For client gifts I'd pick a 30–60 cm AA piece — chrysanthemum, landscape or a logo — with a gift box and a bilingual certificate. Export packing is already in the quote.",
+      "wholesale": "From 10 pieces we schedule across our workshop network and lock a single dye lot; lead time scales with the subject, and partial shipments are fine.",
+      "size": "Common sizes: 30×40 small, 45×60 standard, 90×50 large; any side between 10 and 200 cm can be made.",
+      "track": "{{no}} is currently {{status}}; expected {{eta}}. The full timeline is on the tracking page.",
+      "trackMissing": "I couldn't find that number. Check the WSA-YYYY-NNNN format, or open the tracking page.",
+      "human": "A craft advisor takes over 09:00–18:00 (UTC+8) on weekdays. You can also submit a custom quote and we'll answer with your exact parameters.",
+      "fallback": "I can ① pull a real reference photo for your idea, ② estimate price and lead time, ③ track a shipment. Start with a subject and a size.",
+      "priceFallback": "Those numbers are outside what we can make — sides run from 10 to 200 cm. Give me another size and I'll re-quote."
+    },
+    "errors": {
+      "empty": "Say something first — try “draw a panda”."
+    },
+    "section": {
+      "eyebrow": "AI service",
+      "title": "An AI advisor that shows real work",
+      "intro": "Traditional custom work means waiting for a sketch, then waiting for a quote. Here the sketch, the price and the tracking number live in one conversation — in six languages.",
+      "steps": [
+        {
+          "title": "Say it in a sentence",
+          "text": "Subject, size, occasion — in Chinese, English, French, Spanish, Japanese or Korean."
+        },
+        {
+          "title": "See a real piece",
+          "text": "It pulls a photograph of the same genre — no stock collage."
+        },
+        {
+          "title": "The quote comes along",
+          "text": "The same pricing model returns price, lead time and the transit window to your country."
+        }
+      ],
+      "prompts": [
+        "Draw a floral piece, 60×90 cm",
+        "Price and lead time for a landscape",
+        "Where is my parcel?"
+      ],
+      "cta": "Open the AI advisor",
+      "note": "Reference photos are real pieces; the final draft is confirmed by the craftsperson."
+    },
+    "launcherShort": "AI Studio"
+  }
+}

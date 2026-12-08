@@ -1,0 +1,78 @@
+<%- include('partials/head', { title: t('order.title'), bodyClass: 'order' }) %>
+<%- include('partials/header') %>
+
+<%
+  const estimate = record.estimate;
+  const lineOrder = ['labor', 'framing', 'subtotal', 'discount', 'packing', 'rush', 'freight', 'duty'];
+  const secondCurrency = L.meta.currencyPrimary === 'CNY' ? 'USD' : L.meta.currencyPrimary;
+%>
+<section class="page-head">
+  <div class="shell">
+    <p class="eyebrow"><%= L.custom.eyebrow %></p>
+    <h1><%= L.order.title %></h1>
+    <p class="lede"><%= L.order.intro %></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="shell order-split">
+    <article class="card quote-result">
+      <header class="quote-head">
+        <div>
+          <span class="label"><%= L.order.trackingLabel %></span>
+          <h2 class="mono copy-target" id="tracking-no"><%= record.trackingNo %></h2>
+        </div>
+        <button class="btn btn-ghost btn-copy" type="button" data-copy="#tracking-no" data-copied="<%= L.order.copied %>"><%= L.order.copy %></button>
+      </header>
+
+      <table class="quote-table">
+        <tbody>
+<% lineOrder.forEach(function (key) { %>          <tr<%= key === 'discount' ? ' class="is-negative"' : '' %>>
+            <td><%= L.custom.resultLines[key] %></td>
+            <td class="num"><%= cny(estimate.lines[key]) %><% if (estimate.lines[key]) { %><span>≈ <%= money(estimate.lines[key], secondCurrency) %></span><% } %></td>
+          </tr>
+<% }) %>          <tr class="total">
+            <td><%= L.custom.resultLines.total %></td>
+            <td class="num"><%= cny(estimate.lines.total) %><span>≈ <%= money(estimate.lines.total, secondCurrency) %></span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <dl class="summary-grid">
+        <div><dt><%= L.custom.resultMeta.production %></dt><dd><%= estimate.days.production %> <%= t('common.days') %></dd></div>
+        <div><dt><%= L.custom.resultMeta.transit %></dt><dd><%= estimate.days.transitMin %>–<%= estimate.days.transitMax %> <%= t('common.days') %></dd></div>
+        <div><dt><%= L.custom.resultMeta.arrival %></dt><dd><%= formatDate(estimate.arrival.earliest) %> – <%= formatDate(estimate.arrival.latest) %></dd></div>
+        <div><dt><%= L.custom.resultMeta.weight %></dt><dd><%= estimate.weight.chargeableKg %> kg</dd></div>
+        <div><dt><%= L.custom.resultMeta.area %></dt><dd><%= estimate.perPiece.areaCm2 %> cm² × <%= estimate.input.pieces %></dd></div>
+        <div><dt><%= L.custom.fieldCountry %></dt><dd><%= estimate.country.city %> · <%= estimate.country.code %></dd></div>
+      </dl>
+<% if (record.notes) { %>      <p class="note"><%= record.notes %></p>
+<% } %>      <p class="note"><%= L.custom.notes.duty %></p>
+      <p class="note"><%= L.custom.notes.fx %></p>
+      <div class="form-actions">
+        <a class="btn btn-primary" href="/<%= lang %>/track?no=<%= record.trackingNo %>"><%= L.order.trackNow %></a>
+        <a class="btn btn-ghost" href="/<%= lang %>/custom"><%= L.order.again %></a>
+      </div>
+    </article>
+
+    <aside class="card mini-shipment">
+      <h3 class="block-title"><%= L.logistics.sections.timeline %></h3>
+      <p class="status-line">
+        <span class="status-chip status-<%= shipment.status %>"><%= t('logistics.statuses.' + shipment.status) %></span>
+        <span class="mono"><%= shipment.trackingNo %></span>
+      </p>
+      <ol class="timeline compact">
+<% shipment.timeline.forEach(function (event) { %>        <li class="<%= event.done ? (event.current ? 'is-current' : 'is-done') : 'is-pending' %>">
+          <span class="dot" aria-hidden="true"></span>
+          <div class="event-body">
+            <strong><%= t('logistics.milestones.' + event.key) %></strong>
+            <time datetime="<%= event.at || event.plannedAt %>"><%= formatDate(event.at || event.plannedAt) %></time>
+          </div>
+        </li>
+<% }) %>      </ol>
+      <p class="note"><%= L.custom.notes.demo %></p>
+    </aside>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

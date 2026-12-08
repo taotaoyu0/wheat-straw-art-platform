@@ -1,0 +1,16 @@
+<%- include('partials/head', { title: title, bodyClass: 'notfound' }) %>
+<%- include('partials/header') %>
+
+<section class="page-head">
+  <div class="shell">
+    <p class="eyebrow mono">404</p>
+    <h1><%= title %></h1>
+    <p class="lede"><%= message %></p>
+    <p class="section-actions">
+      <a class="btn btn-primary" href="/<%= lang %>"><%= t('common.home') %></a>
+      <a class="btn btn-ghost" href="/<%= lang %>/track"><%= t('nav.logistics') %></a>
+    </p>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

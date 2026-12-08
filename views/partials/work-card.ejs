@@ -1,0 +1,20 @@
+<article class="work-card">
+  <div class="work-art<%= work.artInfo.kind === 'photo' ? ' has-photo' : '' %>">
+<% if (work.artInfo.kind === 'photo') { %>    <img src="<%= work.artInfo.src %>" alt="<%= t('works.items.' + work.id + '.title') %>" loading="lazy" decoding="async">
+<% } else { %>    <%- work.art %>
+    <span class="art-flag"><%= t('works.photoPending') %></span>
+<% } %>  </div>
+  <div class="work-body">
+    <h3><%= t('works.items.' + work.id + '.title') %></h3>
+    <dl class="work-attrs">
+      <div><dt><%= t('works.attrSize') %></dt><dd><%= work.width %> × <%= work.height %> cm</dd></div>
+      <div><dt><%= t('works.attrHours') %></dt><dd><%= work.hours %> h</dd></div>
+      <div><dt><%= t('works.attrGrade') %></dt><dd><%= work.grade %></dd></div>
+      <div><dt><%= t('works.attrPrice') %></dt><dd><%= cny(work.priceCny[0]) %> – <%= cny(work.priceCny[1]) %></dd></div>
+    </dl>
+<% if (work.artInfo.credit) { %>    <p class="work-credit"><%= t('works.photoCredit') %>:
+      <% var credit = work.artInfo.credit; %><% if (credit.source) { %><a href="<%= credit.source %>" rel="noopener nofollow"><%= credit.author || credit.source %></a><% } else { %><%= credit.author || '' %><% } %><% if (credit.license) { %> (<%= credit.license %>)<% } %>
+    </p>
+<% } %>    <p class="work-scene"><%= t('works.attrScene') %>: <%= t('works.items.' + work.id + '.scene') %></p>
+  </div>
+</article>
