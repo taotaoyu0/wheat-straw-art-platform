@@ -204,19 +204,19 @@ test/smoke.test.mjs           node:test 冒烟测试（27 项）
 
 ## 部署到 Vercel
 
-仓库自带 `vercel.json` 与 `api/index.js`，可以直接被 Vercel 当作 Serverless Function 运行：
+Vercel 现在原生支持 Express：把整个应用打包成一个 Vercel Function，所有请求都进这个函数，由 Express 自己路由。本项目的 `server.js` 已按这个约定导出：
 
-* `api/index.js` 只导出 Express app；`server.js` 里的 `app.listen()` 只在直接执行时触发，被 require 时不会监听端口。
-* `vercel.json` 用 `functions.includeFiles` 把 `views/`、`src/`、`public/` 打进入函数包——EJS 模板、语言字典，以及 `src/images.js` 运行时扫描作品目录都依赖这些文件。
-* 路由先 `handle: filesystem`（静态资源），未命中再兜底到 `/api`；即使静态未命中，Express 的 `express.static` 也会从函数包内 `public/` 返回。
+* `module.exports = app` —— **直接导出 Express app**（同时把 `start` / `app` / `parseQuoteInput` 挂在函数属性上，测试与脚本仍可解构）。
+* `app.listen()` 只在 `require.main === module` 时执行，被平台 import 时不会自己监听端口。
+* 静态资源必须放在 `public/**`：Vercel 会走 CDN，`express.static()` 在 Vercel 上会被忽略（本地仍然有效）。
 
-在 Vercel 控制台 Import 这个仓库即可，Framework Preset 选 **Other**，无需设置 Build Command 或 Output Directory。也可以本地先验证入口：
+在 Vercel 控制台 Import 仓库即可，Framework Preset 会自动识别为 **Express**，不需要 Build Command / Output Directory / `vercel.json`。
 
-```bash
-node -e "require('./api/index.js').listen(3000)"
-```
+Serverless 注意事项：
 
-Serverless 注意事项：实例无状态，订单只存在内存（换实例即丢）；`public/` 在函数内只读；演示足够，正式运营需换数据库与对象存储。
+* 实例无状态，订单只存在内存（换实例即丢）；`public/` 在函数内只读。
+* 需要长时间运行或持久化时，用 Render / Railway 这类常驻 Node 服务更合适（`npm start` 即可，无需改代码）。
+* 若部署后出现 `500` 且日志提示找不到 `views/*.ejs`，说明模板没被打进函数包，可在 `vercel.json` 用 `functions.includeFiles` 显式包含 `views/**`、`src/**`。
 
 ## 演示数据声明
 

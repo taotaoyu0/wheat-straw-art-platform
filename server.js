@@ -308,4 +308,10 @@ if (require.main === module) {
   start(Number.parseInt(process.env.PORT, 10) || 3000);
 }
 
-module.exports = { app, start, parseQuoteInput };
+// Serverless runtimes (Vercel's Express preset included) expect the Express app itself as the
+// module export. Helpers are attached as properties so `const { app, start } = require('./server')`
+// keeps working for tests, scripts and the API entry.
+module.exports = app;
+module.exports.app = app;
+module.exports.start = start;
+module.exports.parseQuoteInput = parseQuoteInput;
