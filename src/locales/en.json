@@ -618,5 +618,29 @@
       "note": "Reference photos are real pieces; the final draft is confirmed by the craftsperson."
     },
     "launcherShort": "AI Studio"
+  },
+  "account": {
+    "kicker": "Buyer account",
+    "login": "Log in",
+    "register": "Sign up",
+    "loginTitle": "Log in to your buyer account",
+    "registerTitle": "Create a buyer account",
+    "email": "Email",
+    "password": "Password",
+    "confirm": "Confirm password",
+    "loginSubmit": "Log in",
+    "registerSubmit": "Create account",
+    "noAccount": "No account yet?",
+    "hasAccount": "Already registered?",
+    "toRegister": "Sign up",
+    "toLogin": "Log in",
+    "close": "Close",
+    "notice": "This is a demo: there is no account system, so nothing you typed was sent, stored or turned into an account. Quoting and shipment tracking work without one.",
+    "disclaimer": "Please do not enter a real password. This form connects to no authentication service and performs no verification; a real rollout needs a server endpoint with a CSRF token and rate limiting.",
+    "errors": {
+      "email": "Enter a valid email, e.g. buyer@studio.example",
+      "password": "Use at least 8 characters",
+      "match": "The two passwords do not match"
+    }
   }
 }

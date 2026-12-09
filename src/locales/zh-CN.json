@@ -618,5 +618,29 @@
       "note": "参考图为真实作品实拍，最终图样由工艺师确认。"
     },
     "launcherShort": "AI 客服"
+  },
+  "account": {
+    "kicker": "买家账号",
+    "login": "登录",
+    "register": "注册",
+    "loginTitle": "登录买家账号",
+    "registerTitle": "注册买家账号",
+    "email": "邮箱",
+    "password": "密码",
+    "confirm": "确认密码",
+    "loginSubmit": "登录",
+    "registerSubmit": "创建账号",
+    "noAccount": "还没有账号？",
+    "hasAccount": "已经有账号？",
+    "toRegister": "去注册",
+    "toLogin": "去登录",
+    "close": "关闭",
+    "notice": "这是演示版：没有账号系统，刚才填写的内容不会发送、不会保存，也不会创建任何账号。询价与物流查询不需要账号即可使用。",
+    "disclaimer": "请勿输入真实密码。本表单不连接任何认证服务，也不做真实性校验；接入正式账号体系时，需要带 CSRF 令牌与限流的服务端接口。",
+    "errors": {
+      "email": "请输入有效邮箱，例如 buyer@studio.example",
+      "password": "密码至少 8 位",
+      "match": "两次输入的密码不一致"
+    }
   }
 }

@@ -313,6 +313,29 @@ test('seo: unlicensed archive photographs stay out of search indexes', async () 
   }
 });
 
+// There is no account system in this demo, so the header entry has to be provably inert: both
+// buttons render in every locale, the form posts nowhere, and the script cannot reach the network
+// with what somebody typed into it.
+test('account: the header entry offers login and sign-up without sending credentials', async () => {
+  for (const locale of i18n.SUPPORTED) {
+    const dict = i18n.dictionary(locale);
+    const page = await (await fetch(`${origin()}/${locale}`)).text();
+    assert.equal((page.match(/data-account-mode="(login|register)"/g) || []).length, 2, `${locale} should render both buttons`);
+    assert.ok(page.includes(`>${dict.account.login}<`), `${locale} login button label missing`);
+    assert.ok(page.includes(`>${dict.account.register}<`), `${locale} sign-up button label missing`);
+    assert.ok(page.includes('id="account-panel"'), `${locale} account panel missing`);
+    assert.ok(page.includes('id="account-confirm-field" hidden'), `${locale} the confirm field should start hidden`);
+    assert.ok(page.includes('/js/account.js'), `${locale} account script missing`);
+    assert.match(page, /<form class="account-form"[^>]*autocomplete="off"/, `${locale} should not invite password autofill`);
+    assert.ok(!/<form class="account-form"[^>]*action=/.test(page), `${locale} the account form must not post anywhere`);
+  }
+
+  const script = await (await fetch(`${origin()}/js/account.js`)).text();
+  assert.equal(script.includes('fetch('), false, 'account.js must not talk to the network');
+  assert.equal(script.includes('XMLHttpRequest'), false);
+  assert.equal(script.includes('sendBeacon'), false);
+});
+
 test('works: every case is a real photograph with an attribution', () => {
   const works = require('../src/data/works.json');
   const credits = require('../public/images/works/credits.json');

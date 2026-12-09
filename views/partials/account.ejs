@@ -1,0 +1,52 @@
+<div class="account-widget" id="account-widget"
+     data-login-title="<%= t('account.loginTitle') %>"
+     data-register-title="<%= t('account.registerTitle') %>"
+     data-login-submit="<%= t('account.loginSubmit') %>"
+     data-register-submit="<%= t('account.registerSubmit') %>"
+     data-switch-to-register="<%= t('account.toRegister') %>"
+     data-switch-to-login="<%= t('account.toLogin') %>"
+     data-hint-register="<%= t('account.noAccount') %>"
+     data-hint-login="<%= t('account.hasAccount') %>"
+     data-error-email="<%= t('account.errors.email') %>"
+     data-error-password="<%= t('account.errors.password') %>"
+     data-error-match="<%= t('account.errors.match') %>"
+     data-notice="<%= t('account.notice') %>">
+  <button class="account-btn" type="button" data-account-mode="login" aria-expanded="false" aria-controls="account-panel"><%= t('account.login') %></button>
+  <button class="account-btn is-primary" type="button" data-account-mode="register" aria-expanded="false" aria-controls="account-panel"><%= t('account.register') %></button>
+
+  <section class="account-panel" id="account-panel" role="dialog" aria-modal="false" aria-labelledby="account-title" hidden>
+    <header class="account-head">
+      <div class="account-head-copy">
+        <p class="account-kicker"><%= t('account.kicker') %></p>
+        <h2 id="account-title"><%= t('account.loginTitle') %></h2>
+      </div>
+      <button class="account-close" type="button" id="account-close" aria-label="<%= t('account.close') %>">×</button>
+    </header>
+
+    <form class="account-form" id="account-form" autocomplete="off" novalidate>
+      <div class="account-field">
+        <label for="account-email"><%= t('account.email') %></label>
+        <input id="account-email" name="email" type="email" inputmode="email" autocomplete="off" spellcheck="false" placeholder="buyer@studio.example">
+        <p class="account-error" data-error-for="email" role="alert" hidden></p>
+      </div>
+      <div class="account-field">
+        <label for="account-password"><%= t('account.password') %></label>
+        <input id="account-password" name="password" type="password" autocomplete="new-password">
+        <p class="account-error" data-error-for="password" role="alert" hidden></p>
+      </div>
+      <div class="account-field" id="account-confirm-field" hidden>
+        <label for="account-confirm"><%= t('account.confirm') %></label>
+        <input id="account-confirm" name="confirm" type="password" autocomplete="new-password">
+        <p class="account-error" data-error-for="confirm" role="alert" hidden></p>
+      </div>
+      <button class="btn btn-primary" type="submit" id="account-submit"><%= t('account.loginSubmit') %></button>
+      <p class="account-switch">
+        <span id="account-switch-hint"><%= t('account.noAccount') %></span>
+        <button type="button" class="account-link" id="account-switch-btn"><%= t('account.toRegister') %></button>
+      </p>
+    </form>
+
+    <p class="account-notice" id="account-notice" role="status" hidden></p>
+    <p class="account-disclaimer"><%= t('account.disclaimer') %></p>
+  </section>
+</div>

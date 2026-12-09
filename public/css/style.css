@@ -10,6 +10,7 @@
   --gold: #c9a227;
   --gold-deep: #a87c3d;
   --brown: #6b4423;
+  --deep: #120c07;
   --line: #e7dcc6;
   --ok: #2e7d5b;
   --warn: #b5651d;
@@ -520,6 +521,72 @@ input:focus, select:focus, textarea:focus { outline: 2px solid rgba(201, 162, 39
 .ai-form.is-busy { opacity: 0.75; }
 .ai-disclaimer { margin: 0; padding: 0 1rem 0.75rem; font-size: 0.66rem; line-height: 1.45; color: var(--ink-soft); }
 
+/* ---------- header account entry ---------- */
+/* Login / sign-up sit next to the advisor and drop the same kind of panel from the nav bar. There is
+   no account system behind it, so the entry stays a header control instead of a nav link. */
+.account-widget { order: 2; position: static; z-index: 60; display: flex; align-items: center; gap: 0.4rem; }
+.account-btn {
+  font: inherit; font-size: 0.8rem; font-weight: 600; white-space: nowrap; cursor: pointer;
+  padding: 0.42rem 0.8rem; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.07); color: var(--on-dark);
+  transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+}
+.account-btn:hover { background: rgba(255, 255, 255, 0.14); border-color: var(--gold); transform: translateY(-1px); }
+.account-btn.is-primary { background: var(--gold); color: #241a10; border-color: rgba(255, 255, 255, 0.2); }
+.account-btn.is-primary:hover { background: #e0bf6a; color: #241a10; }
+.account-widget.is-open .account-btn[aria-expanded="true"] { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(201, 162, 39, 0.35); }
+
+.account-panel {
+  position: absolute; right: 16px; top: calc(100% + 10px); bottom: auto;
+  width: min(360px, calc(100vw - 32px));
+  background: var(--paper); border: 1px solid var(--line); border-radius: 18px;
+  box-shadow: 0 24px 60px rgba(43, 33, 26, 0.28); overflow: hidden; color: var(--ink);
+}
+.account-panel[hidden] { display: none; }
+.account-head {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 0.8rem;
+  padding: 0.9rem 1rem 0.85rem; background: var(--deep); color: #fdf3dd;
+}
+.account-head-copy { min-width: 0; }
+.account-kicker {
+  margin: 0 0 0.15rem; font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase;
+  color: rgba(253, 243, 221, 0.72);
+}
+.account-head h2 { margin: 0; font-size: 1rem; color: #fdf6e8; letter-spacing: 0.02em; }
+.account-close {
+  font: inherit; font-size: 1.3rem; line-height: 1; padding: 0.1rem 0.45rem; cursor: pointer;
+  background: transparent; border: 0; border-radius: 8px; color: #fdf3dd;
+}
+.account-close:hover { background: rgba(255, 255, 255, 0.1); }
+
+.account-form { display: flex; flex-direction: column; gap: 0.7rem; padding: 1rem 1rem 0.4rem; }
+.account-field { display: flex; flex-direction: column; gap: 0.28rem; }
+/* A class-level display beats the UA [hidden] rule, so every element this panel toggles with the
+   hidden attribute needs its own display:none or it stays on screen. */
+.account-field[hidden] { display: none; }
+.account-field label { font-size: 0.78rem; font-weight: 600; color: var(--ink-soft); }
+.account-field input {
+  font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--line);
+  border-radius: 10px; padding: 0.5rem 0.65rem; width: 100%;
+}
+.account-field input[aria-invalid="true"] { border-color: #9b2c2c; background: #fdf4f4; }
+.account-error { margin: 0; font-size: 0.74rem; color: #9b2c2c; }
+.account-error[hidden] { display: none; }
+.account-form .btn { width: 100%; }
+.account-switch { margin: 0; display: flex; align-items: center; gap: 0.35rem; font-size: 0.78rem; color: var(--ink-soft); }
+.account-link {
+  font: inherit; font-size: 0.78rem; font-weight: 700; padding: 0; cursor: pointer;
+  background: none; border: 0; color: var(--brown); text-decoration: underline; text-underline-offset: 2px;
+}
+.account-link:hover { color: var(--gold-deep); }
+
+.account-notice {
+  margin: 0.6rem 1rem 0; padding: 0.6rem 0.75rem; border-radius: 10px;
+  background: #f3ecd8; border: 1px solid var(--line); color: var(--ink); font-size: 0.78rem; line-height: 1.5;
+}
+.account-notice[hidden] { display: none; }
+.account-disclaimer { margin: 0; padding: 0.6rem 1rem 0.85rem; font-size: 0.66rem; line-height: 1.45; color: var(--ink-soft); }
+
 .ai-typing { display: inline-flex; align-items: center; gap: 0.25rem; background: var(--wheat-50); border: 1px solid var(--line); border-radius: 14px; padding: 0.55rem 0.75rem; }
 .ai-typing span { width: 5px; height: 5px; border-radius: 50%; background: var(--gold-deep); animation: ai-blink 1.1s infinite; }
 .ai-typing span:nth-child(2) { animation-delay: 0.18s; }
@@ -557,6 +624,9 @@ input:focus, select:focus, textarea:focus { outline: 2px solid rgba(201, 162, 39
   .ai-launcher { padding: 0.42rem 0.5rem; }
   .ai-launcher-text { display: none; }
   .ai-panel { right: 12px; left: 12px; width: auto; top: calc(100% + 6px); }
+  .account-widget { gap: 0.3rem; }
+  .account-btn { font-size: 0.74rem; padding: 0.4rem 0.55rem; }
+  .account-panel { right: 12px; left: 12px; width: auto; top: calc(100% + 6px); }
 }
 
 /* ================= dark gallery backdrop + carousel ================= */

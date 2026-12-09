@@ -618,5 +618,29 @@
       "note": "Les photos sont de vraies pièces ; le dessin final est validé par l'atelier."
     },
     "launcherShort": "Studio IA"
+  },
+  "account": {
+    "kicker": "Compte acheteur",
+    "login": "Connexion",
+    "register": "Inscription",
+    "loginTitle": "Se connecter au compte acheteur",
+    "registerTitle": "Créer un compte acheteur",
+    "email": "Adresse e-mail",
+    "password": "Mot de passe",
+    "confirm": "Confirmer le mot de passe",
+    "loginSubmit": "Se connecter",
+    "registerSubmit": "Créer le compte",
+    "noAccount": "Pas encore de compte ?",
+    "hasAccount": "Déjà inscrit ?",
+    "toRegister": "S'inscrire",
+    "toLogin": "Se connecter",
+    "close": "Fermer",
+    "notice": "Démonstration : aucun système de comptes n’existe. Ce que vous avez saisi n’est ni envoyé ni enregistré, et aucun compte n’est créé. Le devis et le suivi fonctionnent sans compte.",
+    "disclaimer": "N’utilisez pas votre mot de passe réel. Ce formulaire ne contacte aucun service d’authentification ; une mise en production exige une endpoint serveur avec jeton CSRF et limitation de débit.",
+    "errors": {
+      "email": "Saisissez une adresse e-mail valide, p. ex. buyer@studio.example",
+      "password": "Au moins 8 caractères",
+      "match": "Les deux mots de passe diffèrent"
+    }
   }
 }
