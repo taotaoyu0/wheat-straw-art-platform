@@ -218,6 +218,34 @@ code, .mono { font-family: "JetBrains Mono", "SFMono-Regular", Consolas, "Libera
 .work-attrs dd { margin: 0; font-weight: 600; }
 .work-scene { margin: auto 0 0; font-size: 0.82rem; color: var(--ink-soft); }
 
+/* The home teaser hides the commentary, so its photo is the way in: it links to the archive card
+   and `:target` marks the card the visitor landed on. Pure anchor + CSS, so it also works with JS
+   switched off. */
+.work-art-link { display: block; position: relative; color: inherit; cursor: zoom-in; }
+.work-art-link:hover { text-decoration: none; }
+.work-art-link:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.work-art-cta {
+  position: absolute; right: 10px; bottom: 10px; z-index: 3;
+  padding: 0.28rem 0.65rem; border-radius: 999px; font-size: 0.74rem; font-weight: 600;
+  background: rgba(18, 12, 7, 0.82); color: #f7efe1; box-shadow: 0 6px 16px rgba(18, 12, 7, 0.35);
+  opacity: 0; transform: translateY(4px); transition: opacity 0.16s ease, transform 0.16s ease;
+}
+.work-art-link:hover .work-art-cta, .work-art-link:focus-visible .work-art-cta { opacity: 1; transform: none; }
+
+/* The teaser anchors straight at the commentary, not at the card: a card is taller than a viewport,
+   so landing on its top would leave the very block the visitor asked for below the fold. The offset
+   keeps it clear of the sticky header. */
+.work-detail { scroll-margin-top: 136px; }
+.work-detail:target { border-left: 3px solid var(--gold); padding-left: 0.75rem; animation: detail-landed 1.8s ease 1; }
+@keyframes detail-landed {
+  0%, 60% { background: var(--wheat-100); }
+  100% { background: transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .work-detail:target { animation: none; }
+  .work-art-cta { transition: none; }
+}
+
 /* Archive cards carry a three-part commentary (what the photo shows / how it was made / what moves
    the price when a buyer commissions something similar). It is separated from the spec table by a
    dashed rule so the numbers still read as the summary and the prose as the reading. */

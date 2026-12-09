@@ -282,7 +282,8 @@
       "subject": "In the frame",
       "craft": "Craft",
       "commission": "Commissioning notes"
-    }
+    },
+    "openDetail": "Read the commentary"
   },
   "process": {
     "eyebrow": "Process",

@@ -50,6 +50,48 @@ test('archive cards show the three-part commentary, the home teaser stays compac
   await expect(page.locator('.work-detail')).toHaveCount(0);
 });
 
+// Visitor flow: the home teaser keeps cards compact, so its photo is the entry into the commentary.
+test('clicking a teaser photo lands on that work with its commentary on screen', async ({ page }) => {
+  await page.goto('/zh-CN');
+  const entry = page.locator('.works-grid--teaser .work-art-link').nth(2);
+  await expect(entry).toHaveAttribute('href', '/zh-CN/works#peacock-detail');
+
+  const label = await entry.getAttribute('aria-label');
+  expect(label).toContain('孔雀纹麦秆画 · 河南濮阳');
+  expect(label).toContain('查看讲解');
+
+  await entry.click();
+  await expect(page).toHaveURL(/\/zh-CN\/works#peacock-detail$/);
+
+  // Landing on the card top would leave the commentary below the fold, so assert the block itself
+  // is on screen and not hidden behind the sticky header.
+  const detail = page.locator('#peacock-detail');
+  await expect(detail).toBeInViewport();
+  const box = await detail.boundingBox();
+  const headerBottom = await page.locator('.site-header').evaluate((el) => el.getBoundingClientRect().bottom);
+  expect(box.y).toBeGreaterThanOrEqual(headerBottom - 1);
+  await expect(detail.locator('.work-detail-title')).toHaveText('详细讲解');
+  await expect(detail.locator('dd').first()).not.toBeEmpty();
+  expect(box.height).toBeGreaterThan(120);
+});
+
+// The fr teaser points at a card whose lazy photos sit above the target, which is exactly the case
+// where the browser's own fragment jump lands on a stale layout. entry.js re-corrects it.
+test('the entry lands on the commentary even when photos load after the jump', async ({ page }) => {
+  await page.goto('/fr');
+  await page.evaluate(() => document.querySelector('#works').scrollIntoView({ block: 'start', behavior: 'instant' }));
+
+  await page.locator('.works-grid--teaser .work-art-link').first().click();
+  await expect(page).toHaveURL(/\/fr\/works#wushan-detail$/);
+
+  const detail = page.locator('#wushan-detail');
+  await expect(detail).toBeInViewport();
+  const box = await detail.boundingBox();
+  const headerBottom = await page.locator('.site-header').evaluate((el) => el.getBoundingClientRect().bottom);
+  expect(box.y).toBeGreaterThanOrEqual(headerBottom - 1);
+  expect(box.y + box.height).toBeLessThanOrEqual(901);
+});
+
 test('home page teaser shows the first four works in two columns', async ({ page }) => {
   await page.goto('/zh-CN');
   const grid = page.locator('.works-grid--teaser');

@@ -416,6 +416,51 @@ test('works: every case carries a three-part commentary in all six locales', asy
   assert.equal((home.match(/class="work-detail"/g) || []).length, 0, 'the home teaser should stay compact');
 });
 
+// EJS escapes the five XML characters on the way out, so a dictionary string containing an
+// apostrophe (fr "Lire l'analyse") never appears in the HTML in its raw form.
+const unescapeHtml = (value) =>
+  value
+    .replace(/&#39;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&');
+
+// The teaser photo is the only way into the commentary, so it has to be a real anchor (works with
+// JS off) and the archive card it points at has to carry the matching id.
+test('works: a teaser photo links into that work\'s commentary on the archive page', async () => {
+  const works = require('../src/data/works.json');
+  const teaserIds = works.slice(0, 4).map((work) => work.id);
+
+  for (const locale of i18n.SUPPORTED) {
+    const dict = i18n.dictionary(locale);
+    const home = await (await fetch(`${origin()}/${locale}`)).text();
+    const hrefs = [...home.matchAll(/class="work-art-link" href="([^"]+)"/g)].map((m) => m[1]);
+    assert.equal(hrefs.length, 4, `${locale} teaser should link all four photos`);
+    assert.deepEqual(
+      hrefs,
+      teaserIds.map((id) => `/${locale}/works#${id}-detail`),
+      `${locale} teaser links should point at each work's own commentary block`
+    );
+    for (const id of teaserIds) {
+      assert.ok(
+        home.includes(`href="/${locale}/works#${id}-detail" aria-label="`),
+        `${locale} teaser link for ${id} needs a localized accessible name`
+      );
+    }
+    assert.ok(unescapeHtml(home).includes(dict.works.openDetail), `${locale} teaser entry label missing`);
+
+    const archive = await (await fetch(`${origin()}/${locale}/works`)).text();
+    for (const work of works) {
+      assert.ok(
+        archive.includes(`<div class="work-detail" id="${work.id}-detail">`),
+        `${locale} archive commentary ${work.id} needs the id the teaser links to`
+      );
+    }
+    assert.equal((archive.match(/class="work-art-link"/g) || []).length, 0, `${locale} archive photos should not link to themselves`);
+  }
+});
+
 test('assistant: a sentence yields the motif, the size and a rendered drawing', () => {
   const result = assistant.chat({ message: '画一张 60×90 的菊花小鸟，送给德国客户', lang: 'zh-CN' });
   assert.equal(result.ok, true);

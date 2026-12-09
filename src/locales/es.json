@@ -282,7 +282,8 @@
       "subject": "En el cuadro",
       "craft": "Técnica",
       "commission": "Notas de encargo"
-    }
+    },
+    "openDetail": "Leer la ficha"
   },
   "process": {
     "eyebrow": "Proceso",

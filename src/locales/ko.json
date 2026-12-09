@@ -282,7 +282,8 @@
       "subject": "화면",
       "craft": "기법",
       "commission": "제작 참고"
-    }
+    },
+    "openDetail": "해설 읽기"
   },
   "process": {
     "eyebrow": "제작 과정",

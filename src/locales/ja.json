@@ -282,7 +282,8 @@
       "subject": "画面",
       "craft": "技法",
       "commission": "ご注文の目安"
-    }
+    },
+    "openDetail": "解説を読む"
   },
   "process": {
     "eyebrow": "制作工程",

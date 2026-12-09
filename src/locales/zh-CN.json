@@ -282,7 +282,8 @@
       "subject": "画面",
       "craft": "工艺",
       "commission": "定制参考"
-    }
+    },
+    "openDetail": "查看讲解"
   },
   "process": {
     "eyebrow": "定制流程",

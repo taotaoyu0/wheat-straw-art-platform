@@ -282,7 +282,8 @@
       "subject": "Dans le cadre",
       "craft": "Technique",
       "commission": "Note de commande"
-    }
+    },
+    "openDetail": "Lire l'analyse"
   },
   "process": {
     "eyebrow": "Processus",

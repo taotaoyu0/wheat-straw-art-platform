@@ -1,11 +1,16 @@
-<article class="work-card">
+<% const workTitle = t('works.items.' + work.id + '.title'); %>
+<% const entryHref = showDetail ? null : `/${lang}/works#${work.id}-detail`; %>
+<article class="work-card" id="<%= work.id %>">
   <div class="work-art<%= work.artInfo.kind === 'photo' ? ' has-photo' : '' %>">
-<% if (work.artInfo.kind === 'photo') { %>    <img src="<%= work.artInfo.src %>" alt="<%= t('works.items.' + work.id + '.title') %>" loading="lazy" decoding="async">
-<% } else { %>    <%- work.art %>
-    <span class="art-flag"><%= t('works.photoPending') %></span>
+<% if (entryHref) { %>    <a class="work-art-link" href="<%= entryHref %>" aria-label="<%= workTitle %> — <%= t('works.openDetail') %>">
+<% } %><% if (work.artInfo.kind === 'photo') { %>      <img src="<%= work.artInfo.src %>" alt="<%= workTitle %>" loading="lazy" decoding="async">
+<% } else { %>      <%- work.art %>
+      <span class="art-flag"><%= t('works.photoPending') %></span>
+<% } %><% if (entryHref) { %>      <span class="work-art-cta" aria-hidden="true"><%= t('works.openDetail') %> →</span>
+    </a>
 <% } %>  </div>
   <div class="work-body">
-    <h3><%= t('works.items.' + work.id + '.title') %></h3>
+    <h3><%= workTitle %></h3>
     <dl class="work-attrs">
       <div><dt><%= t('works.attrSize') %></dt><dd><%= work.width %> × <%= work.height %> cm</dd></div>
       <div><dt><%= t('works.attrHours') %></dt><dd><%= work.hours %> h</dd></div>
@@ -16,7 +21,7 @@
       <% var credit = work.artInfo.credit; %><% if (credit.source) { %><a href="<%= credit.source %>" rel="noopener nofollow"><%= credit.author || credit.source %></a><% } else { %><%= credit.author || '' %><% } %><% if (credit.license) { %> (<%= credit.license %>)<% } %>
     </p>
 <% } %>    <p class="work-scene"><%= t('works.attrScene') %>: <%= t('works.items.' + work.id + '.scene') %></p>
-<% if (showDetail) { %>    <div class="work-detail">
+<% if (showDetail) { %>    <div class="work-detail" id="<%= work.id %>-detail">
       <p class="work-detail-title"><%= t('works.detailHeading') %></p>
       <dl>
 <% ['subject', 'craft', 'commission'].forEach(function (part) { %>        <div><dt><%= t('works.detailLabels.' + part) %></dt><dd><%= t('works.items.' + work.id + '.detail.' + part) %></dd></div>
