@@ -11,19 +11,24 @@ test('gallery renders all eight photographs uncropped', async ({ page }) => {
   await expect(page.locator('.art-flag')).toHaveCount(0);
 
   // Each card now carries a commentary, so the lower photographs are still lazy at first paint.
-  // Scroll the way a visitor would before asking whether every image actually decoded.
+  // Scroll the way a visitor would before asking whether every image actually decoded — and force
+  // instant scrolling, because the site sets `scroll-behavior: smooth`, which turns a stepped
+  // scrollTo loop into a chain of interrupted animations that never reaches the bottom.
   await page.evaluate(async () => {
     const step = window.innerHeight;
     for (let y = 0; y <= document.body.scrollHeight; y += step) {
-      window.scrollTo(0, y);
-      await new Promise((resolve) => setTimeout(resolve, 50));
+      window.scrollTo({ top: y, behavior: 'instant' });
+      await new Promise((resolve) => setTimeout(resolve, 120));
     }
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' });
   });
-  await page.waitForLoadState('networkidle');
-  const allLoaded = await page.evaluate(() =>
-    [...document.querySelectorAll('.work-card img')].every((img) => img.complete && img.naturalWidth > 0)
-  );
-  expect(allLoaded).toBe(true);
+  await expect
+    .poll(async () =>
+      page.evaluate(() =>
+        [...document.querySelectorAll('.work-card img')].filter((img) => img.complete && img.naturalWidth > 0).length
+      )
+    )
+    .toBe(8);
 
   // Every photo carries its attribution link.
   await expect(page.locator('.work-credit a')).toHaveCount(8);
