@@ -9,3 +9,5 @@ playwright-report/
 test-results/
 blob-report/
 .playwright-mcp/
+.qwen/tmp/
+test/mcp/mcp-transcript.jsonl
