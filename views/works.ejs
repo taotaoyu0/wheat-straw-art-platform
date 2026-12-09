@@ -12,7 +12,7 @@
 <section class="section">
   <div class="shell">
     <div class="works-grid">
-<% works.forEach(function (work) { %>      <%- include('partials/work-card', { work: work }) %>
+<% works.forEach(function (work) { %>      <%- include('partials/work-card', { work: work, showDetail: true }) %>
 <% }) %>    </div>
     <p class="grade-note"><%= L.works.gradeNote %></p>
     <p class="section-actions">

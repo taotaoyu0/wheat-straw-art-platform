@@ -206,36 +206,82 @@
     "items": {
       "wushan": {
         "title": "Wushan straw painting · Gansu",
-        "scene": "Photo · Tianshui Online"
+        "scene": "Photo · Tianshui Online",
+        "detail": {
+          "subject": "Four round-cartouche panels photographed together: top left a terrace and stairway under a cliff, top right an arched cave whose wall carries a three-character seal-script title pasted on it, bottom left a boulder carved with an inscription above rippled water, bottom right a figure seated with its back to us, facing a pool. The black lacquer ground is left bare for the night sky and the cave interior; the golden straw only covers the lit faces.",
+          "craft": "Straw is split, flattened and laid in runs that follow the grain of the rock; eaves and balustrades are rows of the finest filaments set one by one, and the inscription is assembled from cut strips rather than drawn. Bleached straw sits beside brown and grey obtained purely from iron temperature — no pigment is involved.",
+          "commission": "A round cartouche costs more than a square of the same area: the rim has to close without a visible seam, and four panels are four separate work orders. To hold a budget, keep one motif and make it a single panel. In the current model, doubling the area adds about 37% of lead time (area^0.45), while moving AA to AAA doubles the labour rate."
+        }
       },
       "lingtai": {
         "title": "Lingtai straw painting · Gansu",
-        "scene": "Photo · Lingtai culture bureau"
+        "scene": "Photo · Lingtai culture bureau",
+        "detail": {
+          "subject": "Not a finished piece but the workshop: the maker stands at the bench with a hand resting on a framed panel still in progress — a golden figure in court dress, hands folded inside the sleeve, the robe already toned by the iron. Around him are porcelain bowls, dye bottles, paste, a small stove and bundles of raw straw; a hanging scroll and a violin are on the wall.",
+          "craft": "The whole sequence is in one frame: unworked straw bundles, the bleaching and dyeing bowls, the heating stove, and the panel being closed out on the bench. The sheen on the drapery comes from strips laid all in the same direction; the shadows are pressed in with the iron, and the cleaner that edge, the more it shows the hand.",
+          "commission": "In the pricing model the figure theme carries a subject factor of 1.45 — 1.45 times a flower-and-bird panel of the same size — because the cost sits in faces, hands and the tonal split of the drapery, not in area. The standard way to keep the story and drop the most expensive hours is to render the figure from behind or as a silhouette, which is exactly what the Wushan set does."
+        }
       },
       "peacock": {
         "title": "Peacock straw painting · Puyang",
-        "scene": "Photo · 7788 collectibles"
+        "scene": "Photo · 7788 collectibles",
+        "detail": {
+          "subject": "A vertical panel on black ground: the peacock stands mid-frame, its long train falling from top right to the lower corner, every eye of it ringed in turn; a fully open peony at lower left, a cut branch with clear leaf veins at top right. The running-script inscription at top left reads “前程似锦” (a future bright as brocade), a red seal sits at lower left, and the mount is silver-grey silk.",
+          "craft": "Body feathers are layered from filaments so fine they read as down; each eye of the train is a strip curled into a small ring and pasted one at a time, and the spacing sets the weight of the whole tail. Petals stack bleached white over pale brown, leaves and branch are ironed dark. The black is not painted — the board is simply left uncovered.",
+          "commission": "Within flower-and-bird work the train is where the hours go: pasting time grows roughly in step with the number of eyes. Two ways to trim it — shorten the train, or substitute a short-tailed bird such as a golden pheasant or a magpie. The inscription can carry the buyer's name or a greeting, but the more characters, the smaller each one gets and the more the seams show; 4–8 characters is the practical range."
+        }
       },
       "qingming": {
         "title": "Along the River During Qingming · detail",
-        "scene": "Photo · Sohu"
+        "scene": "Photo · Sohu",
+        "detail": {
+          "subject": "A segment of the scroll, the outskirts on the way into the city: bare trees fill the upper half with frost-like filaments, cottages and a wine shop sit to the right, an ox cart and porters move down-left along the road, a flat bridge crosses the water at lower left with figures only a few millimetres tall, and a field of tile roofs closes the lower right.",
+          "craft": "Each canopy is split into hair-fine filaments and fanned out, so from a distance it reads as frost and close up as straight lines. Roof tiles are cut as small squares and laid in rows that may not drift; the figures have no faces — rank is carried by the hem and the load on the back. Black takes up nearly half the panel as water and shadow, so less straw is applied than the image suggests.",
+          "commission": "A long scroll is expensive because of the count of small elements, not the area: tiles, bridge rails and figures are where the time goes, and cutting the figures to a third of their number at the same size clearly lowers the hours — the 1.45 figure factor exists for exactly that. Beyond 150 cm on a side the piece is usually made in sections and joined on site, with the join hidden in a thicket or on the water, which is also the first thing to look at when the crate is opened."
+        }
       },
       "baili": {
         "title": "Baili wheat-straw picture · Qingdao",
-        "scene": "Photo · Shandong folk art association"
+        "scene": "Photo · Shandong folk art association",
+        "detail": {
+          "subject": "Also a workshop shot: the maker leans over the bench, a corded iron in the right hand, burning tone into a large sheet of straw already split and joined into one piece. Sandpaper and a colour card lie on the table; two finished landscape panels stand to the left, waterfall and rock faces clearly layered. “A soldering iron for a brush” is the Baili method.",
+          "craft": "Flattened straw can be laid like cloth across a whole field, and colour comes from the iron's temperature and dwell time rather than pigment — one sheet can be graded from pale cream to burnt umber, which is straw painting's version of the five tones of ink. Too hot and it burns through, too cool and nothing shows, so a large field has to be gone through in one breath; a pause leaves a join.",
+          "commission": "This kind of large landscape is ironed more than pieced, so it takes fewer hours than a fully inlaid flower-and-bird panel — but the risk is irreversible: one scorched patch scraps the sheet, which is why a high grade raises large sizes disproportionately. For pieces over 120 × 60 cm it is worth ordering a small companion of the same design (two pieces already earn a discount) to prove the tonal scale and leave room for a rework."
+        }
       },
       "scroll": {
         "title": "Straw-painting scroll · gallery",
-        "scene": "Photo · Bilibili essay"
+        "scene": "Photo · Bilibili essay",
+        "detail": {
+          "subject": "A four-panel set on deep red ground, left to right chrysanthemum, bamboo, orchid and plum, each with its own vessel: chrysanthemums in a bronze zun with beast masks, bamboo in a white zun bearing a longevity medallion and a key fret, orchid in a shallow pot on a gnarled root stand with its aerial roots falling to the foot of the panel, plum as an old gnarled branch in a tall vase. Each panel carries its inscription, the 壬午 autumn date and a red seal; the set is captioned 192 × 88 cm.",
+          "craft": "The difficulty of a four-panel set is that all four must agree — ground, margins and the position of the inscription, because one panel out of tune breaks the whole set. Key frets, beast masks and the medallion are pasted cell by cell; orchid roots and plum trunks follow the straw's natural curve, since cutting them straight kills them. Red grounds are harder than black: bleached straw goes grey on red, so the material has to be sorted again.",
+          "commission": "A set can be ordered as one piece with the full dimensions written into the artwork, or as four identical panels to reach the volume discount (0.93 from five pieces). Reducing it to two or extending it to six means recomposing. What overseas buyers change most often is the ground and the inscription: red with a red seal reads dark under Western interior light, while black ground and gold straw hold their contrast — the season wording usually stays, the sexagenary year goes."
+        }
       },
       "harvest": {
         "title": "Art from the field · straw as medium",
-        "scene": "Photo · Southern Weekly"
+        "scene": "Photo · Southern Weekly",
+        "detail": {
+          "subject": "The photograph itself labels this as a Dream of the Red Chamber subject, a work by Li Yangfang. On dark red velvet four court ladies fall into three groups: two at the left leaning on a taihu rock over a single book; a central figure dancing with her back turned, her shawl spread like a butterfly wing and trailing long arcs; at the right one holds a thread running up to a butterfly kite, a small deer at her side and a spotted deer leaping below. Silver-grey mount, seal at lower right.",
+          "craft": "Velvet is not a normal ground for straw painting: it absorbs light, so the gold reflects in one direction only, which makes the ladies' profiles and hands glow — and makes the piece hard to photograph. The finest passage in the whole panel is “opening the face” (brows and eyes); drapery is graded with the iron, and the sashes use the straw's natural bend in one unbroken piece, because a splice would show.",
+          "commission": "Two things set the price of figure work: how many faces are opened and how long the sashes run. Four figures cost more than birds and flowers at the same size because of faces, hands and the tonal split of the ribbons, and thin arcs like the kite line raise the odds of a break and a rework. If the buyer only wants the effect of gold figures on red, one figure with the animals removed keeps the subject readable and can drop a whole grade."
+        }
       },
       "exhibition": {
         "title": "Straw-painting exhibition · on site",
-        "scene": "Photo · Jiefang Daily"
+        "scene": "Photo · Jiefang Daily",
+        "detail": {
+          "subject": "Photographed at an angle in a gallery: a wide panel hung on a white wall in a wooden frame, suspended from two cables and lit from above. The picture is the rainbow-bridge passage of Along the River During the Qingming Festival in gold straw — the arch crossing the middle, porters and stalls packed along it, a masted boat slipping through the span below, the water filled with hair-fine white wave lines, a leafless tree at the right and large roofs in the foreground.",
+          "craft": "Against the pale scroll elsewhere in this gallery, this piece is almost entirely ironed gold: hard reflection, narrow tonal range, obtained by test-burning one batch of straw and then laying the strips in that tested order. The water is parallel hair-lines, and the boat and bridge are edged in dark tone or they would not stand out of the black. Gallery lighting exaggerates that sheen — the real panel is brighter than the photograph.",
+          "commission": "Large gold panels are the most sensitive to packing and transit: facing, lacquer board and straw expand at different rates, and the temperature swing of a long haul can open the joins. The 45–60% humidity band and the ≥3 G shock alert on the tracking page exist for exactly these shipments; order them with a facing and a wooden crate, and keep any section join in a dark part of the picture."
+        }
       }
+    },
+    "detailHeading": "In depth",
+    "detailLabels": {
+      "subject": "In the frame",
+      "craft": "Craft",
+      "commission": "Commissioning notes"
     }
   },
   "process": {

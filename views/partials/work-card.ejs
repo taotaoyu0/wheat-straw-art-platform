@@ -16,5 +16,11 @@
       <% var credit = work.artInfo.credit; %><% if (credit.source) { %><a href="<%= credit.source %>" rel="noopener nofollow"><%= credit.author || credit.source %></a><% } else { %><%= credit.author || '' %><% } %><% if (credit.license) { %> (<%= credit.license %>)<% } %>
     </p>
 <% } %>    <p class="work-scene"><%= t('works.attrScene') %>: <%= t('works.items.' + work.id + '.scene') %></p>
-  </div>
+<% if (showDetail) { %>    <div class="work-detail">
+      <p class="work-detail-title"><%= t('works.detailHeading') %></p>
+      <dl>
+<% ['subject', 'craft', 'commission'].forEach(function (part) { %>        <div><dt><%= t('works.detailLabels.' + part) %></dt><dd><%= t('works.items.' + work.id + '.detail.' + part) %></dd></div>
+<% }) %>      </dl>
+    </div>
+<% } %>  </div>
 </article>

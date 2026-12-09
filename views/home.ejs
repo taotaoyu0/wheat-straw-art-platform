@@ -93,7 +93,7 @@
       <p class="lede"><%= L.works.intro %></p>
     </header>
     <div class="works-grid works-grid--teaser">
-<% works.slice(0, 4).forEach(function (work) { %>      <%- include('partials/work-card', { work: work }) %>
+<% works.slice(0, 4).forEach(function (work) { %>      <%- include('partials/work-card', { work: work, showDetail: false }) %>
 <% }) %>    </div>
     <p class="section-actions">
       <a class="btn btn-ghost" href="/<%= lang %>/works"><%= t('nav.works') %> →</a>

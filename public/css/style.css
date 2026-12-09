@@ -216,6 +216,16 @@ code, .mono { font-family: "JetBrains Mono", "SFMono-Regular", Consolas, "Libera
 .work-attrs dt { color: var(--ink-soft); }
 .work-attrs dd { margin: 0; font-weight: 600; }
 .work-scene { margin: auto 0 0; font-size: 0.82rem; color: var(--ink-soft); }
+
+/* Archive cards carry a three-part commentary (what the photo shows / how it was made / what moves
+   the price when a buyer commissions something similar). It is separated from the spec table by a
+   dashed rule so the numbers still read as the summary and the prose as the reading. */
+.work-detail { margin-top: 0.3rem; padding-top: 0.75rem; border-top: 1px dashed var(--line); }
+.work-detail-title { margin: 0 0 0.55rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+.work-detail dl { margin: 0; display: grid; gap: 0.65rem; }
+.work-detail dt { font-size: 0.75rem; font-weight: 700; color: var(--brown); }
+.work-detail dd { margin: 0.18rem 0 0; font-size: 0.84rem; line-height: 1.65; color: var(--ink); }
+
 .grade-note { margin-top: 1.4rem; font-size: 0.85rem; color: var(--ink-soft); }
 
 /* ---------- process ---------- */

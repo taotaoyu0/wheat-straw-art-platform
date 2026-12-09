@@ -10,6 +10,15 @@ test('gallery renders all eight photographs uncropped', async ({ page }) => {
   await expect(page.locator('.work-card img')).toHaveCount(8);
   await expect(page.locator('.art-flag')).toHaveCount(0);
 
+  // Each card now carries a commentary, so the lower photographs are still lazy at first paint.
+  // Scroll the way a visitor would before asking whether every image actually decoded.
+  await page.evaluate(async () => {
+    const step = window.innerHeight;
+    for (let y = 0; y <= document.body.scrollHeight; y += step) {
+      window.scrollTo(0, y);
+      await new Promise((resolve) => setTimeout(resolve, 50));
+    }
+  });
   await page.waitForLoadState('networkidle');
   const allLoaded = await page.evaluate(() =>
     [...document.querySelectorAll('.work-card img')].every((img) => img.complete && img.naturalWidth > 0)
@@ -18,6 +27,22 @@ test('gallery renders all eight photographs uncropped', async ({ page }) => {
 
   // Every photo carries its attribution link.
   await expect(page.locator('.work-credit a')).toHaveCount(8);
+});
+
+// The commentary is the part a buyer reads, so it has to be visible on screen — not merely present
+// in the HTML — while the home teaser keeps its compact cards.
+test('archive cards show the three-part commentary, the home teaser stays compact', async ({ page }) => {
+  await page.goto('/en/works');
+  const blocks = page.locator('.work-detail');
+  await expect(blocks).toHaveCount(8);
+  await expect(blocks.first().locator('dt')).toHaveCount(3);
+
+  const copy = await blocks.first().locator('dd').allTextContents();
+  expect(copy.every((text) => text.trim().length > 60)).toBe(true);
+  await expect(blocks.first()).toBeVisible();
+
+  await page.goto('/en');
+  await expect(page.locator('.work-detail')).toHaveCount(0);
 });
 
 test('home page teaser shows the first four works in two columns', async ({ page }) => {

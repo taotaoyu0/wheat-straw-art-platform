@@ -206,36 +206,82 @@
     "items": {
       "wushan": {
         "title": "Peinture de paille de Wushan · Gansu",
-        "scene": "Photo · Tianshui Online"
+        "scene": "Photo · Tianshui Online",
+        "detail": {
+          "subject": "Quatre médaillons ronds photographiés ensemble : en haut à gauche une terrasse et un escalier sous la falaise, en haut à droite une grotte en arc dont la paroi porte trois caractères en écriture sceau collés dessus, en bas à gauche un rocher gravé d'une inscription dominant les ondes, en bas à droite une figure assise de dos face à l'eau. La laque noire reste nue pour le ciel nocturne et le fond de la grotte ; le blé doré n'occupe que les faces éclairées.",
+          "craft": "Le chaume est fendu, aplati, puis posé en rangées qui suivent le grain du roc ; corniches et balustrades sont des filaments très fins alignés un à un, et l'inscription est montée en bandes découpées, jamais tracée à l'encre. Sur un même panneau voisinent le blanc de la décoloration et les bruns et gris obtenus par la seule température du fer — aucun pigment n'intervient.",
+          "commission": "Un médaillon rond coûte plus cher qu'un carré de même surface : le bord doit se refermer sans couture visible, et quatre panneaux font quatre ordres de fabrication. Pour tenir le budget, gardez un seul motif en panneau unique. Dans le modèle en vigueur, doubler la surface ajoute environ 37 % de délai (surface^0,45), tandis que passer de AA à AAA double le taux de main-d'œuvre."
+        }
       },
       "lingtai": {
         "title": "Peinture de paille de Lingtai · Gansu",
-        "scene": "Photo · bureau culturel de Lingtai"
+        "scene": "Photo · bureau culturel de Lingtai",
+        "detail": {
+          "subject": "Ce n'est pas une œuvre finie mais l'atelier : le créateur se tient à l'établi, la main posée sur un panneau déjà encadré — une figure dorée en robe de cour, les mains jointes dans la manche, dont le fer a déjà nuancé les plis. Autour de lui, bols de porcelaine, flacons de teinture, colle, petit fourneau et bottes de chaume brut ; au mur, une suspension peinte et un violon.",
+          "craft": "Toute la suite des gestes tient dans un seul cliché : bottes non préparées, bols de décoloration et de teinture, fourneau de chauffe, et le panneau en cours d'achèvement. Le brillant du vêtement vient des lamelles posées toutes dans le même sens ; les ombres sont pressées au fer, et plus le bord est net, plus la main s'y lit.",
+          "commission": "Dans le modèle de prix, le sujet « personnage » porte un coefficient de 1,45 — 1,45 fois un panneau de fleurs et oiseaux de même surface — parce que le coût est dans les visages, les mains et la dégradation des drapés, non dans la surface. Pour garder le récit sans payer l'heure la plus chère, on traite la figure de dos ou en silhouette, comme la série de Wushan."
+        }
       },
       "peacock": {
         "title": "Peinture de paille au paon · Puyang",
-        "scene": "Photo · 7788 collection"
+        "scene": "Photo · 7788 collection",
+        "detail": {
+          "subject": "Panneau vertical sur fond noir : le paon se tient au centre, la longue traîne tombant du haut droit à l'angle inférieur, chaque ocelle cerlée à son tour ; une pivoine épanouie en bas à gauche, une branche coupée aux nervures nettes en haut à droite. En haut à gauche, l'inscription en écriture courante «前程似锦» (un avenir brillant comme le brocart), un sceau rouge en bas à gauche, monture de soie gris argent.",
+          "craft": "Le plumage du corps est un empilement de filaments si fins qu'ils rendent le duvet ; chaque ocelle de la traîne est une lamelle roulée en anneau et collée une à une, et l'espacement fait le poids de la queue. Les pétales superposent le blanc décoloré et le brun pâle, feuilles et branche sont foncées au fer. Le noir n'est pas peint : le fond n'est simplement pas couvert.",
+          "commission": "Dans le registre fleurs et oiseaux, la traîne est l'essentiel des heures : le temps de pose suit à peu près le nombre d'ocelles. Deux façons d'alléger — raccourcir la traîne, ou remplacer l'oiseau par une espèce à queue courte, faisan doré ou pie. L'inscription peut porter le nom de l'acheteur ou un vœu, mais plus il y a de caractères, plus chacun rapetisse et plus les coutures se voient : la plage utile est de 4 à 8 signes."
+        }
       },
       "qingming": {
         "title": "La Rivière au pont · détail",
-        "scene": "Photo · Sohu"
+        "scene": "Photo · Sohu",
+        "detail": {
+          "subject": "Un segment du rouleau, le faubourg avant l'entrée de la ville : les arbres dépouillés remplissent la moitié haute en filaments pareils à du givre, hameaux et cabaret à droite, un char à bœufs et des porteurs descendant vers la gauche, un pont plat franchissant l'eau en bas à gauche avec des figures de quelques millimètres, et un champ de toitures qui ferme le bas droit.",
+          "craft": "Chaque feuillage est fendu en filaments d'épaisseur d'un cheveu puis éventailé : de loin cela fait du givre, de près des lignes droites. Les tuiles sont découpées en petits carrés posés en rangées qui ne peuvent pas dériver ; les personnages n'ont pas de visage — le rang se lit à l'ourlet et à la charge sur le dos. Le noir occupe près de la moitié du panneau en eau et en ombre, donc moins de chaume posé qu'on ne le croirait.",
+          "commission": "Un long rouleau est cher à cause du nombre de petits éléments, non de la surface : tuiles, garde-corps et silhouettes sont là que partent les heures, et diviser les figures par trois à taille égale baisse nettement le temps — le coefficient 1,45 du sujet « personnage » existe pour cela. Au-delà de 150 cm de côté, la pièce est faite en sections rejointées sur place, couture cachée dans un bosquet ou sur l'eau : c'est aussi le premier point à vérifier à l'ouverture du caisson."
+        }
       },
       "baili": {
         "title": "Image de paille de Baili · Qingdao",
-        "scene": "Photo · association d'art populaire du Shandong"
+        "scene": "Photo · association d'art populaire du Shandong",
+        "detail": {
+          "subject": "L'atelier encore : le créateur penché sur la table, un fer électrique cordé à la main droite, brûlant les tons dans une grande feuille de chaume déjà fendue et assemblée d'un seul tenant. Papier de verre et nuancier sont posés dessus ; à gauche, deux paysages achevés où l'on voit la cascade et les rocs par strates. « Le fer à souder pour pinceau », c'est la méthode de Baili.",
+          "craft": "Aplati, le chaume se pose comme une étoffe sur toute une nappe, et la couleur vient de la température et du temps de pose du fer, non du pigment : une même feuille dégrade du crème pâle au brun brûlé, ce que la peinture en chaume appelle ses cinq encres. Trop chaud, il perce ; trop tiède, rien ne vient — une grande nappe se brûle d'un seul souffle, car toute pause laisse une reprise.",
+          "commission": "Ce grand paysage est plus brûlé que collé, donc moins long qu'un panneau de fleurs et oiseaux entièrement marqueté ; mais le risque est irréversible : une tache brûlée met la feuille au rebut, et c'est pourquoi un grade élevé renchérit surtout les grands formats. Pour une pièce au-delà de 120 × 60 cm, il est sain de commander en parallèle un témoin du même dessin (deux pièces ouvrent déjà une remise) : on valide la gamme de tons et on garde une marge de reprise."
+        }
       },
       "scroll": {
         "title": "Rouleau de peinture de paille · galerie",
-        "scene": "Photo · article Bilibili"
+        "scene": "Photo · article Bilibili",
+        "detail": {
+          "subject": "Un ensemble de quatre panneaux verticaux sur fond rouge profond, de gauche à droite chrysanthème, bambou, orchidée et prunier, chacun avec son vase : chrysanthèmes dans un zun de bronze à masques d'animaux, bambous dans un zun de porcelaine blanche portant un médaillon de longévité et un méandre, orchidée en plat bassin sur un pied de racine noueuse dont les racines aériennes tombent jusqu'au pied du panneau, prunier en vieille branche tourmentée dans un haut vase. Chaque panneau porte son inscription, la date d'automne 壬午 et un sceau rouge ; l'ensemble est légendé 192 × 88 cm.",
+          "craft": "Le piège d'un ensemble de quatre, c'est l'accord des quatre : fond, marges et place de l'inscription doivent être au même diapason, car un seul panneau désaccordé défait toute la série. Méandres, masques et médaillon se posent case par case ; racines d'orchidée et troncs de prunier suivent la courbe naturelle du chaume, puisque les couper droit les tue. Un fond rouge est plus exigeant qu'un fond noir : le chaume décoloré y vire au gris, il faut trier la matière à nouveau.",
+          "commission": "L'ensemble peut être commandé comme une seule pièce avec les dimensions complètes dans le dessin, ou comme quatre panneaux identiques pour ouvrir la remise de volume (0,93 à partir de cinq). Le réduire à deux ou le pousser à six oblige à recomposer. Ce que les acheteurs étrangers changent le plus souvent : le fond et l'inscription — rouge et sceau rouge virent sombres sous l'éclairage intérieur occidental, tandis qu'un fond noir avec blé doré tient son contraste ; la mention de saison reste, l'année cyclique part."
+        }
       },
       "harvest": {
         "title": "L'art des champs · la paille comme matière",
-        "scene": "Photo · Southern Weekly"
+        "scene": "Photo · Southern Weekly",
+        "detail": {
+          "subject": "La photo elle-même légende une œuvre de Li Yangfang sur un sujet du « Rêve dans le pavillon rouge » : sur velours rouge sombre, quatre damoiselles en trois groupes — deux à gauche appuyées à un rocher taihu sur un même livre ; au centre une dos tourné qui danse, l'écharpe déployée comme une aile de papillon et traçant de longs arcs ; à droite une qui tient un fil montant vers un cerf-volant en papillon, un petit daim à son côté et, plus bas, un daim tacheté bondissant. Monture gris argent, sceau en bas à droite.",
+          "craft": "Le velours n'est pas un fond ordinaire de la peinture en chaume : il boit la lumière, si bien que l'or ne réfléchit que dans une direction — les profils et les mains des damoiselles en brûlent, et la pièce devient difficile à photographier. Le passage le plus fin de l'ensemble est « l'ouverture du visage » (sourcils et yeux) ; les drapés sont dégradés au fer, et les écharpes utilisent la courbe naturelle du chaume en un seul brin, car une épissure se verrait.",
+          "commission": "Deux facteurs fixent le prix d'un sujet de personnages : le nombre de visages ouverts et la longueur des écharpes. Quatre damoiselles coûtent plus cher que fleurs et oiseaux à surface égale, à cause des visages, des mains et de la dégradation des rubans, et les arcs fins comme le fil du cerf-volant augmentent les risques de rupture et de reprise. Si l'acheteur ne veut que l'effet de figures dorées sur rouge, une seule damoiselle sans les bêtes garde le sujet lisible et peut faire descendre d'un grade."
+        }
       },
       "exhibition": {
         "title": "Exposition de peintures de paille · sur site",
-        "scene": "Photo · Jiefang Daily"
+        "scene": "Photo · Jiefang Daily",
+        "detail": {
+          "subject": "Prise de biais dans une salle d'exposition : un large panneau suspendu à un mur blanc, cadre de bois, deux câbles au plafond, éclairé d'en haut. Le sujet est le passage du pont arc-en-ciel d'« Au bord de la rivière pendant la fête de Qingming », en chaume doré — l'arche coupant le centre, porteurs et étals serrés dessus, un bateau à mât glissant sous la travée, l'eau remplie de lignes d'ondes d'épaisseur d'un cheveu, un arbre nu à droite et de grandes toitures au premier plan.",
+          "craft": "À l'opposé du rouleau pâle de la même salle, cette pièce est presque tout en chaume brûlé doré : réflexion dure et gamme étroite, obtenues en éprouvant les tons sur un seul lot de chaume puis en posant les lamelles dans cet ordre. L'eau est un faisceau de lignes parallèles, et la barque comme le pont sont ourlés de foncé, sinon ils ne se détacheraient pas du noir. L'éclairage de salle exagère ce brillant — la pièce réelle est plus lumineuse que la photo.",
+          "commission": "Les grands panneaux dorés sont les plus sensibles à l'emballage et au transport : la face, le panneau de laque et le chaume se dilatent à des rythmes différents, et l'amplitude thermique d'un long trajet peut ouvrir les assemblages. La fourchette d'humidité 45–60 % et le seuil de choc ≥3 G de la page de suivi existent pour ces envois ; commandez-les avec une face et un caisson de bois, et gardez toute couture de section dans une partie sombre de l'image."
+        }
       }
+    },
+    "detailHeading": "En détail",
+    "detailLabels": {
+      "subject": "Dans le cadre",
+      "craft": "Technique",
+      "commission": "Note de commande"
     }
   },
   "process": {

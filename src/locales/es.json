@@ -206,36 +206,82 @@
     "items": {
       "wushan": {
         "title": "Pintura de paja de Wushan · Gansu",
-        "scene": "Foto · Tianshui Online"
+        "scene": "Foto · Tianshui Online",
+        "detail": {
+          "subject": "Cuatro medallones circulares fotografiados juntos: arriba a la izquierda una terraza y una escalinata bajo el acantilado, arriba a la derecha una cueva en arco cuyo muro lleva pegados tres caracteres en escritura sello, abajo a la izquierda una roca grabada con inscripción sobre el agua ondulada, abajo a la derecha una figura sentada de espaldas ante un estanque. La laca negra queda desnuda como cielo nocturno y fondo de la cueva; el trigo dorado solo ocupa las caras iluminadas.",
+          "craft": "La paja se parte, se aplana y se coloca en hileras que siguen la veta de la roca; aleros y barandillas son filamentos finísimos alineados uno a uno, y la inscripción está montada en tiras recortadas, nunca dibujada. En un mismo panel conviven el blanco de la decoloración y los pardos y grises obtenidos solo con la temperatura de la plancha: aquí no interviene pigmento.",
+          "commission": "Un medallón redondo cuesta más que un cuadrado de la misma superficie: el borde debe cerrar sin junta visible, y cuatro paneles son cuatro órdenes de trabajo. Para ajustar el presupuesto, quédese con un solo motivo en panel único. En el modelo vigente, duplicar la superficie añade cerca de un 37 % de plazo (superficie^0,45), mientras que pasar de AA a AAA duplica la tarifa de mano de obra."
+        }
       },
       "lingtai": {
         "title": "Pintura de paja de Lingtai · Gansu",
-        "scene": "Foto · oficina de cultura de Lingtai"
+        "scene": "Foto · oficina de cultura de Lingtai",
+        "detail": {
+          "subject": "No es una obra terminada sino el taller: el artesano está ante la mesa con la mano apoyada en un panel ya enmarcado, una figura dorada con vestido de corte y las manos juntas dentro de la manga, cuyos pliegues la plancha ya ha sombreado. Alrededor hay cuencos de porcelana, frascos de tinte, engrudo, un pequeño hornillo y manojos de paja cruda; en la pared cuelgan un rollo pintado y un violín.",
+          "craft": "En una sola imagen está toda la secuencia: manojos sin preparar, cuencos de decoloración y tinte, el hornillo de calentamiento y el panel que se está rematando. El brillo del vestido viene de las láminas colocadas todas en el mismo sentido; las sombras se prensan con la plancha, y cuanto más limpio queda el borde, más se nota la mano.",
+          "commission": "En el modelo de precios el tema «figura» lleva un factor de 1,45 — 1,45 veces un panel de flores y aves del mismo tamaño— porque el coste está en los rostros, las manos y la graduación de los drapeados, no en la superficie. Para conservar el relato sin pagar la hora más cara, lo habitual es resolver la figura de espaldas o en silueta, como hace la serie de Wushan."
+        }
       },
       "peacock": {
         "title": "Pintura de paja con pavo real · Puyang",
-        "scene": "Foto · 7788 coleccionismo"
+        "scene": "Foto · 7788 coleccionismo",
+        "detail": {
+          "subject": "Panel vertical sobre fondo negro: el pavo real se yergue en el centro y su larga cola cae de arriba a la derecha a la esquina inferior, con cada ocelo ribeteado a su vez; una peonía abierta abajo a la izquierda y una rama cortada de nervaduras nítidas arriba a la derecha. Arriba a la izquierda la inscripción en escritura corriente «前程似锦» (un futuro tan brillante como el brocado), un sello rojo abajo y montura de seda gris plata.",
+          "craft": "El plumaje del cuerpo es una superposición de filamentos tan finos que leen como plumón; cada ocelo de la cola es una lámina enrollada en anillo y pegada una a una, y la separación fija el peso de la cola entera. Los pétalos gradúan el blanco decolorado sobre el pardo pálido, hojas y rama se oscurecen con la plancha. El negro no está pintado: simplemente no está cubierto.",
+          "commission": "En flores y aves la cola es donde van las horas: el tiempo de pegado crece más o menos al ritmo del número de ocelos. Dos maneras de aligerar — acortar la cola, o sustituir el ave por una de cola corta, faisán dorado o urraca. La inscripción puede llevar el nombre del comprador o un deseo, pero cuantos más caracteres, más pequeño cada uno y más se notan las juntas: el rango útil es de 4 a 8 signos."
+        }
       },
       "qingming": {
         "title": "El río durante Qingming · detalle",
-        "scene": "Foto · Sohu"
+        "scene": "Foto · Sohu",
+        "detail": {
+          "subject": "Un tramo del rollo, el arrabal antes de entrar en la ciudad: los árboles desnudos ocupan la mitad superior con filamentos que parecen escarcha, aldeas y una taberna a la derecha, un carro de bueyes y porteadores que bajan hacia la izquierda, un puente plano cruzando el agua abajo con figuras de pocos milímetros, y una campiña de tejados que cierra la esquina inferior derecha.",
+          "craft": "Cada copa se parte en filamentos del grosor de un cabello y se abanica: de lejos parece escarcha, de cerca líneas rectas. Las tejas se recortan en cuadritos colocados en hileras que no pueden desviarse; las figuras no tienen rostro — el rango se lee en el dobladillo y en la carga sobre la espalda. El negro ocupa casi media superficie como agua y sombra, así que hay menos paja pegada de la que parece.",
+          "commission": "Un rollo largo es caro por la cantidad de elementos pequeños, no por la superficie: tejas, barandillas y figuras son donde se van las horas, y reducir las figuras a un tercio en el mismo formato baja mucho el tiempo — el factor 1,45 del tema «figura» existe para eso. A partir de 150 cm de lado la pieza se hace en secciones y se une en destino, con la junta escondida en un bosquecillo o en el agua: es también lo primero que hay que revisar al abrir la caja."
+        }
       },
       "baili": {
         "title": "Estampa de paja de Baili · Qingdao",
-        "scene": "Foto · asociación de arte popular de Shandong"
+        "scene": "Foto · asociación de arte popular de Shandong",
+        "detail": {
+          "subject": "También es el taller: el artesano inclinado sobre la mesa, en la derecha un lápiz de soldar con cable, quemando tonos sobre una gran lámina de paja ya partida y unida de una sola pieza. Sobre la mesa hay papel de lija y carta de colores; a la izquierda, dos paisajes terminados donde se ven la cascada y las rocas por capas. «La plancha como pincel» es el modo de Baili.",
+          "craft": "La paja aplastada se tiende como un tejido sobre toda la superficie, y el color lo dan la temperatura y el tiempo de la plancha, no el pigmento: una misma lámina degrada del crema pálido al pardo quemado, que es la versión del chaume pintado de las cinco tintas. Si arde demasiado se quema; si está fría no sale nada: una superficie grande se quema de un solo aliento, porque parar deja marca.",
+          "commission": "Este paisaje grande se quema más que se pega, así que lleva menos horas que un panel de flores y aves enteramente entarugado; pero el riesgo es irreversible: una mancha quemada descarta la lámina, y por eso un grado alto encarece sobre todo los formatos grandes. Para piezas de más de 120 × 60 cm conviene pedir además una prueba pequeña del mismo dibujo (dos piezas ya dan descuento): valida la gama tonal y deja margen para rehacer."
+        }
       },
       "scroll": {
         "title": "Rollo de paja · galería",
-        "scene": "Foto · artículo de Bilibili"
+        "scene": "Foto · artículo de Bilibili",
+        "detail": {
+          "subject": "Un conjunto de cuatro paneles verticales sobre fondo rojo intenso, de izquierda a derecha crisantemo, bambú, orquídea y ciruelo, cada uno con su vaso: crisantemos en un zun de bronce con máscaras de animales, bambúes en un zun de porcelana blanca con medallón de longevidad y cenefa de meandro, orquídea en cuenco bajo sobre un pedestal de raíz nudosa cuyas raíces aéreas bajan hasta el pie del panel, ciruelo viejo y torcido en un jarrón alto. Cada panel lleva su inscripción, la fecha de otoño 壬午 y un sello rojo; el conjunto está rotulado 192 × 88 cm.",
+          "craft": "Lo difícil de un conjunto de cuatro es que los cuatro vayan de acuerdo: fondo, márgenes y lugar de la inscripción deben estar al mismo tono, porque uno solo desentonado deshace la serie. Meandros, máscaras y medallón se pegan casilla por casilla; las raíces de orquídea y los troncos de ciruelo siguen la curva natural de la paja, ya que cortarlos rectos los mata. El fondo rojo exige más que el negro: la paja decolorada se vuelve gris, y hay que volver a elegir el material.",
+          "commission": "El conjunto puede pedirse como una sola pieza con las medidas completas en el dibujo, o como cuatro paneles idénticos para entrar en el descuento por volumen (0,93 desde cinco). Reducirlo a dos o llevarlo a seis obliga a recomponer. Lo que más cambian los compradores de fuera es el fondo y la inscripción: el rojo con sello rojo se apaga bajo la luz interior occidental, mientras que fondo negro y paja dorada sostienen el contraste; suele quedar la estación y se va el año del ciclo."
+        }
       },
       "harvest": {
         "title": "Arte del campo · la paja como material",
-        "scene": "Foto · Southern Weekly"
+        "scene": "Foto · Southern Weekly",
+        "detail": {
+          "subject": "La propia foto rotula una obra de Li Yangfang sobre un tema del «Sueño en el pabellón rojo»: sobre terciopelo rojo oscuro, cuatro damas en tres grupos — dos a la izquierda apoyadas en una roca taihu sobre un mismo libro; en el centro una de espaldas que danza, con el manto desplegado como ala de mariposa trazando arcos largos; a la derecha otra que sostiene un hilo que sube a un cometa en forma de mariposa, un cervatillo a su lado y, más abajo, un ciervo manchado en el salto. Montura gris plata y sello abajo a la derecha.",
+          "craft": "El terciopelo no es un fondo habitual de la pintura en paja: absorbe la luz, de modo que el oro refleja en una sola dirección, y por eso los perfiles y las manos de las damas brillan tanto — y resulta tan difícil de fotografiar. El pasaje más fino del conjunto es «abrir el rostro» (cejas y ojos); los drapeados se gradúan con la plancha y las cintas aprovechan la curva natural de la paja en un solo trazo, porque una unión se vería.",
+          "commission": "Dos cosas fijan el precio de las figuras: cuántos rostros se abren y cuánto corren las cintas. Cuatro damas cuestan más que flores y aves en la misma superficie por los rostros, las manos y la graduación de las cintas, y los arcos finos como el hilo del cometa aumentan el riesgo de rotura y de rehacer. Si el comprador solo busca el efecto de figuras doradas sobre rojo, una sola dama sin los animales mantiene el tema legible y puede bajar un grado."
+        }
       },
       "exhibition": {
         "title": "Exposición de pinturas de paja · en vivo",
-        "scene": "Foto · Jiefang Daily"
+        "scene": "Foto · Jiefang Daily",
+        "detail": {
+          "subject": "Fotografiado de sesgo en una sala: un panel horizontal colgado en pared blanca, con marco de madera y dos cables al techo, iluminado desde arriba. El tema es el tramo del puente en arco de «Festejo de Qingming junto al río», en paja dorada: el arco cruza el centro, cargadores y puestos apiñados encima, un barco con mástil pasando bajo el vano, el agua llena de líneas de onda finísimas, un árbol desnudo a la derecha y tejados grandes en primer plano.",
+          "craft": "Frente al rollo pálido de la misma sala, esta pieza es casi toda paja quemada en dorado: reflejo duro y gama estrecha, conseguidos probando los tonos en un solo lote de paja y colocando luego las láminas en ese orden probado. El agua es un haz de líneas paralelas, y barca y puente llevan un filete oscuro, si no, no se levantarían del negro. La luz de sala exagera ese brillo: la obra real es más luminosa que la foto.",
+          "commission": "Los paneles grandes dorados son los más sensibles al embalaje y al transporte: la cara, el tablero de laca y la paja se dilatan a ritmos distintos, y la oscilación térmica de una larga ruta puede abrir las juntas. La banda de humedad 45–60 % y el umbral de golpe ≥3 G de la página de seguimiento existen para estos envíos; pídase con cara y caja de madera, y deje cualquier junta de sección en una zona oscura de la imagen."
+        }
       }
+    },
+    "detailHeading": "En detalle",
+    "detailLabels": {
+      "subject": "En el cuadro",
+      "craft": "Técnica",
+      "commission": "Notas de encargo"
     }
   },
   "process": {

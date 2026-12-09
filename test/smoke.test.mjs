@@ -300,6 +300,30 @@ test('works: every case is a real photograph with an attribution', () => {
   assert.equal(Object.keys(credits).length, works.filter((work) => work.image).length);
 });
 
+// The archive commentary is the part a buyer actually reads, so it must exist in every locale —
+// not just fall back through the i18n chain — and must reach the page.
+test('works: every case carries a three-part commentary in all six locales', async () => {
+  const works = require('../src/data/works.json');
+  const parts = ['subject', 'craft', 'commission'];
+  for (const locale of i18n.SUPPORTED) {
+    const dict = i18n.dictionary(locale);
+    assert.ok(dict.works.detailHeading, `${locale} commentary heading missing`);
+    for (const work of works) {
+      const detail = dict.works.items[work.id].detail;
+      assert.ok(detail, `${locale}/${work.id} has no commentary`);
+      for (const part of parts) {
+        assert.ok(detail[part] && detail[part].trim().length >= 40, `${locale}/${work.id}.${part} is missing or too thin`);
+      }
+    }
+    const page = await (await fetch(`${origin()}/${locale}/works`)).text();
+    assert.equal((page.match(/class="work-detail"/g) || []).length, works.length, `${locale} works page is missing commentary blocks`);
+    assert.ok(page.includes(dict.works.detailHeading), `${locale} commentary heading not rendered`);
+    assert.ok(page.includes(dict.works.detailLabels.commission), `${locale} commission section label not rendered`);
+  }
+  const home = await (await fetch(`${origin()}/zh-CN`)).text();
+  assert.equal((home.match(/class="work-detail"/g) || []).length, 0, 'the home teaser should stay compact');
+});
+
 test('assistant: a sentence yields the motif, the size and a rendered drawing', () => {
   const result = assistant.chat({ message: '画一张 60×90 的菊花小鸟，送给德国客户', lang: 'zh-CN' });
   assert.equal(result.ok, true);

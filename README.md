@@ -32,8 +32,8 @@ AI 顾问是本地规则引擎 + 参数化 SVG 渲染，**不调用外部大模�
 ```bash
 npm install
 npm start            # http://localhost:3000  (PORT 可覆盖，端口被占用时自动顺延)
-npm test             # 27 项领域/API 测试（i18n / 报价 / 物流 / AI 顾问 / 实拍图 / HTTP）
-npm run test:e2e     # 12 条浏览器流程（首次先 npx playwright install chromium）
+npm test             # 28 项领域/API 测试（i18n / 报价 / 物流 / AI 顾问 / 实拍图 / 作品讲解 / HTTP）
+npm run test:e2e     # 13 条浏览器流程（首次先 npx playwright install chromium）
 npm run test:all     # 上面两层一起跑
 ```
 
@@ -47,7 +47,7 @@ npm run test:all     # 上面两层一起跑
 | 路由 | 内容 |
 | --- | --- |
 | `/:lang` | 首页：背景（工艺史 + 时间线 + 四个断点）、创新（6 项机制）、价值（4 个维度 + 4 类买家）、**AI 画室（会画画的 AI 客服）**、实拍作品档案、定制流程 8 节点、物流查询入口 |
-| `/:lang/works` | 8 件**真实拍摄**的麦秆镶嵌藏品（花卉 / 人物 / 乡居 / 鸟 / 诺亚方舟 / 穹顶匣 / 1712 漆柜 / 细镶局部），照片按原始比例瀑布流展示，附作者、许可与原始链接 |
+| `/:lang/works` | 8 件**真实拍摄**的麦秆画 / 麦草画藏品（四条屏梅兰竹菊 / 《红楼梦》仕女 / 金秆虹桥展陈 / 灵台与泊里两处制作现场 / 素色《清明上河图》长卷 / 武山圆形开光四品 / 孔雀牡丹），照片按原始比例瀑布流展示，附作者、许可与原始链接；每件另有**详细讲解**三段——画面 / 工艺 / 定制参考 |
 | `/:lang/custom` | 定制询价表单（题材、尺寸、分级、装裱、数量、目的国、加急）。无 JS 时走表单提交 → 生成订单页；有 JS 时实时调用 `GET /api/v1/quote` 预览合计与交期 |
 | `/:lang/track` | 物流查询服务：时间线、关务合规、箱内温湿度与震动、包装件重，含接口文档与 curl 示例 |
 | `/:lang/order/:no` | 报价明细（手工费 / 装裱 / 货值小计 / 折扣 / 包装 / 加急 / 运费 / 关税 / 合计）+ 交期 + 该单的轨迹摘要 |
@@ -159,6 +159,13 @@ straw marquetry：来自甘肃武山、灵台，河南濮阳，山东泊里的�
 
 来源、作者与状态写在 `public/images/works/credits.json`，卡片会自动渲染成可点击的署名行。
 
+每件作品在 `/:lang/works` 上另有**详细讲解**三段：**画面**（这张照片里到底有什么）、**工艺**（看得出
+的做法：剖秆排贴 / 烫烙色阶 / 逐格剪贴 / 开脸等）、**定制参考**（照着定制时什么会动价格与工期）。
+文案写在 `src/locales/*.json` 的 `works.items.<id>.detail.{subject,craft,commission}`，6 种语言逐件对齐，
+由测试 `works: every case carries a three-part commentary in all six locales` 强制；讲解里出现的
+系数与阈值（题材 1.45、面积^0.45、湿度 45–60%、震动 ≥3 G、5 件 0.93）都取自 `pricing.js` 与物流页
+的同一套口径，不是另写的数字。首页的作品档案是四卡摘要，**不**展开讲解。
+
 > **授权状态要说清楚**：这 8 张是媒体报道 / 文旅与收藏网站上的作品实拍，**版权归原作者与发布方**，
 > 本项目仅作产品形态演示，未取得商业使用授权。正式上线前必须二选一：取得授权，或换成自有/已授权照片。
 > 替换方式见下，不需要改代码。
@@ -217,8 +224,8 @@ public/css/style.css          深色轮播背景 + 麦秆色系 + 顶栏对话�
 public/images/works/          8 张实拍图 + credits.json（署名与许可）
 public/js/app.js              渐进增强：实时报价预览、编号复制
 public/js/assistant.js        AI 客服交互：发消息、实拍参考图、报价卡、快捷问法、点外关闭
-test/smoke.test.mjs           node:test 领域/API 测试（27 项）
-test/e2e/*.spec.mjs           Playwright 浏览器流程（12 条：语言/询价/物流/AI/画廊）
+test/smoke.test.mjs           node:test 领域/API 测试（28 项）
+test/e2e/*.spec.mjs           Playwright 浏览器流程（13 条：语言/询价/物流/AI/画廊）
 test/remote-smoke.mjs         线上冒烟脚本（BASE_URL 可指向任意部署）
 playwright.config.mjs         浏览器测试配置（自动拉起服务、失败留 trace）
 .github/workflows/            CI（push/PR）与线上定时冒烟
@@ -230,8 +237,8 @@ playwright.config.mjs         浏览器测试配置（自动拉起服务、失�
 
 | 层 | 工具 | 覆盖 | 命令 |
 | --- | --- | --- | --- |
-| 领域与 API | `node:test` | i18n 键树、报价模型、物流合成、AI 顾问、HTTP 渲染（27 项） | `npm test` |
-| 浏览器流程 | Playwright | 语言切换、询价下单、物流查询、AI 对话、作品图加载（12 条） | `npm run test:e2e` |
+| 领域与 API | `node:test` | i18n 键树、报价模型、物流合成、AI 顾问、作品讲解、HTTP 渲染（28 项） | `npm test` |
+| 浏览器流程 | Playwright | 语言切换、询价下单、物流查询、AI 对话、作品图加载与讲解可见（13 条） | `npm run test:e2e` |
 | 线上冒烟 | 原生 `fetch` | 6 语言页面、静态资源、AI 接口（每 6 小时 + 手动） | `BASE_URL=… npm run test:prod` |
 
 模拟的用户路径（每条都启动真实 Express 服务、用真实浏览器点击）：
@@ -240,7 +247,8 @@ playwright.config.mjs         浏览器测试配置（自动拉起服务、失�
 * `/zh-CN/custom` 填 60×90 并提交 → `/order/WSA-…`：断言合计、国际运费、作品编号，再点进物流页；
 * `/en/track?no=WSA-2026-8842`：断言 8 个节点、HS 编码、温湿度曲线；`WSA-2026-1007` 断言清关保留；
 * 顶栏 AI 客服：中文/日文提问 → 断言返回实拍图 `/images/works/*.jpg` 与报价卡，点外关闭、再打开；
-* `/ko/works`：8 张图全部 `naturalWidth > 0`、无占位角标；390px 视口下 AI 面板不溢出。
+* `/ko/works`：滚动过整页后 8 张图全部 `naturalWidth > 0`、无占位角标（卡片带讲解后更高，靠下的图首屏仍是懒加载）；
+  `/en/works` 8 张卡各显示三段讲解，首页摘要卡不显示；390px 视口下 AI 面板不溢出。
 
 CI（`.github/workflows/ci.yml`）：push / PR 触发两个 job——`Domain & API`（`npm ci` → `npm test`）与
 `Browser flows`（`npm ci` → `npx playwright install --with-deps chromium` → `npx playwright test`），
