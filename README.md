@@ -52,6 +52,7 @@ npm run test:all     # 上面两层一起跑
 | `/:lang/track` | 物流查询服务：时间线、关务合规、箱内温湿度与震动、包装件重，含接口文档与 curl 示例 |
 | `/:lang/order/:no` | 报价明细（手工费 / 装裱 / 货值小计 / 折扣 / 包装 / 加急 / 运费 / 关税 / 合计）+ 交期 + 该单的轨迹摘要 |
 | 顶栏入口 | AI 客服：语言切换右侧常驻按钮，点开后从导航栏下方展开对话；输入一句话 → 同类实拍参考 + 报价 + 物流回答 |
+| 顶栏入口 | 买家账号：登录 / 注册两个按钮共用一个面板（邮箱 + 密码，注册多一个确认密码）。**演示站没有账号系统**，表单不提交到任何后端、不做真实性校验，面板关闭即清空密码字段 |
 
 ## AI 客服（会找图的顾问）
 
@@ -79,6 +80,24 @@ GET  /api/v1/assistant/chat?q=hello&lang=en     # 便于 curl 试玩
 局限（演示版故意保留）：这是关键词 + 规则的意图引擎，不做多轮上下文记忆，也不理解长段落里的细微语义；
 "同题材"是按 motif 匹配的近似参考，不是客户最终会收到的同一件作品。接入真实大模型时，把
 `assistant.chat()` 换成"LLM 抽参数 → 调本文件里的检索、定价与渲染"即可，前端与接口不用改。
+
+## 买家账号入口（演示版，不连后端）
+
+顶栏「登录 / 注册」只是**界面占位**，用来展示买家账号的交互形态，本身不产生任何账号：
+
+* `views/partials/account.ejs` 渲染两个入口按钮和同一个面板，文案全部走 `account.*` 键（6 种语言，键树由 `npm test` 对齐），
+  需要注入脚本的动态文案通过 `data-*` 属性传递，与 `assistant.ejs` 同一套做法。
+* `public/js/account.js` 只做前端校验——邮箱格式、密码至少 8 位、注册时两次输入一致——校验通过后只显示一条说明，
+  **不发请求、不写 Cookie、不写 localStorage**。测试同时从两个方向钉住这件事：`npm test` 断言脚本里没有
+  `fetch` / `XMLHttpRequest` / `sendBeacon`，`npm run test:e2e` 断言整条操作路径上不产生任何 `/api/*` 请求。
+* 面板支持登录 ↔ 注册互切（切换时清掉已有报错），`×` / `Esc` / 点面板外均可关闭，关闭时清空密码与确认密码；
+  关闭后焦点回到触发它的那个按钮。
+* 无障碍：`role="dialog"` + `aria-expanded` / `aria-controls` / `aria-invalid`，错误提示用 `role="alert"`，
+  状态说明用 `role="status"`，390px 视口下面板不溢出。
+
+真要接账号体系，缺的是服务端：带 CSRF 令牌与限流的注册 / 登录接口、密码用 argon2id 或 bcrypt 哈希、
+会话 cookie 加 `HttpOnly` + `Secure` + `SameSite=Lax`，再把 `account.js` 的本地判断换成回显服务端错误。
+面板底部的 `account.disclaimer` 提醒访客不要输入真实密码——在接口存在之前，这句话不能撤。
 
 ## 物流查询服务
 
@@ -236,13 +255,16 @@ src/services/orders.js        订单登记（内存，最多 200 条）
 src/services/assistant.js     AI 顾问：意图/题材/尺寸/国家识别 → 实拍参考 + 报价 + 物流
 views/                        home / works / custom / track / order / notfound + partials
 views/partials/assistant.ejs  顶栏 AI 客服入口 + 下拉面板（带本地化 data-* 文案）
+views/partials/account.ejs    顶栏买家账号入口 + 登录/注册面板（文案同样走 data-* 本地化）
 public/css/style.css          深色轮播背景 + 麦秆色系 + 顶栏对话面板样式（响应式）
 public/images/works/          8 张实拍图 + credits.json（署名与许可）
 public/robots.txt             把未授权的实拍图目录挡在搜索索引之外（线上主控）
 public/js/app.js              渐进增强：实时报价预览、编号复制
 public/js/assistant.js        AI 客服交互：发消息、实拍参考图、报价卡、快捷问法、点外关闭
-test/smoke.test.mjs           node:test 领域/API 测试（29 项）
-test/e2e/*.spec.mjs           Playwright 浏览器流程（13 条：语言/询价/物流/AI/画廊）
+public/js/account.js          买家账号面板：登录/注册切换、前端校验、关闭清空密码（不联网）
+test/smoke.test.mjs           node:test 领域/API 测试（30 项）
+test/e2e/*.spec.mjs           Playwright 浏览器流程（16 条：语言/询价/物流/AI/画廊/账号）
+test/mcp/*.mjs                Playwright MCP 流程驱动（`npm run test:mcp`，不经 MCP 会话时的兜底）
 test/remote-smoke.mjs         线上冒烟脚本（BASE_URL 可指向任意部署）
 playwright.config.mjs         浏览器测试配置（自动拉起服务、失败留 trace）
 .github/workflows/            CI（push/PR）与线上定时冒烟
@@ -254,9 +276,13 @@ playwright.config.mjs         浏览器测试配置（自动拉起服务、失�
 
 | 层 | 工具 | 覆盖 | 命令 |
 | --- | --- | --- | --- |
-| 领域与 API | `node:test` | i18n 键树、报价模型、物流合成、AI 顾问、作品讲解、索引防护、HTTP 渲染（29 项） | `npm test` |
-| 浏览器流程 | Playwright | 语言切换、询价下单、物流查询、AI 对话、作品图加载与讲解可见（13 条） | `npm run test:e2e` |
+| 领域与 API | `node:test` | i18n 键树、报价模型、物流合成、AI 顾问、作品讲解、索引防护、账号入口不联网、HTTP 渲染（30 项） | `npm test` |
+| 浏览器流程 | Playwright | 语言切换、询价下单、物流查询、AI 对话、作品图加载与讲解可见、买家账号面板（16 条） | `npm run test:e2e` |
 | 线上冒烟 | 原生 `fetch` | 6 语言页面、静态资源、AI 接口、`/robots.txt` 索引规则是否真的在线上生效（每 6 小时 + 手动） | `BASE_URL=… npm run test:prod` |
+
+另有 `npm run test:mcp` / `test:mcp:live`（`test/mcp/`）：用 Playwright MCP 的 `browser_*` 工具重跑语言 / 询价 / 物流 / AI / 画廊
+这五条路径，属于本地排查工具，不覆盖账号面板，也不含 `npm run test:e2e` 的 trace 报告，CI 不依赖它。
+`test:mcp` 需先 `npm start` 且本机装有 Chrome（`channel: 'chrome'`）；`test:mcp:live` 会临时 `npx -y @playwright/mcp@latest`，需要联网。
 
 模拟的用户路径（每条都启动真实 Express 服务、用真实浏览器点击）：
 
@@ -264,6 +290,7 @@ playwright.config.mjs         浏览器测试配置（自动拉起服务、失�
 * `/zh-CN/custom` 填 60×90 并提交 → `/order/WSA-…`：断言合计、国际运费、作品编号，再点进物流页；
 * `/en/track?no=WSA-2026-8842`：断言 8 个节点、HS 编码、温湿度曲线；`WSA-2026-1007` 断言清关保留；
 * 顶栏 AI 客服：中文/日文提问 → 断言返回实拍图 `/images/works/*.jpg` 与报价卡，点外关闭、再打开；
+* 顶栏买家账号：登录 / 注册 → 断言空提交的本地化校验文案、成功后密码字段被清空、`Esc` 与点外部关闭，并记录整条路径没有任何 `/api/*` 请求；
 * `/ko/works`：滚动过整页后 8 张图全部 `naturalWidth > 0`、无占位角标（卡片带讲解后更高，靠下的图首屏仍是懒加载）；
   `/en/works` 8 张卡各显示三段讲解，首页摘要卡不显示；390px 视口下 AI 面板不溢出。
 
