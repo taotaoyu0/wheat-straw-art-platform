@@ -32,8 +32,8 @@ AI 顾问是本地规则引擎 + 参数化 SVG 渲染，**不调用外部大模�
 ```bash
 npm install
 npm start            # http://localhost:3000  (PORT 可覆盖，端口被占用时自动顺延)
-npm test             # 29 项领域/API 测试（i18n / 报价 / 物流 / AI 顾问 / 实拍图 / 作品讲解 / 索引防护 / HTTP）
-npm run test:e2e     # 16 条浏览器流程（首次先 npx playwright install chromium）
+npm test             # 32 项领域/API 测试（i18n / 报价 / 物流 / AI 顾问 / 实拍图 / 作品讲解 / 照片入口 / 索引防护 / HTTP）
+npm run test:e2e     # 18 条浏览器流程（首次先 npx playwright install chromium）
 npm run test:all     # 上面两层一起跑
 ```
 
@@ -183,7 +183,8 @@ straw marquetry：来自甘肃武山、灵台，河南濮阳，山东泊里的�
 文案写在 `src/locales/*.json` 的 `works.items.<id>.detail.{subject,craft,commission}`，6 种语言逐件对齐，
 由测试 `works: every case carries a three-part commentary in all six locales` 强制；讲解里出现的
 系数与阈值（题材 1.45、面积^0.45、湿度 45–60%、震动 ≥3 G、5 件 0.93）都取自 `pricing.js` 与物流页
-的同一套口径，不是另写的数字。首页的作品档案是四卡摘要，**不**展开讲解。
+的同一套口径，不是另写的数字。首页的作品档案是四卡摘要，**不**就地展开讲解——但**照片本身就是入口**：
+点它跳到作品页该件的讲解区块（`/:lang/works#<作品id>-detail`），落地后该区块以金色左边框与麦色高亮标出。
 
 > **授权状态要说清楚**：这 8 张是媒体报道 / 文旅与收藏网站上的作品实拍，**版权归原作者与发布方**，
 > 本项目仅作产品形态演示，未取得商业使用授权。正式上线前必须二选一：取得授权，或换成自有/已授权照片。
@@ -262,8 +263,9 @@ public/robots.txt             把未授权的实拍图目录挡在搜索索引�
 public/js/app.js              渐进增强：实时报价预览、编号复制
 public/js/assistant.js        AI 客服交互：发消息、实拍参考图、报价卡、快捷问法、点外关闭
 public/js/account.js          买家账号面板：登录/注册切换、前端校验、关闭清空密码（不联网）
-test/smoke.test.mjs           node:test 领域/API 测试（30 项）
-test/e2e/*.spec.mjs           Playwright 浏览器流程（16 条：语言/询价/物流/AI/画廊/账号）
+public/js/entry.js            摘要照片跳入讲解后的落点校正（懒加载会顶偏锚点位置）
+test/smoke.test.mjs           node:test 领域/API 测试（32 项）
+test/e2e/*.spec.mjs           Playwright 浏览器流程（18 条：语言/询价/物流/AI/画廊/照片入口/账号）
 test/mcp/*.mjs                Playwright MCP 流程驱动（`npm run test:mcp`，不经 MCP 会话时的兜底）
 test/remote-smoke.mjs         线上冒烟脚本（BASE_URL 可指向任意部署）
 playwright.config.mjs         浏览器测试配置（自动拉起服务、失败留 trace）
@@ -276,8 +278,8 @@ playwright.config.mjs         浏览器测试配置（自动拉起服务、失�
 
 | 层 | 工具 | 覆盖 | 命令 |
 | --- | --- | --- | --- |
-| 领域与 API | `node:test` | i18n 键树、报价模型、物流合成、AI 顾问、作品讲解、索引防护、账号入口不联网、HTTP 渲染（30 项） | `npm test` |
-| 浏览器流程 | Playwright | 语言切换、询价下单、物流查询、AI 对话、作品图加载与讲解可见、买家账号面板（16 条） | `npm run test:e2e` |
+| 领域与 API | `node:test` | i18n 键树、报价模型、物流合成、AI 顾问、作品讲解、照片入口、索引防护、账号入口不联网、HTTP 渲染（32 项） | `npm test` |
+| 浏览器流程 | Playwright | 语言切换、询价下单、物流查询、AI 对话、作品图加载与讲解可见、摘要照片点击进入讲解、买家账号面板（18 条） | `npm run test:e2e` |
 | 线上冒烟 | 原生 `fetch` | 6 语言页面、静态资源、AI 接口、`/robots.txt` 索引规则是否真的在线上生效（每 6 小时 + 手动） | `BASE_URL=… npm run test:prod` |
 
 另有 `npm run test:mcp` / `test:mcp:live`（`test/mcp/`）：用 Playwright MCP 的 `browser_*` 工具重跑语言 / 询价 / 物流 / AI / 画廊
@@ -292,7 +294,9 @@ playwright.config.mjs         浏览器测试配置（自动拉起服务、失�
 * 顶栏 AI 客服：中文/日文提问 → 断言返回实拍图 `/images/works/*.jpg` 与报价卡，点外关闭、再打开；
 * 顶栏买家账号：登录 / 注册 → 断言空提交的本地化校验文案、成功后密码字段被清空、`Esc` 与点外部关闭，并记录整条路径没有任何 `/api/*` 请求；
 * `/ko/works`：滚动过整页后 8 张图全部 `naturalWidth > 0`、无占位角标（卡片带讲解后更高，靠下的图首屏仍是懒加载）；
-  `/en/works` 8 张卡各显示三段讲解，首页摘要卡不显示；390px 视口下 AI 面板不溢出。
+  `/en/works` 8 张卡各显示三段讲解，首页摘要卡不就地展开；从首页点摘要照片 → 落到 `/zh-CN/works#peacock-detail`
+  且讲解区块在视口内、不被顶栏遮住（`/fr` 另测一条：目标上方有懒加载图片时落点仍被校正到位）；
+  390px 视口下 AI 面板不溢出。
 
 CI（`.github/workflows/ci.yml`）：push / PR 触发两个 job——`Domain & API`（`npm ci` → `npm test`）与
 `Browser flows`（`npm ci` → `npx playwright install --with-deps chromium` → `npx playwright test`），
