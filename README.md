@@ -21,7 +21,7 @@ AI 顾问是本地规则引擎 + 参数化 SVG 渲染，**不调用外部大模�
 | 画廊 / 询价 / 物流 | https://wheat-straw-art-platform.vercel.app/zh-CN/works · /zh-CN/custom · /zh-CN/track |
 | 浏览器测试报告 | https://taotaoyu0.github.io/wheat-straw-art-platform/（Playwright 报告，不是网站本体） |
 
-`.github/workflows/prod-smoke.yml` 每 6 小时以无鉴权访客身份探测线上地址的 9 项断言，跑绿即代表外部
+`.github/workflows/prod-smoke.yml` 每 6 小时以无鉴权访客身份探测线上地址的 10 项断言，跑绿即代表外部
 访客能打开。`*.vercel.app` 在部分网络会被 DNS 污染并阻断连接，本机打不开不等于站点下线；要在本地跑，
 见下面「快速开始」。
 
@@ -32,7 +32,7 @@ AI 顾问是本地规则引擎 + 参数化 SVG 渲染，**不调用外部大模�
 ```bash
 npm install
 npm start            # http://localhost:3000  (PORT 可覆盖，端口被占用时自动顺延)
-npm test             # 28 项领域/API 测试（i18n / 报价 / 物流 / AI 顾问 / 实拍图 / 作品讲解 / HTTP）
+npm test             # 29 项领域/API 测试（i18n / 报价 / 物流 / AI 顾问 / 实拍图 / 作品讲解 / 索引防护 / HTTP）
 npm run test:e2e     # 13 条浏览器流程（首次先 npx playwright install chromium）
 npm run test:all     # 上面两层一起跑
 ```
@@ -170,6 +170,22 @@ straw marquetry：来自甘肃武山、灵台，河南濮阳，山东泊里的�
 > 本项目仅作产品形态演示，未取得商业使用授权。正式上线前必须二选一：取得授权，或换成自有/已授权照片。
 > 替换方式见下，不需要改代码。
 
+**已经落地的暴露控制**（不需要授权决策就能做、且能自动验证的三类）：
+
+| 控制 | 位置 | 作用范围 |
+| --- | --- | --- |
+| `Disallow: /images/works/` | `public/robots.txt` | **线上生效的主控**——Vercel 直接从 CDN 回 `public/**`，不进 Express |
+| `X-Robots-Tag: noindex` | `server.js` 中挂在 `/images/works` 上 | 本地与自建部署（Render / Railway）；Vercel 上静态资源不经 Express，所以**不**覆盖线上 |
+| `<meta name="robots" content="noimageindex">` | `views/partials/head.ejs`，全站每页 | 同一批照片也是全站轮播底图，所以每页都挡图片索引；**页面本身仍可索引**，演示仍可被搜到 |
+
+三条都由 `npm test` 断言（照片仍对访客正常返回 200，只是不进索引），`/robots.txt` 另外写进
+`test/remote-smoke.mjs`，让每 6 小时的定时冒烟去**线上**验证这条规则真的生效——本机网络打不开
+`*.vercel.app`，所以这是唯一能拿到外部证据的途径。取得授权或换掉图片之后，再撤掉这三条。
+
+> 未做的事，需要决策：`robots.txt` 与 `noindex` 只是**请求**爬虫不索引，不等于授权，也不撤回已被
+> 索引的历史快照；真正消除风险只有「取得授权」或「替换图片」两条路。另外仓库至今没有 `LICENSE`
+> 文件（代码本身默认「保留所有权利」），要采用哪种许可由你定。
+
 作品卡片的图按 **真实照片优先** 解析（`src/images.js`），三种状态：
 
 1. `public/images/works/<作品id>.jpg|png|webp|avif|gif` 存在 → 直接显示该照片（扩展名大小写不敏感）
@@ -222,9 +238,10 @@ views/                        home / works / custom / track / order / notfound +
 views/partials/assistant.ejs  顶栏 AI 客服入口 + 下拉面板（带本地化 data-* 文案）
 public/css/style.css          深色轮播背景 + 麦秆色系 + 顶栏对话面板样式（响应式）
 public/images/works/          8 张实拍图 + credits.json（署名与许可）
+public/robots.txt             把未授权的实拍图目录挡在搜索索引之外（线上主控）
 public/js/app.js              渐进增强：实时报价预览、编号复制
 public/js/assistant.js        AI 客服交互：发消息、实拍参考图、报价卡、快捷问法、点外关闭
-test/smoke.test.mjs           node:test 领域/API 测试（28 项）
+test/smoke.test.mjs           node:test 领域/API 测试（29 项）
 test/e2e/*.spec.mjs           Playwright 浏览器流程（13 条：语言/询价/物流/AI/画廊）
 test/remote-smoke.mjs         线上冒烟脚本（BASE_URL 可指向任意部署）
 playwright.config.mjs         浏览器测试配置（自动拉起服务、失败留 trace）
@@ -237,9 +254,9 @@ playwright.config.mjs         浏览器测试配置（自动拉起服务、失�
 
 | 层 | 工具 | 覆盖 | 命令 |
 | --- | --- | --- | --- |
-| 领域与 API | `node:test` | i18n 键树、报价模型、物流合成、AI 顾问、作品讲解、HTTP 渲染（28 项） | `npm test` |
+| 领域与 API | `node:test` | i18n 键树、报价模型、物流合成、AI 顾问、作品讲解、索引防护、HTTP 渲染（29 项） | `npm test` |
 | 浏览器流程 | Playwright | 语言切换、询价下单、物流查询、AI 对话、作品图加载与讲解可见（13 条） | `npm run test:e2e` |
-| 线上冒烟 | 原生 `fetch` | 6 语言页面、静态资源、AI 接口（每 6 小时 + 手动） | `BASE_URL=… npm run test:prod` |
+| 线上冒烟 | 原生 `fetch` | 6 语言页面、静态资源、AI 接口、`/robots.txt` 索引规则是否真的在线上生效（每 6 小时 + 手动） | `BASE_URL=… npm run test:prod` |
 
 模拟的用户路径（每条都启动真实 Express 服务、用真实浏览器点击）：
 

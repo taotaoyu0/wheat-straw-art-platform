@@ -10,6 +10,9 @@
   <meta property="og:description" content="<%= L.meta.description %>">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#f6eedc">
+<% // The archive photographs are unlicensed demo material and they are also the sitewide carousel%>
+<% // backdrop, so image indexing is discouraged on every page — pages themselves stay indexable.%>
+  <meta name="robots" content="noimageindex">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/style.css?v=20261215">
 <% locales.forEach(function (item) { %>  <link rel="alternate" hreflang="<%= item.code %>" href="/<%= item.code %>">

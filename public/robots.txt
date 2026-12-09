@@ -1,0 +1,9 @@
+# 麦秆画跨境定制平台 / Wheat Straw Art Cross-border Platform
+#
+# The eight photographs under /images/works/ are press and cultural-tourism images used as demo
+# material only: copyright stays with the original publishers and no commercial licence has been
+# obtained, so they must not end up in search indexes. Everything else stays crawlable — the demo
+# itself is meant to be found. Replace this rule once the photos are licensed or swapped out.
+
+User-agent: *
+Disallow: /images/works/

@@ -19,6 +19,14 @@ app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 app.use(express.json({ limit: '32kb' }));
 app.use(express.urlencoded({ extended: false }));
+// The archive photographs are unlicensed demo material, so the files themselves must not be
+// indexable. Vercel serves public/** from its CDN without ever entering Express, which means
+// robots.txt is the operative control there and this header only covers local and self-hosted
+// runs (Render / Railway, per the README) — keep both, they are not interchangeable.
+app.use('/images/works', (req, res, next) => {
+  res.setHeader('X-Robots-Tag', 'noindex');
+  return next();
+});
 app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1h' }));
 
 // The generated straw panel is static per work, but the photo lookup re-runs on every request so

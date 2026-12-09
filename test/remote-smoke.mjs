@@ -9,6 +9,10 @@ const checks = [
   { path: '/css/style.css', expect: [200], type: 'text/css' },
   { path: '/js/assistant.js', expect: [200], type: 'javascript' },
   { path: '/images/works/peacock.jpg', expect: [200], type: 'image/jpeg' },
+  // The archive photos are unlicensed demo material: they must stay served for visitors but be kept
+  // out of search indexes. Vercel answers public/** from its CDN, so this is the only check that can
+  // prove the robots rule is actually live on the deployment rather than just present in the tree.
+  { path: '/robots.txt', expect: [200], type: 'text/plain', contains: 'Disallow: /images/works/' },
   { path: '/en/track?no=WSA-2026-8842', expect: [200], contains: 'In international transit' },
   { path: '/api/health', expect: [200], json: (body) => body.status === 'ok' && body.locales.length === 6 },
 ];

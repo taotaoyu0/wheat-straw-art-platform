@@ -287,6 +287,32 @@ test('http: unknown paths and unsupported locales render 404', async () => {
   assert.equal(badLocale.status, 404);
 });
 
+// The eight archive photos are press images with no commercial licence obtained, so the exposure
+// that can be closed without a licensing decision is search indexing. Three controls, all asserted:
+// robots.txt for the CDN (Vercel never enters Express for public/**), the X-Robots-Tag header for
+// Express-served runs, and noimageindex on every page because the same photos are the site backdrop.
+test('seo: unlicensed archive photographs stay out of search indexes', async () => {
+  const robots = await fetch(`${origin()}/robots.txt`);
+  assert.equal(robots.status, 200);
+  assert.match(robots.headers.get('content-type') || '', /text\/plain/);
+  assert.match(await robots.text(), /^Disallow: \/images\/works\/$/m, 'robots.txt should block the photo directory');
+
+  const photo = await fetch(`${origin()}/images/works/peacock.jpg`);
+  assert.equal(photo.status, 200, 'the photo must still load for visitors');
+  assert.equal(photo.headers.get('x-robots-tag'), 'noindex');
+
+  const css = await fetch(`${origin()}/css/style.css`);
+  assert.equal(css.headers.get('x-robots-tag'), null, 'only the archive photos should carry the tag');
+
+  for (const locale of i18n.SUPPORTED) {
+    for (const page of ['', '/works', '/track']) {
+      const html = await (await fetch(`${origin()}/${locale}${page}`)).text();
+      assert.ok(html.includes('<meta name="robots" content="noimageindex">'), `${locale}${page} missing noimageindex`);
+      assert.ok(!html.includes('name="robots" content="noindex"'), `${locale}${page} should stay indexable as a page`);
+    }
+  }
+});
+
 test('works: every case is a real photograph with an attribution', () => {
   const works = require('../src/data/works.json');
   const credits = require('../public/images/works/credits.json');
