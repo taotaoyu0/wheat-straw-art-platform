@@ -9,7 +9,8 @@
 （来源逐张标注，见「作品实拍图与授权」）。
 
 技术栈：Node.js + Express 5 + EJS 服务端渲染，无前端构建步骤，无数据库（演示数据内置）。
-AI 顾问是本地规则引擎 + 参数化 SVG 渲染，**不调用外部大模型、不联网、不保存对话**。
+AI 顾问默认是**本地规则引擎**：不调用外部大模型、不联网、不保存对话。设置 `ASSISTANT_LLM_API_KEY`
+之后会多走一次「模型只抽参数」的调用（见「给 AI 客服接大模型」），报价、实拍图与物流始终由本地算。
 
 ---
 
@@ -32,7 +33,7 @@ AI 顾问是本地规则引擎 + 参数化 SVG 渲染，**不调用外部大模�
 ```bash
 npm install
 npm start            # http://localhost:3000  (PORT 可覆盖，端口被占用时自动顺延)
-npm test             # 32 项领域/API 测试（i18n / 报价 / 物流 / AI 顾问 / 实拍图 / 作品讲解 / 照片入口 / 索引防护 / HTTP）
+npm test             # 36 项领域/API 测试（i18n / 报价 / 物流 / AI 顾问 / 大模型参数通道 / 实拍图 / 作品讲解 / 照片入口 / 索引防护 / HTTP）
 npm run test:e2e     # 18 条浏览器流程（首次先 npx playwright install chromium）
 npm run test:all     # 上面两层一起跑
 ```
@@ -78,8 +79,48 @@ GET  /api/v1/assistant/chat?q=hello&lang=en     # 便于 curl 试玩
 用户原文**不会**被拼进 HTML：前端用 `textContent` 写入文本、用属性写入图片地址，服务端从不回显原句。
 
 局限（演示版故意保留）：这是关键词 + 规则的意图引擎，不做多轮上下文记忆，也不理解长段落里的细微语义；
-"同题材"是按 motif 匹配的近似参考，不是客户最终会收到的同一件作品。接入真实大模型时，把
-`assistant.chat()` 换成"LLM 抽参数 → 调本文件里的检索、定价与渲染"即可，前端与接口不用改。
+"同题材"是按 motif 匹配的近似参考，不是客户最终会收到的同一件作品。要补上语义理解，走
+`assistant.advise()`——它按 README 既有口径实现："LLM 抽参数 → 调本文件里的检索、定价与渲染"，
+**前端与接口一行没改**，详见下面「给 AI 客服接大模型」。
+
+## 给 AI 客服接大模型（可选）
+
+`src/services/advisor-llm.js` 是一个**默认停用**的旁路：`POST|GET /api/v1/assistant/chat` 现在走
+`assistant.advise()`，它在关键词规则之外多做一次模型调用，**只让它抽五个参数**，然后原样交回
+`chat()` 的本地管线——检索实拍图、`pricing.js` 算价、`logistics.js` 查件、`assistant.replies.*` 出文案。
+
+| 环境变量 | 默认值 | 说明 |
+| --- | --- | --- |
+| `ASSISTANT_LLM_API_KEY` | 空 | **不设就完全不调用外部服务**（连 socket 都不开，测试 `advisor llm: inert without a key` 钉住这一点） |
+| `ASSISTANT_LLM_BASE_URL` | `https://api.openai.com/v1` | 任何 OpenAI 兼容端点：OpenAI / DeepSeek / 通义 compatible-mode / Kimi / vLLM / 本机 Ollama |
+| `ASSISTANT_LLM_MODEL` | `gpt-4o-mini` | 模型名 |
+| `ASSISTANT_LLM_TIMEOUT_MS` | `4000` | 必须小于函数墙钟上限，否则整条请求 500 |
+| `ASSISTANT_LLM_MAX_TOKENS` | `200` | 只需要一个小 JSON |
+
+边界（三条不可动摇，都有测试守着）：
+
+* **数字绝不出自模型**。返回体里的 `price` / `quote` / `transitDays` / `reply` 一律丢弃，
+  `quote.totalCny` 恒等于询价页同一次 `pricing.quote()` 的结果；`intent` 也不许凭空声称
+  `tracking`——那需要句子里真的有 `WSA-YYYY-NNNN`。
+* **失败即回退**。超时、非 2xx、返回不是 JSON，都只打一行 `[advisor] model pass skipped: …`，
+  访客拿到的仍是规则引擎的答案，HTTP 200，`ok: true`。
+* **单轮、不落存储、不记原句**。无 session、无 cookie、无数据库写入，日志里只有错误名，不含访客句子。
+
+**出境范围要清楚**：启用后访客原句（经 `clampMessage` 截断到 480 字符）会发给第三方模型。句子可能
+含邮箱、人名、地址，这与「不联网」的默认形态是不同的隐私口径——不需要它就删掉密钥，站点立刻回到零外呼。
+密钥只能放在服务端环境变量（Vercel：Project → Settings → Environment Variables → Production，改完需
+重新部署才生效）；`public/js/**` 在 Vercel 由 CDN 直发，写进前端等于公开。
+
+本地验证（不需要真密钥，指一个假端点即可看到回退）：
+
+```bash
+# Windows
+set ASSISTANT_LLM_API_KEY=sk-xxx && set ASSISTANT_LLM_BASE_URL=http://127.0.0.1:9/v1 && npm start
+# 规则读错的句子：八十乘六十 / 东京 / 十套
+curl -X POST http://localhost:3000/api/v1/assistant/chat -H "Content-Type: application/json" -d "{\"message\":\"帮我出个方案：敦煌那组飞天，八十乘六十，运到东京，十套\",\"lang\":\"zh-CN\"}"
+```
+
+---
 
 ## 买家账号入口（演示版，不连后端）
 
@@ -253,7 +294,8 @@ src/data/shipments.json       演示物流数据（日期按请求时刻相对�
 src/services/pricing.js       报价与交期模型
 src/services/logistics.js     轨迹装配、合成、环境告警
 src/services/orders.js        订单登记（内存，最多 200 条）
-src/services/assistant.js     AI 顾问：意图/题材/尺寸/国家识别 → 实拍参考 + 报价 + 物流
+src/services/assistant.js     AI 顾问：意图/题材/尺寸/国家识别 → 实拍参考 + 报价 + 物流（chat 纯规则，advise 可选带模型参数）
+src/services/advisor-llm.js   可选的大模型参数通道：OpenAI 兼容调用 + 参数白名单校验（无密钥即整段停用）
 views/                        home / works / custom / track / order / notfound + partials
 views/partials/assistant.ejs  顶栏 AI 客服入口 + 下拉面板（带本地化 data-* 文案）
 views/partials/account.ejs    顶栏买家账号入口 + 登录/注册面板（文案同样走 data-* 本地化）
@@ -264,7 +306,7 @@ public/js/app.js              渐进增强：实时报价预览、编号复制
 public/js/assistant.js        AI 客服交互：发消息、实拍参考图、报价卡、快捷问法、点外关闭
 public/js/account.js          买家账号面板：登录/注册切换、前端校验、关闭清空密码（不联网）
 public/js/entry.js            摘要照片跳入讲解后的落点校正（懒加载会顶偏锚点位置）
-test/smoke.test.mjs           node:test 领域/API 测试（32 项）
+test/smoke.test.mjs           node:test 领域/API 测试（36 项）
 test/e2e/*.spec.mjs           Playwright 浏览器流程（18 条：语言/询价/物流/AI/画廊/照片入口/账号）
 test/mcp/*.mjs                Playwright MCP 流程驱动（`npm run test:mcp`，不经 MCP 会话时的兜底）
 test/remote-smoke.mjs         线上冒烟脚本（BASE_URL 可指向任意部署）
@@ -278,7 +320,7 @@ playwright.config.mjs         浏览器测试配置（自动拉起服务、失�
 
 | 层 | 工具 | 覆盖 | 命令 |
 | --- | --- | --- | --- |
-| 领域与 API | `node:test` | i18n 键树、报价模型、物流合成、AI 顾问、作品讲解、照片入口、索引防护、账号入口不联网、HTTP 渲染（32 项） | `npm test` |
+| 领域与 API | `node:test` | i18n 键树、报价模型、物流合成、AI 顾问、大模型参数通道、作品讲解、照片入口、索引防护、账号入口不联网、HTTP 渲染（36 项） | `npm test` |
 | 浏览器流程 | Playwright | 语言切换、询价下单、物流查询、AI 对话、作品图加载与讲解可见、摘要照片点击进入讲解、买家账号面板（18 条） | `npm run test:e2e` |
 | 线上冒烟 | 原生 `fetch` | 6 语言页面、静态资源、AI 接口、`/robots.txt` 索引规则是否真的在线上生效（每 6 小时 + 手动） | `BASE_URL=… npm run test:prod` |
 

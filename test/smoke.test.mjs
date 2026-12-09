@@ -11,6 +11,7 @@ const pricing = require('../src/services/pricing.js');
 const logistics = require('../src/services/logistics.js');
 const orderService = require('../src/services/orders.js');
 const assistant = require('../src/services/assistant.js');
+const advisorLlm = require('../src/services/advisor-llm.js');
 const i18n = require('../src/i18n.js');
 
 const server = app.listen(0);
@@ -536,6 +537,136 @@ test('assistant: refuses empty input, caps the input and never echoes markup', (
   assert.ok(!hostile.reply.includes('<img'));
   assert.ok(!JSON.stringify(hostile.artwork).includes('onerror'));
   assert.equal(assistant.clampMessage('a'.repeat(900)).length, assistant.MAX_INPUT);
+});
+
+// The model pass is optional infrastructure, so it is pinned from both sides: inert when no key is
+// configured, and unable to move anything that is not one of the four parameters.
+test('advisor llm: inert without a key, so the rule engine still answers alone', async () => {
+  assert.equal(advisorLlm.enabled({}), false);
+  assert.equal(advisorLlm.enabled({ ASSISTANT_LLM_API_KEY: 'sk-test' }), true);
+
+  const defaults = advisorLlm.config({});
+  assert.equal(defaults.baseUrl, 'https://api.openai.com/v1');
+  assert.equal(defaults.model, 'gpt-4o-mini');
+  assert.ok(defaults.timeoutMs > 0 && defaults.timeoutMs < 60000, 'the timeout must stay under a serverless wall clock');
+
+  // No key means no socket: extract() short-circuits, and advise() is byte-identical to chat().
+  const never = async () => {
+    throw new Error('a network call was attempted without a key');
+  };
+  assert.equal(await advisorLlm.extract({ text: 'hi', locale: 'en', motifs: ['logo'], intents: ['draw'], countries: ['DE'], env: {}, fetchImpl: never }), null);
+  assert.deepEqual(await assistant.advise({ message: '画一张 60×90 的菊花小鸟，送给德国客户', lang: 'zh-CN' }), assistant.chat({ message: '画一张 60×90 的菊花小鸟，送给德国客户', lang: 'zh-CN' }));
+  assert.deepEqual(await assistant.advise({ message: '   ', lang: 'en' }), { ok: false, status: 400, error: 'assistant.errors.empty', lang: 'en' });
+});
+
+const ALLOWED = {
+  motifs: Object.keys(assistant.MOTIF_THEME),
+  intents: assistant.INTENT_IDS,
+  countries: pricing.listCountries().map((entry) => entry.code),
+};
+
+test('advisor llm: the model payload is validated and its numbers are thrown away', () => {
+  const good = advisorLlm.parseResponse('{"motif":"apsara","size":{"width":70,"height":90},"country":"jp","quantity":12,"intent":"price"}', ALLOWED);
+  assert.deepEqual(good, { motif: 'apsara', size: { width: 70, height: 90 }, country: 'JP', quantity: 12, intent: 'price' });
+
+  // Everything that is not one of the four parameters — including an invented price — never reaches the engine.
+  assert.deepEqual(
+    advisorLlm.parseResponse('{"motif":"panda-bamboo","price":9.9,"quote":{"totalCny":1},"reply":"sure","transitDays":3}', ALLOWED),
+    { motif: 'panda-bamboo' }
+  );
+
+  assert.deepEqual(advisorLlm.parseResponse('{"motif":"dragon-phoenix","country":"ZZ","size":{"width":900,"height":90},"quantity":500,"intent":"tracking"}', ALLOWED), null);
+  assert.deepEqual(advisorLlm.parseResponse('{"size":{"width":4,"height":60}}', ALLOWED), null, 'sides below 10 cm are not makeable');
+  assert.deepEqual(advisorLlm.parseResponse('{not json at all', ALLOWED), null);
+  assert.deepEqual(advisorLlm.parseResponse(null, ALLOWED), null);
+
+  // Smaller hosted models wrap the object in prose or a fence; the shapes still have to land.
+  assert.deepEqual(advisorLlm.parseResponse('```json\n{"motif":"horse"}\n```', ALLOWED), { motif: 'horse' });
+  assert.deepEqual(advisorLlm.parseResponse('Sure! {"intent":"gift","quantity":3} hope that helps', ALLOWED), { intent: 'gift', quantity: 3 });
+});
+
+test('advisor llm: the request is a chat/completions call carrying only the sentence and the lists', async () => {
+  const seen = [];
+  const fetchImpl = async (url, init) => {
+    seen.push({ url, init });
+    return {
+      ok: true,
+      json: async () => ({ choices: [{ message: { content: '{"motif":"huangshan","size":{"width":90,"height":50},"country":"FR","intent":"price"}' } }] }),
+    };
+  };
+
+  const hints = await advisorLlm.extract({
+    text: '想要一张黄山云海，90×50，发法国',
+    locale: 'zh-CN',
+    motifs: ALLOWED.motifs,
+    intents: ALLOWED.intents,
+    countries: ALLOWED.countries,
+    env: { ASSISTANT_LLM_API_KEY: 'sk-test', ASSISTANT_LLM_MODEL: 'some-model' },
+    fetchImpl,
+  });
+
+  assert.deepEqual(hints, { motif: 'huangshan', size: { width: 90, height: 50 }, country: 'FR', intent: 'price' });
+  assert.equal(seen.length, 1);
+  assert.equal(seen[0].url, 'https://api.openai.com/v1/chat/completions');
+  assert.equal(seen[0].init.method, 'POST');
+  assert.equal(seen[0].init.headers.Authorization, 'Bearer sk-test');
+  const sent = JSON.parse(seen[0].init.body);
+  assert.equal(sent.model, 'some-model');
+  assert.equal(sent.response_format.type, 'json_object');
+  assert.equal(sent.temperature, 0);
+  assert.equal(sent.messages[0].role, 'system');
+  assert.ok(sent.messages[0].content.includes('Never produce prices'));
+  assert.ok(sent.messages[1].content.includes('想要一张黄山云海'), 'the sentence itself is what the model is asked about');
+
+  const refused = await advisorLlm.extract({
+    text: 'hi',
+    locale: 'en',
+    motifs: ALLOWED.motifs,
+    intents: ALLOWED.intents,
+    countries: ALLOWED.countries,
+    env: { ASSISTANT_LLM_API_KEY: 'sk-test' },
+    fetchImpl: async () => ({ ok: false, status: 503, json: async () => ({}) }),
+  }).catch((err) => err);
+  assert.equal(refused.name, 'AdvisorHttpStatus', 'a provider outage has to surface as an error the caller can swallow');
+});
+
+test('advisor llm: hints retune the local pipeline, and a failing model falls back silently', async () => {
+  const message = '帮我画张熊猫';
+  const hinted = assistant.chat({ message, lang: 'zh-CN', hints: { motif: 'apsara', size: { width: 80, height: 60 }, country: 'JP', quantity: 10 } });
+  const direct = pricing.quote({ width: 80, height: 60, grade: 'AA', theme: 'figure', framing: 'museum', quantity: 10, country: 'JP' });
+  assert.equal(hinted.motif, 'apsara');
+  assert.equal(hinted.quote.country, 'JP');
+  assert.equal(hinted.quote.totalCny, direct.lines.total, 'the price still comes from pricing.js, never from the model');
+  assert.equal(hinted.links.custom.includes('theme=figure'), true);
+
+  // A tracking answer may not be claimed by the model without the literal number in the sentence.
+  assert.equal(assistant.chat({ message: '我的包裹到哪了', lang: 'zh-CN', hints: { intent: 'gift' } }).intent, 'gift');
+  assert.equal(assistant.chat({ message: '我的包裹到哪了 WSA-2026-8842', lang: 'zh-CN', hints: { intent: 'gift' } }).intent, 'tracking');
+
+  const key = process.env.ASSISTANT_LLM_API_KEY;
+  const original = advisorLlm.extract;
+  const warnings = [];
+  const warn = console.warn;
+  process.env.ASSISTANT_LLM_API_KEY = 'sk-test';
+  console.warn = (...args) => warnings.push(args.join(' '));
+  try {
+    advisorLlm.extract = async () => {
+      throw new Error('model down');
+    };
+    const fallen = await assistant.advise({ message, lang: 'zh-CN' });
+    assert.deepEqual(fallen, assistant.chat({ message, lang: 'zh-CN' }), 'the visitor still gets the rule-engine answer');
+    assert.equal(fallen.ok, true);
+    assert.equal(warnings.length, 1);
+    assert.match(warnings[0], /model pass skipped/);
+
+    advisorLlm.extract = async () => ({ motif: 'huangshan' });
+    assert.equal((await assistant.advise({ message, lang: 'zh-CN' })).motif, 'huangshan');
+  } finally {
+    advisorLlm.extract = original;
+    console.warn = warn;
+    if (key === undefined) delete process.env.ASSISTANT_LLM_API_KEY;
+    else process.env.ASSISTANT_LLM_API_KEY = key;
+  }
 });
 
 test('http: the AI advisor endpoint and the embedded widget work in every language', async () => {

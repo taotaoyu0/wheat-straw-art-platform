@@ -268,20 +268,22 @@ app.post('/api/v1/track', (req, res) => {
 });
 
 // ---------------------------------------------------------------- AI advisor
-// One sentence in → a freshly rendered straw-inlay concept + a reference quote. The drawing is
-// produced by src/art.js, the numbers by src/services/pricing.js, so the widget, the quote page and
-// the API never disagree. Stateless on purpose: nothing is stored, nothing leaves the process.
-app.post('/api/v1/assistant/chat', (req, res) => {
+// One sentence in → a real archive reference + a reference quote. The drawing comes from
+// src/art.js and the numbers from src/services/pricing.js, so the widget, the quote page and
+// the API never disagree. Stateless on purpose: nothing is stored. assistant.advise() runs the
+// keyword engine and, only when ASSISTANT_LLM_API_KEY is set, one extra model pass that may
+// correct the extracted motif/size/country/quantity before the same local pipeline prices it.
+app.post('/api/v1/assistant/chat', async (req, res) => {
   const body = req.body || {};
   const lang = resolveLocale(body.lang) || resolveLocale(req.query.lang) || i18n.DEFAULT_LOCALE;
-  const result = assistant.chat({ message: body.message, lang });
+  const result = await assistant.advise({ message: body.message, lang });
   return res.status(result.ok ? 200 : result.status || 400).json(result);
 });
 
 // GET mirror so the advisor can be tried with curl like the other demo endpoints.
-app.get('/api/v1/assistant/chat', (req, res) => {
+app.get('/api/v1/assistant/chat', async (req, res) => {
   const lang = resolveLocale(req.query.lang) || i18n.DEFAULT_LOCALE;
-  const result = assistant.chat({ message: req.query.q, lang });
+  const result = await assistant.advise({ message: req.query.q, lang });
   return res.status(result.ok ? 200 : result.status || 400).json(result);
 });
 

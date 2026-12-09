@@ -1,6 +1,9 @@
 // AI 定制顾问 / AI custom advisor.
 //
-// A deliberately local, deterministic assistant: no external LLM, no network, no stored chat.
+// `chat()` is a deliberately local, deterministic assistant: keyword rules, no network, no stored
+// chat. `advise()` is the same engine with an optional parameter pass from an OpenAI-compatible
+// model, inert until ASSISTANT_LLM_API_KEY is set (see src/services/advisor-llm.js). Either way the
+// numbers, the photograph and the shipment come from this process, never from the model.
 // It reads the visitor's sentence, picks the closest straw motif, prices it with the very same
 // model the quote page uses, and returns a freshly rendered straw-inlay concept drawing (SVG).
 // The point is the loop "say something → see a drawing → see a price", which is what a buyer
@@ -11,6 +14,9 @@ const logistics = require('./logistics');
 const images = require('../images');
 const workData = require('../data/works.json');
 const i18n = require('../i18n');
+const advisorLlm = require('./advisor-llm');
+
+const COUNTRY_CODES = pricing.listCountries().map((entry) => entry.code);
 
 const MAX_INPUT = 480;
 const DEFAULT_MOTIF = 'chrysanthemum-bird';
@@ -45,6 +51,24 @@ const INTENT_CUES = [
   { intent: 'human', words: ['人工', '真人', '客服', 'human', 'agent', 'person', 'personne', 'persona', 'humano', '担当', 'オペレーター', '상담원', '담당', '직원'] },
   { intent: 'greeting', words: ['你好', '您好', '在吗', 'hi', 'hello', 'hey', 'bonjour', 'salut', 'hola', 'buenos', 'こんにちは', 'こんばんは', 'はじめまして', '안녕', '반가'] },
 ];
+
+// Motif → pricing theme. A motif missing here gets an undefined theme, which makes
+// pricing.quote() fail and the reply silently drop to assistant.replies.priceFallback.
+const MOTIF_THEME = {
+  'chrysanthemum-bird': 'floral',
+  'panda-bamboo': 'floral',
+  horse: 'figure',
+  huangshan: 'landscape',
+  apsara: 'figure',
+  'opera-mask': 'abstract',
+  'river-bridge': 'figure',
+  geometric: 'abstract',
+  logo: 'logo',
+};
+
+// `tracking` is deliberately absent: answering it needs the literal WSA number from the
+// sentence, so no external pass may claim that intent on its own.
+const INTENT_IDS = ['price', 'craft', 'gift', 'wholesale', 'size', 'draw', 'human', 'greeting', 'fallback'];
 
 const TRACKING_RE = /\bWSA-\d{4}-\d{4}\b/i;
 const SIZE_RE = /(\d{2,3})\s*(?:cm)?\s*[x×*]\s*(\d{2,3})/i;
@@ -156,7 +180,10 @@ function buildArtwork(locale, message, motif, size) {
   };
 }
 
-function chat({ message, lang } = {}) {
+// `hints` is the optional parameter pass from a language model (see advise). Everything in it is
+// validated by src/services/advisor-llm.js first, and any field the model did not answer falls back
+// to the keyword rules, so the engine keeps working with no model configured at all.
+function chat({ message, lang, hints } = {}) {
   const locale = i18n.isSupported(lang) ? lang : i18n.DEFAULT_LOCALE;
   const text = clampMessage(message);
   if (!text) {
@@ -164,25 +191,19 @@ function chat({ message, lang } = {}) {
   }
 
   const t = (key, vars) => i18n.translate(locale, key, vars);
-  const motif = detectMotif(text) || DEFAULT_MOTIF;
-  const size = detectSize(text) || { ...DEFAULT_SIZE };
-  const country = detectCountry(text, locale) || DEFAULT_COUNTRY;
+  const picked = (value, fallback) => (value == null ? fallback : value);
+  const motif = picked(hints && hints.motif, detectMotif(text)) || DEFAULT_MOTIF;
+  const size = picked(hints && hints.size, detectSize(text)) || { ...DEFAULT_SIZE };
+  const country = picked(hints && hints.country, detectCountry(text, locale)) || DEFAULT_COUNTRY;
   const quantityMatch = QTY_RE.exec(text);
-  const quantity = quantityMatch ? Math.min(50, Math.max(1, Number(quantityMatch[1]))) : 1;
+  const quantity = picked(
+    hints && hints.quantity,
+    quantityMatch ? Math.min(50, Math.max(1, Number(quantityMatch[1]))) : 1
+  );
   const trackingMatch = TRACKING_RE.exec(text);
-  const intent = trackingMatch ? 'tracking' : detectIntent(text);
+  const intent = trackingMatch ? 'tracking' : picked(hints && hints.intent, detectIntent(text));
 
-  const theme = {
-    'chrysanthemum-bird': 'floral',
-    'panda-bamboo': 'floral',
-    horse: 'figure',
-    huangshan: 'landscape',
-    apsara: 'figure',
-    'opera-mask': 'abstract',
-    'river-bridge': 'figure',
-    geometric: 'abstract',
-    logo: 'logo',
-  }[motif];
+  const theme = MOTIF_THEME[motif];
   const spec = { width: size.width, height: size.height, grade: DEFAULT_GRADE, theme, framing: DEFAULT_FRAMING, country, quantity };
 
   const estimate = pricing.quote(spec);
@@ -276,8 +297,33 @@ function chat({ message, lang } = {}) {
   return result;
 }
 
+// One model pass over the same sentence, then straight back into chat(). The model is only ever
+// asked for the four parameters the keyword rules can misread; price, photo and shipment stay
+// server-local. Returns the pure rule result whenever no model is configured, the call fails, or
+// the payload does not validate — and stores nothing either way.
+async function advise({ message, lang } = {}) {
+  const text = clampMessage(message);
+  if (!text || !advisorLlm.enabled()) return chat({ message: text, lang });
+
+  const locale = i18n.isSupported(lang) ? lang : i18n.DEFAULT_LOCALE;
+  let hints = null;
+  try {
+    hints = await advisorLlm.extract({
+      text,
+      locale,
+      motifs: Object.keys(MOTIF_KEYWORDS),
+      intents: INTENT_IDS,
+      countries: COUNTRY_CODES,
+    });
+  } catch (err) {
+    console.warn('[advisor] model pass skipped:', err && err.message);
+  }
+  return chat({ message: text, lang: locale, hints });
+}
+
 module.exports = {
   chat,
+  advise,
   detectMotif,
   detectIntent,
   detectSize,
@@ -285,4 +331,6 @@ module.exports = {
   clampMessage,
   MAX_INPUT,
   DEFAULT_MOTIF,
+  MOTIF_THEME,
+  INTENT_IDS,
 };
