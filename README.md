@@ -13,6 +13,20 @@ AI 顾问是本地规则引擎 + 参数化 SVG 渲染，**不调用外部大模�
 
 ---
 
+## 在线演示
+
+| 入口 | 地址 |
+| --- | --- |
+| 网站（6 语言） | https://wheat-straw-art-platform.vercel.app |
+| 画廊 / 询价 / 物流 | https://wheat-straw-art-platform.vercel.app/zh-CN/works · /zh-CN/custom · /zh-CN/track |
+| 浏览器测试报告 | https://taotaoyu0.github.io/wheat-straw-art-platform/（Playwright 报告，不是网站本体） |
+
+`.github/workflows/prod-smoke.yml` 每 6 小时以无鉴权访客身份探测线上地址的 9 项断言，跑绿即代表外部
+访客能打开。`*.vercel.app` 在部分网络会被 DNS 污染并阻断连接，本机打不开不等于站点下线；要在本地跑，
+见下面「快速开始」。
+
+---
+
 ## 快速开始
 
 ```bash
