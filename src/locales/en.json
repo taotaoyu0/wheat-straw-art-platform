@@ -3,7 +3,7 @@
     "siteName": "Wheat Straw Art — Cross-border Customization",
     "siteShort": "WHEATSTRAW",
     "tagline": "Straw as paper · Knife as brush · Craft to the world",
-    "description": "A cross-border customization platform for Chinese wheat straw art: heritage background, business innovation and value, with parametric quoting and an end-to-end shipment tracking service.",
+    "description": "A cross-border customization platform for Chinese wheat straw art: craft background, innovation model and value proposition, with parametric quoting and an end-to-end shipment tracking service.",
     "localeName": "English",
     "localeTag": "en",
     "currencyPrimary": "USD",
@@ -69,7 +69,7 @@
       },
       {
         "year": "2006–2010",
-        "title": "Heritage listing",
+        "title": "Intangible-heritage listing",
         "text": "Several origins enter provincial and municipal ICH registers; studios form."
       },
       {
@@ -147,7 +147,7 @@
     "cards": [
       {
         "title": "Cultural value",
-        "text": "Heritage goes abroad as something ownable rather than merely visitable; once story pages are multilingual, further distribution costs approach zero.",
+        "text": "Intangible heritage goes abroad as something ownable rather than merely visitable; once story pages are multilingual, further distribution costs approach zero.",
         "metric": "8 subjects · 6 languages",
         "metricLabel": "Content assets"
       },
@@ -193,7 +193,7 @@
   "works": {
     "eyebrow": "Works",
     "title": "Straw paintings, photographed",
-    "intro": "These eight photographs show real Chinese wheat-straw paintings from Gansu, Henan, Shandong and non-heritage exhibitions, displayed at their original proportions and never cropped. The figures beside each piece are reference specs for a custom work in the same genre; every photo credits its source.",
+    "intro": "These eight photographs show real Chinese wheat-straw paintings from Gansu, Henan, Shandong and intangible cultural heritage exhibitions, displayed at their original proportions and never cropped. The figures beside each piece are reference specs for a custom work in the same genre; every photo credits its source.",
     "more": "Get an exact quote",
     "attrSize": "Reference size",
     "attrHours": "Benchmark lead time",
@@ -268,7 +268,7 @@
         }
       },
       "exhibition": {
-        "title": "Straw-painting exhibition · on site",
+        "title": "Straw art · intangible-heritage exhibition, on site",
         "scene": "Photo · Jiefang Daily",
         "detail": {
           "subject": "Photographed at an angle in a gallery: a wide panel hung on a white wall in a wooden frame, suspended from two cables and lit from above. The picture is the rainbow-bridge passage of Along the River During the Qingming Festival in gold straw — the arch crossing the middle, porters and stalls packed along it, a masted boat slipping through the span below, the water filled with hair-fine white wave lines, a leafless tree at the right and large roofs in the foreground.",

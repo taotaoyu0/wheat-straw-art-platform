@@ -33,7 +33,7 @@ AI 顾问是本地规则引擎 + 参数化 SVG 渲染，**不调用外部大模�
 npm install
 npm start            # http://localhost:3000  (PORT 可覆盖，端口被占用时自动顺延)
 npm test             # 29 项领域/API 测试（i18n / 报价 / 物流 / AI 顾问 / 实拍图 / 作品讲解 / 索引防护 / HTTP）
-npm run test:e2e     # 13 条浏览器流程（首次先 npx playwright install chromium）
+npm run test:e2e     # 16 条浏览器流程（首次先 npx playwright install chromium）
 npm run test:all     # 上面两层一起跑
 ```
 
@@ -227,7 +227,7 @@ straw marquetry：来自甘肃武山、灵台，河南濮阳，山东泊里的�
 | 页面底色 `--bg-deep` | `#17100a` | 深棕黑，对应麦秆画的黑漆底板；正文用 `--on-dark #f4ecdb` |
 | 轮播暗幕 | `rgba(13, 8, 4, 0.72)` | 压住照片亮度，保证文字可读；移动端加深到 0.82 |
 | 卡片/浮层 `--paper` | `#fffdf8` | 表单、订单、作品卡、AI 面板等交互内容仍是浅色实体 |
-| 深色块 | `#120c07` | 物流区块、页脚 |
+| 深色块 | `--deep` = `#120c07` | 物流区块、页脚、AI 客服面板标题、登录/注册面板标题、首页 AI 演示卡标题 |
 | 强调色 | `--gold #c9a227` / `--brown #6b4423` | 金秆与烫烙棕 |
 
 轮播怎么实现：

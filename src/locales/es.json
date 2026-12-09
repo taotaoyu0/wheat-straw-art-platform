@@ -24,7 +24,7 @@
     "ai": "Estudio IA"
   },
   "hero": {
-    "badge": "Artesanía patrimonial · Personalización export · Multilingüe",
+    "badge": "Artesanía del patrimonio inmaterial · Personalización export · Multilingüe",
     "title": "Convertir un manojo de paja en una obra coleccionable",
     "subtitle": "Una sola cadena: del diseño aprobado y el control por grados al despacho aduanero y el flete con control climático. Los compradores siguen cada envío en tiempo real, en seis idiomas de interfaz.",
     "ctaCustom": "Solicitar cotización",
@@ -69,8 +69,8 @@
       },
       {
         "year": "2006–2010",
-        "title": "Declaración patrimonial",
-        "text": "Varios orígenes entran en inventarios provinciales y municipales; nacen los talleres."
+        "title": "Inscripción como patrimonio inmaterial",
+        "text": "Varios orígenes entran en inventarios provinciales y municipales de patrimonio cultural inmaterial; nacen los talleres."
       },
       {
         "year": "2015–2020",
@@ -147,7 +147,7 @@
     "cards": [
       {
         "title": "Valor cultural",
-        "text": "El patrimonio sale en forma de algo que se posee, no solo de algo que se visita; una vez traducidas las fichas, el coste de difusión adicional tiende a cero.",
+        "text": "El patrimonio inmaterial sale en forma de algo que se posee, no solo de algo que se visita; una vez traducidas las fichas, el coste de difusión adicional tiende a cero.",
         "metric": "8 temas · 6 idiomas",
         "metricLabel": "Activos de contenido"
       },
@@ -193,7 +193,7 @@
   "works": {
     "eyebrow": "Obras",
     "title": "Pinturas de paja, fotografiadas",
-    "intro": "Estas ocho fotografías muestran auténticas pinturas chinas de paja de trigo (Gansu, Henan, Shandong y exposiciones del patrimonio), sin recortes y en su proporción original. Los datos adjuntos son referencias para un encargo del mismo género; cada foto indica su fuente.",
+    "intro": "Estas ocho fotografías muestran auténticas pinturas chinas de paja de trigo (Gansu, Henan, Shandong y exposiciones de patrimonio cultural inmaterial), sin recortes y en su proporción original. Los datos adjuntos son referencias para un encargo del mismo género; cada foto indica su fuente.",
     "more": "Obtener cotización exacta",
     "attrSize": "Medida de referencia",
     "attrHours": "Plazo de referencia",
@@ -268,7 +268,7 @@
         }
       },
       "exhibition": {
-        "title": "Exposición de pinturas de paja · en vivo",
+        "title": "Pinturas de paja, patrimonio inmaterial · in situ",
         "scene": "Foto · Jiefang Daily",
         "detail": {
           "subject": "Fotografiado de sesgo en una sala: un panel horizontal colgado en pared blanca, con marco de madera y dos cables al techo, iluminado desde arriba. El tema es el tramo del puente en arco de «Festejo de Qingming junto al río», en paja dorada: el arco cruza el centro, cargadores y puestos apiñados encima, un barco con mástil pasando bajo el vano, el agua llena de líneas de onda finísimas, un árbol desnudo a la derecha y tejados grandes en primer plano.",

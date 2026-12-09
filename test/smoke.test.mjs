@@ -29,6 +29,49 @@ test('locales: all dictionaries expose the same key tree', () => {
   }
 });
 
+// 非遗 is the premise of the whole site, and it has been mistranslated before (en once rendered it
+// as "non-heritage"). The term is therefore pinned from the Chinese source outward: every key that
+// names it in zh-CN must name intangible cultural heritage in all six languages, and the wrong or
+// truncated forms must appear nowhere in any dictionary.
+test('locales: intangible cultural heritage is named correctly in every language', () => {
+  const leaves = (node, prefix = '') => {
+    if (Array.isArray(node)) return node.flatMap((item, index) => leaves(item, `${prefix}${index}.`));
+    if (node && typeof node === 'object') return Object.entries(node).flatMap(([key, value]) => leaves(value, `${prefix}${key}.`));
+    return [{ path: prefix.slice(0, -1), text: node }];
+  };
+
+  const TERMS = {
+    'zh-CN': { standard: /非遗|非物质文化遗产/, banned: [] },
+    en: { standard: /intangible(?:[- ]cultural)?[- ]heritage|\bICH\b/i, banned: [/non-heritage/i] },
+    fr: { standard: /immatériel/i, banned: [/non-patrimoine/i, /\bvisita\b/] },
+    es: { standard: /inmaterial/i, banned: [/no patrimonio/i] },
+    ja: { standard: /無形文化遺産/, banned: [/無形遺産/] },
+    ko: { standard: /무형문화유산/, banned: [/무형유산/] },
+  };
+
+  const namedKeys = new Set(
+    leaves(i18n.dictionary('zh-CN'))
+      .filter((leaf) => typeof leaf.text === 'string' && TERMS['zh-CN'].standard.test(leaf.text))
+      .map((leaf) => leaf.path)
+  );
+  assert.ok(namedKeys.size >= 4, `expected zh-CN to name 非遗 in several keys, found ${namedKeys.size}`);
+
+  for (const [code, term] of Object.entries(TERMS)) {
+    const dictionary = i18n.dictionary(code);
+    for (const leaf of leaves(dictionary)) {
+      if (typeof leaf.text !== 'string') continue;
+      for (const banned of term.banned) {
+        assert.equal(banned.test(leaf.text), false, `${code}: ${banned} must never appear → ${leaf.text.slice(0, 80)}`);
+      }
+    }
+    for (const path of namedKeys) {
+      const text = path.split('.').reduce((node, key) => (node === undefined ? undefined : node[key]), dictionary);
+      assert.equal(typeof text, 'string', `${code}: missing ${path}`);
+      assert.ok(term.standard.test(text), `${code}: ${path} should name intangible cultural heritage → ${text.slice(0, 90)}`);
+    }
+  }
+});
+
 test('i18n: translates, interpolates and falls back to zh-CN', () => {
   assert.equal(i18n.translate('en', 'nav.background'), 'Background');
   assert.equal(i18n.translate('fr', 'nav.logistics'), "Suivi d'envoi");

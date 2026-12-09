@@ -24,7 +24,7 @@
     "ai": "Studio IA"
   },
   "hero": {
-    "badge": "Artisanat patrimonial · Sur mesure à l'export · Multilingue",
+    "badge": "Artisanat du patrimoine immatériel · Sur mesure à l'export · Multilingue",
     "title": "De la paille de blé à une œuvre que le monde peut collectionner",
     "subtitle": "Une seule chaîne, de la validation du motif au contrôle qualité classé, au dédouanement et au fret climatisé. Les acheteurs suivent chaque envoi en temps réel, dans six langues d'interface.",
     "ctaCustom": "Demander un devis",
@@ -69,8 +69,8 @@
       },
       {
         "year": "2006–2010",
-        "title": "Inscription patrimoniale",
-        "text": "Plusieurs origines entrent aux inventaires provinciaux et municipaux ; les ateliers se constituent."
+        "title": "Inscription au patrimoine immatériel",
+        "text": "Plusieurs origines entrent aux inventaires provinciaux et municipaux de patrimoine immatériel ; les ateliers se constituent."
       },
       {
         "year": "2015–2020",
@@ -147,7 +147,7 @@
     "cards": [
       {
         "title": "Valeur culturelle",
-        "text": "Le patrimoine sort sous une forme que l'on possède plutôt que visita ; une fois les récits traduits, le coût de diffusion supplémentaire tend vers zéro.",
+        "text": "Le patrimoine immatériel part à l'étranger sous une forme que l'on possède plutôt qu'une forme que l'on visite ; une fois les récits traduits, le coût de diffusion supplémentaire tend vers zéro.",
         "metric": "8 sujets · 6 langues",
         "metricLabel": "Actifs de contenu"
       },
@@ -193,7 +193,7 @@
   "works": {
     "eyebrow": "Réalisations",
     "title": "Peintures de paille, photographiées",
-    "intro": "Ces huit photographies montrent de véritables peintures chinoises en paille de blé (Gansu, Henan, Shandong, expositions du patrimoine), présentées à leur format d'origine, sans recadrage. Les valeurs indiquées sont des repères pour une commande du même genre ; chaque photo cite sa source.",
+    "intro": "Ces huit photographies montrent de véritables peintures chinoises en paille de blé (Gansu, Henan, Shandong, expositions de patrimoine culturel immatériel), présentées à leur format d'origine, sans recadrage. Les valeurs indiquées sont des repères pour une commande du même genre ; chaque photo cite sa source.",
     "more": "Obtenir un devis exact",
     "attrSize": "Taille de référence",
     "attrHours": "Délai de référence",
@@ -268,7 +268,7 @@
         }
       },
       "exhibition": {
-        "title": "Exposition de peintures de paille · sur site",
+        "title": "Peintures de paille, patrimoine immatériel · sur site",
         "scene": "Photo · Jiefang Daily",
         "detail": {
           "subject": "Prise de biais dans une salle d'exposition : un large panneau suspendu à un mur blanc, cadre de bois, deux câbles au plafond, éclairé d'en haut. Le sujet est le passage du pont arc-en-ciel d'« Au bord de la rivière pendant la fête de Qingming », en chaume doré — l'arche coupant le centre, porteurs et étals serrés dessus, un bateau à mât glissant sous la travée, l'eau remplie de lignes d'ondes d'épaisseur d'un cheveu, un arbre nu à droite et de grandes toitures au premier plan.",
