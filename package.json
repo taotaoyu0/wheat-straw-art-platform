@@ -12,6 +12,8 @@
     "dev": "node --watch server.js",
     "test": "node --test test/smoke.test.mjs",
     "test:e2e": "playwright test",
+    "test:mcp": "node test/mcp/run-driver.mjs",
+    "test:mcp:live": "node test/mcp/mcp-run.mjs",
     "test:all": "npm test && npm run test:e2e",
     "test:prod": "node test/remote-smoke.mjs"
   },
