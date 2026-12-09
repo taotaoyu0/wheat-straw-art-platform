@@ -58,7 +58,8 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      # Static because the deploy step may succeed on a retry rather than the first attempt.
+      url: https://taotaoyu0.github.io/wheat-straw-art-platform/
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -67,14 +68,26 @@ jobs:
       - name: Keep only the HTML report
         run: |
           mkdir -p site
-          if [ -d artifact/playwright-report ]; then
-            cp -r artifact/playwright-report/. site/
-          else
-            cp -r artifact/. site/
+          if [ ! -f artifact/playwright-report/index.html ]; then
+            echo "::error::playwright-report/index.html is missing from the artifact - refusing to publish"
+            ls -lR artifact | head -40
+            exit 1
           fi
+          cp -r artifact/playwright-report/. site/
           ls -la site | head -20
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
-      - id: deployment
+      # deploy-pages lists the run's artifacts moments after upload-pages-artifact writes them and
+      # intermittently gets an empty answer ("No artifacts named github-pages were found"), so the
+      # first attempt is allowed to fail and a second one runs after the metadata has settled.
+      - name: Deploy to GitHub Pages
+        id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Wait for Pages artifact metadata
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 30
+      - name: Deploy to GitHub Pages (retry)
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
