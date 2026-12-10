@@ -33,7 +33,7 @@ AI 顾问默认是**本地规则引擎**：不调用外部大模型、不联网�
 ```bash
 npm install
 npm start            # http://localhost:3000  (PORT 可覆盖，端口被占用时自动顺延)
-npm test             # 42 项领域/API 测试（i18n / 报价 / 物流 / AI 顾问 / 大模型参数通道 / 账号接口 / 业务端点限流 / 错误键 / 实拍图 / 作品讲解 / 照片入口 / 索引防护 / HTTP）
+npm test             # 44 项领域/API 测试（i18n / 报价 / 物流 / AI 顾问 / 大模型参数通道 / 账号接口 / 业务端点限流 / 错误键 / 跨域 / 实拍图 / 作品讲解 / 照片入口 / 索引防护 / HTTP）
 npm run test:e2e     # 18 条浏览器流程（首次先 npx playwright install chromium）
 npm run test:all     # 上面两层一起跑
 ```
@@ -211,6 +211,15 @@ common.serverError`。`err.message` 只写进服务端日志、不进响应体�
 承运商 API 与关务系统回传。还要说清一件事：这一层限流挡的是随手刷接口，不是定向攻击——Vercel 上每个函数
 实例各算各的计数，而 `x-forwarded-for` 本来就能伪造。
 
+**跨域（默认关闭）**：第三方前端在浏览器里调这套 API 得先过预检。`API_CORS_ORIGINS` 是逗号分隔的白名单
+（如 `https://buyer.example`），**不设就完全不发 CORS 头**——API 保持只有同源能用，别人的网页读不走。
+设了之后：`OPTIONS` 预检回 `204` 并给出 `Allow-Methods` / `Allow-Headers`（含 `X-CSRF-Token`，否则登录面板
+跨域就废了）/ `Max-Age`；真实响应带 `Allow-Origin` **和 `Vary: Origin`**——Vercel 的 CDN 会缓存 `/api/**`，
+少了 Vary 就会把给 A 源的答复发给 B 源；另带 `Expose-Headers: Retry-After`，不然跨域的 `fetch` 根本读不到
+限流的等待时间。**任何情况下都不发 `Allow-Credentials`**：会话 cookie 是 `SameSite=Lax` 且只在同源生效，
+白名单再宽也借不走访客的登录态。不在名单里的 `OPTIONS` 直接 403 回 JSON，不放它落到 404 页面——那会让
+浏览器只报一句 CORS，看着像服务器坏了。参考写法见 `docs/integration/`。
+
 ## 报价模型（`src/services/pricing.js`）
 
 ```
@@ -343,11 +352,12 @@ public/js/app.js              渐进增强：实时报价预览、编号复制
 public/js/assistant.js        AI 客服交互：发消息、实拍参考图、报价卡、快捷问法、点外关闭
 public/js/account.js          买家账号面板：登录/注册/退出、即时前端校验、回显服务端本地化错误、随时清空密码
 public/js/entry.js            摘要照片跳入讲解后的落点校正（懒加载会顶偏锚点位置）
-test/smoke.test.mjs           node:test 领域/API 测试（42 项）
+test/smoke.test.mjs           node:test 领域/API 测试（44 项）
 test/e2e/*.spec.mjs           Playwright 浏览器流程（18 条：语言/询价/物流/AI/画廊/照片入口/账号）
 test/mcp/*.mjs                Playwright MCP 流程驱动（`npm run test:mcp`，不经 MCP 会话时的兜底）
 test/remote-smoke.mjs         线上冒烟脚本（BASE_URL 可指向任意部署）
 playwright.config.mjs         浏览器测试配置（自动拉起服务、失败留 trace）
+docs/integration/             第三方前端（Next.js + TanStack Query）的接入参考实现与踩坑清单
 .github/workflows/            CI（push/PR）与线上定时冒烟
 ```
 
@@ -357,7 +367,7 @@ playwright.config.mjs         浏览器测试配置（自动拉起服务、失�
 
 | 层 | 工具 | 覆盖 | 命令 |
 | --- | --- | --- | --- |
-| 领域与 API | `node:test` | i18n 键树、报价模型、物流合成、AI 顾问、大模型参数通道、账号接口（哈希 / CSRF / 限流）、业务端点限流（429 / 成功清零 / 分组独立）、错误键（含 500 兜底）、作品讲解、照片入口、索引防护、HTTP 渲染（42 项） | `npm test` |
+| 领域与 API | `node:test` | i18n 键树、报价模型、物流合成、AI 顾问、大模型参数通道、账号接口（哈希 / CSRF / 限流）、业务端点限流（429 / 成功清零 / 分组独立）、错误键（含 500 兜底）、跨域（白名单 / 预检 / Vary / 不给 credentials）、作品讲解、照片入口、索引防护、HTTP 渲染（44 项） | `npm test` |
 | 浏览器流程 | Playwright | 语言切换、询价下单、物流查询、AI 对话、作品图加载与讲解可见、摘要照片点击进入讲解、买家账号面板（18 条） | `npm run test:e2e` |
 | 线上冒烟 | 原生 `fetch` | 6 语言页面、静态资源、AI 接口、`/robots.txt` 索引规则是否真的在线上生效（每 6 小时 + 手动） | `BASE_URL=… npm run test:prod` |
 
@@ -405,7 +415,8 @@ npm run test:e2e
 
 Vercel 现在原生支持 Express：把整个应用打包成一个 Vercel Function，所有请求都进这个函数，由 Express 自己路由。本项目的 `server.js` 已按这个约定导出：
 
-* `module.exports = app` —— **直接导出 Express app**（同时把 `start` / `app` / `parseQuoteInput` 挂在函数属性上，测试与脚本仍可解构）。
+* `module.exports = app` —— **直接导出 Express app**（同时把 `start` / `app` / `parseQuoteInput` /
+  `apiRate` / `corsAllow` 挂在函数属性上，测试与脚本仍可解构；后两个是给限流与跨域用例留的缝隙）。
 * `app.listen()` 只在 `require.main === module` 时执行，被平台 import 时不会自己监听端口。
 * 静态资源必须放在 `public/**`：Vercel 会走 CDN，`express.static()` 在 Vercel 上会被忽略（本地仍然有效）。
 

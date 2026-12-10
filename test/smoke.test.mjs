@@ -5,7 +5,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { app, apiRate } = require('../server.js');
+const { app, apiRate, corsAllow } = require('../server.js');
 const images = require('../src/images.js');
 const pricing = require('../src/services/pricing.js');
 const logistics = require('../src/services/logistics.js');
@@ -374,6 +374,62 @@ test('http: a request that fails before routing keeps its own status and answers
     }
     const distinct = new Set([common.serverError, common.invalidRequest, common.tooLarge, common.rateLimited]);
     assert.equal(distinct.size, 4, `${locale} renders two different failures with one string`);
+  }
+});
+
+// The allow-list is empty unless API_CORS_ORIGINS is set, and these cases must hold either way, so each
+// one takes the list over for the duration and puts it back.
+test('cors: an origin that is not on the list gets no cross-origin door', async () => {
+  const saved = corsAllow.splice(0);
+  try {
+    const pre = await fetch(`${origin()}/api/v1/countries`, {
+      method: 'OPTIONS',
+      headers: {
+        Origin: 'https://not-allowed.example',
+        'Access-Control-Request-Method': 'GET',
+        'Access-Control-Request-Headers': 'content-type',
+      },
+    });
+    assert.equal(pre.status, 403, 'a refused preflight is answered, not left to the 404 page');
+    assert.equal(pre.headers.get('access-control-allow-origin'), null);
+    assert.match(pre.headers.get('content-type') || '', /application\/json/);
+
+    const get = await fetch(`${origin()}/api/health`, { headers: { Origin: 'https://not-allowed.example' } });
+    assert.equal(get.status, 200, 'the same-origin use of the API is untouched by the guard');
+    assert.equal(get.headers.get('access-control-allow-origin'), null);
+  } finally {
+    corsAllow.push(...saved);
+  }
+});
+
+test('cors: an allowed origin gets a preflight the browser can act on', async () => {
+  const saved = corsAllow.splice(0);
+  corsAllow.push('https://buyer.example');
+  try {
+    const pre = await fetch(`${origin()}/api/v1/track`, {
+      method: 'OPTIONS',
+      headers: {
+        Origin: 'https://buyer.example',
+        'Access-Control-Request-Method': 'POST',
+        'Access-Control-Request-Headers': 'content-type',
+      },
+    });
+    assert.equal(pre.status, 204);
+    assert.equal(pre.headers.get('access-control-allow-origin'), 'https://buyer.example');
+    assert.match(pre.headers.get('access-control-allow-methods') || '', /POST/);
+    // The account panel posts X-CSRF-Token, so a preflight that forgets it breaks login cross-origin.
+    assert.match(pre.headers.get('access-control-allow-headers') || '', /x-csrf-token/i);
+    assert.match(pre.headers.get('access-control-max-age') || '', /^\d+$/);
+    assert.equal(pre.headers.get('access-control-allow-credentials'), null, 'no cross-origin page may ride a session cookie');
+
+    const get = await fetch(`${origin()}/api/v1/track/WSA-2026-8842`, { headers: { Origin: 'https://buyer.example' } });
+    assert.equal(get.status, 200);
+    assert.equal(get.headers.get('access-control-allow-origin'), 'https://buyer.example');
+    assert.match(get.headers.get('vary') || '', /Origin/, 'a per-origin reply must not be served from CDN cache to another origin');
+    // Without this the client's fetch() cannot read the header, and 429 handling fails silently.
+    assert.match(get.headers.get('access-control-expose-headers') || '', /Retry-After/i);
+  } finally {
+    corsAllow.splice(0, corsAllow.length, ...saved);
   }
 });
 

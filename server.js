@@ -21,6 +21,52 @@ app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 app.use(express.json({ limit: '32kb' }));
 app.use(express.urlencoded({ extended: false }));
+// ---------------------------------------------------------------- Cross-origin access
+// A third-party front end (a Next.js app driving the tracking page, say) has to pass a preflight before
+// its browser may send the real request. Hand-written rather than pulled from the `cors` package,
+// because this project keeps two runtime dependencies and no build step.
+//
+// API_CORS_ORIGINS is a comma-separated allow-list. Unset means no CORS headers at all, which is today's
+// behaviour: the API stays same-origin and a stranger's page cannot read it. Set the variable to the one
+// origin you are integrating and nothing else changes.
+//
+// Credentials are never granted. The auth cookies are SameSite=Lax and stay same-origin, so a cross-site
+// page cannot borrow a visitor's session no matter what this list contains.
+const CORS_ALLOW = String(process.env.API_CORS_ORIGINS || '')
+  .split(',')
+  .map((origin) => origin.trim().toLowerCase())
+  .filter(Boolean);
+
+function allowedOrigin(req) {
+  const header = String(req.headers.origin || '');
+  if (!header) return null;
+  const wanted = header.toLowerCase();
+  if (CORS_ALLOW.includes('*') || CORS_ALLOW.includes(wanted)) return header;
+  return null;
+}
+
+app.use('/api', (req, res, next) => {
+  const origin = allowedOrigin(req);
+  if (!origin) {
+    // Answer an unwanted preflight here instead of letting it fall through: a 404 HTML page makes the
+    // browser report "CORS", which reads like a broken server rather than a refused origin.
+    if (req.method === 'OPTIONS') return res.status(403).json({ ok: false, error: 'common.invalidRequest' });
+    return next();
+  }
+  // Reflecting per-Origin means a cached response must never be reused across origins. Vercel serves
+  // /api/** through its CDN, so Vary is load-bearing here, not decoration.
+  res.set('Access-Control-Allow-Origin', origin);
+  res.vary('Origin');
+  // Without this the client's fetch cannot read Retry-After cross-origin, and 429 handling dies quietly.
+  res.set('Access-Control-Expose-Headers', 'Retry-After');
+  if (req.method === 'OPTIONS') {
+    res.set('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    res.set('Access-Control-Allow-Headers', 'Content-Type, Accept, X-CSRF-Token');
+    res.set('Access-Control-Max-Age', '600');
+    return res.status(204).end();
+  }
+  return next();
+});
 // The archive photographs are unlicensed demo material, so the files themselves must not be
 // indexable. Vercel serves public/** from its CDN without ever entering Express, which means
 // robots.txt is the operative control there and this header only covers local and self-hosted
@@ -468,3 +514,5 @@ module.exports.app = app;
 module.exports.start = start;
 module.exports.parseQuoteInput = parseQuoteInput;
 module.exports.apiRate = API_RATE;
+// The live array, so a test can open an origin without re-requiring the app under a different env.
+module.exports.corsAllow = CORS_ALLOW;
