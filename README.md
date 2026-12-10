@@ -193,8 +193,10 @@ GET  /api/v1/auth/session            {"signedIn":true,"user":{"email":"…"}}
 ```
 
 错误以可本地化的键返回（如 `logistics.errors.invalidFormat` → 422/400），前端与 API 共用一套文案。
-连兜底的 500 也一样返回键（`common.serverError`），不往外抛未经翻译的字面量——注意它会把管道里的错误
-一律压成 500，body 超限这类本该是 413 的情况也走这里。
+兜底的错误处理器也一样只回键，并且**保留管道已经算出来的状态码**：body 超过 `express.json` 的 32kb 上限
+是 `413 / common.tooLarge`，JSON 解析不了是 `400 / common.invalidRequest`，其余才是真正的 `500 /
+common.serverError`。`err.message` 只写进服务端日志、不进响应体——解析错误会说出出错位置，路径和驱动名
+也可能出现在里面，那些不是访客该读的东西。
 
 **业务端点限流（`src/services/throttle.js`）**：`/api/v1/quote`、`/api/v1/orders`、`/api/v1/track`、
 `/api/v1/assistant/chat` 各自一个滑窗（5 分钟 / 20 次被拒），按 `x-forwarded-for` 第一段（否则 socket

@@ -538,7 +538,8 @@
     "home": "Retour à l'accueil",
     "invalidRequest": "Paramètres de requête invalides.",
     "serverError": "Service temporairement indisponible, réessayez.",
-    "rateLimited": "Trop de requêtes à la suite. Ralentissez et réessayez dans quelques minutes."
+    "rateLimited": "Trop de requêtes à la suite. Ralentissez et réessayez dans quelques minutes.",
+    "tooLarge": "Requête trop volumineuse pour être acceptée. Raccourcissez le texte et renvoyez-le."
   },
   "assistant": {
     "launcher": "Studio IA",

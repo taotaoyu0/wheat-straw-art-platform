@@ -538,7 +538,8 @@
     "home": "Volver al inicio",
     "invalidRequest": "Parámetros de solicitud no válidos.",
     "serverError": "Servicio no disponible temporalmente, reinténtelo.",
-    "rateLimited": "Demasiadas solicitudes seguidas. Reduzca el ritmo y vuelva a intentarlo en unos minutos."
+    "rateLimited": "Demasiadas solicitudes seguidas. Reduzca el ritmo y vuelva a intentarlo en unos minutos.",
+    "tooLarge": "La solicitud es demasiado grande para aceptarla. Acorte el texto y envíela de nuevo."
   },
   "assistant": {
     "launcher": "Estudio IA",

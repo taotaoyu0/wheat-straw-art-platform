@@ -332,28 +332,48 @@ test('http: unknown paths and unsupported locales render 404', async () => {
   assert.equal(badLocale.status, 404);
 });
 
-// The error handler is the one reply a visitor never expects, so it has to answer with a key like
-// every other failure does - and a key is only localization if all six dictionaries can render it.
-// The failure is produced inside the real pipeline rather than by adding a route at test time:
+// The error handler is the one reply a visitor never expects, so it answers with a key like every
+// other failure does - and a key is only localization if all six dictionaries can render it. It also
+// has to keep the status the pipeline already worked out: a body over the express.json limit is the
+// visitor's to fix, not a platform failure, and a JSON parse error says where the parse broke.
+//
+// These failures are produced inside the real pipeline rather than by adding a route at test time:
 // Express matches in registration order, and the terminal 404 handler is installed when server.js is
-// required, so a route appended by a test can never be reached. Overshooting the 32kb body limit
-// makes express.json hand an error to next() before any route matches, which lands on the handler.
-test('http: a request that fails before routing answers 500 with a localizable key', async () => {
-  const response = await fetch(`${origin()}/api/v1/quote`, {
+// required, so a route appended by a test can never be reached.
+test('http: a request that fails before routing keeps its own status and answers with a key', async () => {
+  const oversized = await fetch(`${origin()}/api/v1/quote`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ width: 60, notes: 'x'.repeat(40 * 1024) }),
   });
-  assert.equal(response.status, 500, 'the failure must not be swallowed into the 404 page');
-  assert.match(response.headers.get('content-type') || '', /application\/json/);
-  const body = await response.json();
-  assert.equal(body.ok, false);
-  assert.equal(body.error, 'common.serverError', 'the 500 must carry a key, not an untranslated literal');
+  assert.equal(oversized.status, 413, 'a too-large body must not be reported as a platform failure');
+  assert.match(oversized.headers.get('content-type') || '', /application\/json/);
+  const tooLarge = await oversized.json();
+  assert.equal(tooLarge.ok, false);
+  assert.equal(tooLarge.error, 'common.tooLarge');
+
+  const unparseable = await fetch(`${origin()}/api/v1/quote`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: '{"width": 60,}',
+  });
+  assert.equal(unparseable.status, 400);
+  const invalid = await unparseable.json();
+  assert.equal(invalid.error, 'common.invalidRequest');
+
+  // Neither reply may carry the library's own words: a parse error names a position in the payload.
+  for (const body of [tooLarge, invalid]) {
+    assert.equal('message' in body, false, `the body must not echo an internal message: ${JSON.stringify(body)}`);
+    assert.equal(JSON.stringify(body).includes('JSON'), false, 'no parser prose may reach the visitor');
+  }
 
   for (const locale of i18n.SUPPORTED) {
-    const copy = i18n.dictionary(locale).common.serverError;
-    assert.ok(copy && copy !== 'common.serverError', `${locale} common.serverError is missing`);
-    assert.notEqual(i18n.dictionary(locale).common.rateLimited, copy, `${locale} reuses one string for two different failures`);
+    const common = i18n.dictionary(locale).common;
+    for (const key of ['serverError', 'invalidRequest', 'tooLarge']) {
+      assert.ok(common[key] && common[key] !== `common.${key}`, `${locale} common.${key} is missing`);
+    }
+    const distinct = new Set([common.serverError, common.invalidRequest, common.tooLarge, common.rateLimited]);
+    assert.equal(distinct.size, 4, `${locale} renders two different failures with one string`);
   }
 });
 

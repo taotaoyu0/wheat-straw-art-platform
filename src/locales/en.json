@@ -538,7 +538,8 @@
     "home": "Back to home",
     "invalidRequest": "Invalid request parameters.",
     "serverError": "Service temporarily unavailable, please retry.",
-    "rateLimited": "Too many requests in a row. Please slow down and try again in a few minutes."
+    "rateLimited": "Too many requests in a row. Please slow down and try again in a few minutes.",
+    "tooLarge": "That request is too large to accept. Shorten the text and send it again."
   },
   "assistant": {
     "launcher": "AI Studio",

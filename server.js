@@ -417,11 +417,27 @@ app.use((req, res) => {
   res.status(404).render('notfound', { title: res.locals.t('common.notFoundTitle'), message: res.locals.t('common.notFoundText') });
 });
 
+// body-parser errors land here as well, and they already carry their own status: 413 for a body over
+// the express.json limit, 400 for JSON that does not parse. Reporting those as 500 told the caller the
+// request was fine and the platform broke, which is the wrong advice and hides the one case where the
+// visitor can fix it themselves. The libraries disagree on the field name, so read both.
+//
+// err.message never reaches the client - it can name a parse position, a path or a driver - it stays
+// in the server log, and the response carries a key the six dictionaries can render.
+function clientFailure(status) {
+  if (status === 413) return 'common.tooLarge';
+  return 'common.invalidRequest';
+}
+
 // eslint-disable-next-line no-unused-vars
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
+  const status = Number(err.status || err.statusCode);
+  if (Number.isInteger(status) && status >= 400 && status < 500) {
+    return res.status(status).json({ ok: false, error: clientFailure(status) });
+  }
   console.error('[platform] request failed:', err);
-  return res.status(500).json({ ok: false, error: 'common.serverError', message: err.message });
+  return res.status(500).json({ ok: false, error: 'common.serverError' });
 });
 
 function start(port, attemptsLeft = 8) {
