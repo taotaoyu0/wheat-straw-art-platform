@@ -537,7 +537,8 @@
     "notFoundText": "请从导航重新进入，或返回首页。",
     "home": "返回首页",
     "invalidRequest": "请求参数有误。",
-    "serverError": "服务暂时不可用，请稍后重试。"
+    "serverError": "服务暂时不可用，请稍后重试。",
+    "rateLimited": "连续请求次数过多，请放慢操作，几分钟后重试。"
   },
   "assistant": {
     "launcher": "AI 定制顾问",

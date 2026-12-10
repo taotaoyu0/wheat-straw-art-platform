@@ -537,7 +537,8 @@
     "notFoundText": "내비게이션으로 이동하거나 홈으로 돌아가세요.",
     "home": "홈으로",
     "invalidRequest": "요청 파라미터가 올바르지 않습니다.",
-    "serverError": "서비스를 일시적으로 사용할 수 없습니다. 다시 시도하세요."
+    "serverError": "서비스를 일시적으로 사용할 수 없습니다. 다시 시도하세요.",
+    "rateLimited": "요청이 너무 많습니다. 속도를 줄이고 몇 분 후 다시 시도하세요."
   },
   "assistant": {
     "launcher": "AI 스튜디오",

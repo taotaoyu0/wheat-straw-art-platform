@@ -537,7 +537,8 @@
     "notFoundText": "Vuelva por la navegación o regrese al inicio.",
     "home": "Volver al inicio",
     "invalidRequest": "Parámetros de solicitud no válidos.",
-    "serverError": "Servicio no disponible temporalmente, reinténtelo."
+    "serverError": "Servicio no disponible temporalmente, reinténtelo.",
+    "rateLimited": "Demasiadas solicitudes seguidas. Reduzca el ritmo y vuelva a intentarlo en unos minutos."
   },
   "assistant": {
     "launcher": "Estudio IA",

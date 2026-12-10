@@ -10,6 +10,7 @@
 // answer; a stored scrypt hash is not a reason to keep this store online.
 const crypto = require('crypto');
 const { promisify } = require('util');
+const throttle = require('./throttle');
 
 const scrypt = promisify(crypto.scrypt);
 
@@ -26,7 +27,8 @@ const RATE_MAX_ATTEMPTS = 8;
 const users = new Map(); // email -> { email, salt, hash, createdAt }
 const sessions = new Map(); // token -> { email, expiresAt }
 const csrfTokens = new Map(); // token -> expiresAt
-const attempts = new Map(); // key -> { count, resetAt }
+const rateGuard = throttle.createThrottle({ windowMs: RATE_WINDOW_MS, max: RATE_MAX_ATTEMPTS });
+const { blocked, noteFailure, clearFailures } = rateGuard;
 
 const now = () => Date.now();
 
@@ -34,7 +36,7 @@ function sweepExpired(at) {
   const stamp = at || now();
   for (const [token, session] of sessions) if (session.expiresAt <= stamp) sessions.delete(token);
   for (const [token, expiresAt] of csrfTokens) if (expiresAt <= stamp) csrfTokens.delete(token);
-  for (const [key, entry] of attempts) if (entry.resetAt <= stamp) attempts.delete(key);
+  rateGuard.sweep(stamp);
 }
 
 function normaliseEmail(value) {
@@ -56,26 +58,6 @@ function safeEqualHex(a, b) {
   const left = Buffer.from(String(a || ''), 'hex');
   const right = Buffer.from(String(b || ''), 'hex');
   return left.length > 0 && left.length === right.length && crypto.timingSafeEqual(left, right);
-}
-
-// Only the failure paths are counted, so a busy visitor is never locked out by somebody else's
-// typos on a different address. The key is the client's best-guess identity, not a trusted IP.
-function blocked(key) {
-  sweepExpired();
-  const entry = attempts.get(key);
-  if (!entry) return { blocked: false, remaining: RATE_MAX_ATTEMPTS };
-  return { blocked: entry.count >= RATE_MAX_ATTEMPTS, remaining: Math.max(0, RATE_MAX_ATTEMPTS - entry.count), retryAfterMs: Math.max(0, entry.resetAt - now()) };
-}
-
-function noteFailure(key) {
-  const stamp = now();
-  const entry = attempts.get(key);
-  if (!entry || entry.resetAt <= stamp) attempts.set(key, { count: 1, resetAt: stamp + RATE_WINDOW_MS });
-  else entry.count += 1;
-}
-
-function clearFailures(key) {
-  attempts.delete(key);
 }
 
 function validShape({ email, password }) {
@@ -167,7 +149,7 @@ function checkCsrf(headerToken, cookieToken) {
 }
 
 function stats() {
-  return { accounts: users.size, sessions: sessions.size, csrf: csrfTokens.size, throttleKeys: attempts.size };
+  return { accounts: users.size, sessions: sessions.size, csrf: csrfTokens.size, throttleKeys: rateGuard.stats().keys };
 }
 
 // Test seam only: the demo has no admin surface.
@@ -175,7 +157,7 @@ function reset() {
   users.clear();
   sessions.clear();
   csrfTokens.clear();
-  attempts.clear();
+  rateGuard.reset();
 }
 
 module.exports = {

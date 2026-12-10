@@ -33,7 +33,7 @@ AI 顾问默认是**本地规则引擎**：不调用外部大模型、不联网�
 ```bash
 npm install
 npm start            # http://localhost:3000  (PORT 可覆盖，端口被占用时自动顺延)
-npm test             # 39 项领域/API 测试（i18n / 报价 / 物流 / AI 顾问 / 大模型参数通道 / 账号接口 / 实拍图 / 作品讲解 / 照片入口 / 索引防护 / HTTP）
+npm test             # 41 项领域/API 测试（i18n / 报价 / 物流 / AI 顾问 / 大模型参数通道 / 账号接口 / 业务端点限流 / 实拍图 / 作品讲解 / 照片入口 / 索引防护 / HTTP）
 npm run test:e2e     # 18 条浏览器流程（首次先 npx playwright install chromium）
 npm run test:all     # 上面两层一起跑
 ```
@@ -139,7 +139,8 @@ curl -X POST http://localhost:3000/api/v1/assistant/chat -H "Content-Type: appli
   `Path=/`，`Secure` 在 `x-forwarded-proto=https` 时自动加上。7 天过期。响应体永不包含 password / salt / hash。
 * **CSRF**：双提交令牌。`GET /csrf` 同时下发可读 cookie `wsa_csrf` 与 JSON 里的同一个 token，写操作必须把
   token 放进 `X-CSRF-Token` 头，服务端拿它与 cookie 相等且已登记才放行。跨站表单带不了这对值。
-* **限流**：按 `x-forwarded-for` 第一段（否则 socket 地址）滑窗 5 分钟，失败 8 次即 429；登录成功清零。
+* **限流**：按 `x-forwarded-for` 第一段（否则 socket 地址）滑窗 5 分钟，失败 8 次即 429；登录成功清零
+  （与业务端点共用 `src/services/throttle.js`，两边各自一个计数器）。
   托管环境上每个函数实例各算各的，这一条挡的是随手滥用，不是定向攻击。
 * **本地化**：服务端只返回错误键（`account.errors.emailTaken` / `credentials` / `rateLimited` / `csrf` /
   `server` / `email` / `password` / `match`）与出错字段名，文案全部来自 6 份字典的 `account.errors.*`，
@@ -192,8 +193,19 @@ GET  /api/v1/auth/session            {"signedIn":true,"user":{"email":"…"}}
 ```
 
 错误以可本地化的键返回（如 `logistics.errors.invalidFormat` → 422/400），前端与 API 共用一套文案。
-`/api/v1/auth/*` 自带 CSRF 双提交令牌、失败滑窗限流与 HttpOnly 会话 cookie；其余业务端点（询价、下单、
-物流）仍是**无鉴权的演示接口**，上线需补 HMAC/OAuth2、幂等键，并把合成轨迹替换为承运商 API 与关务系统回传。
+
+**业务端点限流（`src/services/throttle.js`）**：`/api/v1/quote`、`/api/v1/orders`、`/api/v1/track`、
+`/api/v1/assistant/chat` 各自一个滑窗（5 分钟 / 20 次被拒），按 `x-forwarded-for` 第一段（否则 socket
+地址）分访客，**只统计被拒的请求**——任何一次成功都会把该访客在这一组的计数清零。20 这个阈值是照着实时
+报价预览的行为定的：它每敲一次键盘就把没填完的尺寸发出去，小于 10 cm 即 422，所以阈值必须明显高于
+「一个人填表能打出的错误次数」，否则守卫生效的第一天就锁死了自己的表单。命中阈值返回
+`429 {"ok":false,"error":"common.rateLimited","retryAfterMs":…}` 并带 `Retry-After` 头；5xx 不计入访客，
+那是服务端自己的错。`/api/health` 与 `/api/v1/countries` 不设限——前者是线上探针的靶子，后者是一次性读表。
+
+`/api/v1/auth/*` 另有 CSRF 双提交令牌与 8 次/5 分钟的失败滑窗（见上一节）。**四个业务端点仍然无鉴权**：
+不注册也得能询价、下单、查物流，这是这个演示站的口径，上线需补 HMAC/OAuth2、幂等键，并把合成轨迹替换为
+承运商 API 与关务系统回传。还要说清一件事：这一层限流挡的是随手刷接口，不是定向攻击——Vercel 上每个函数
+实例各算各的计数，而 `x-forwarded-for` 本来就能伪造。
 
 ## 报价模型（`src/services/pricing.js`）
 
@@ -314,6 +326,7 @@ src/services/pricing.js       报价与交期模型
 src/services/logistics.js     轨迹装配、合成、环境告警
 src/services/orders.js        订单登记（内存，最多 200 条）
 src/services/accounts.js      买家账号（内存）：scrypt 加盐哈希、会话与 CSRF 令牌、登录失败滑窗限流
+src/services/throttle.js      失败滑窗限流的公共实现（只计被拒的请求，成功即清零），账号与业务端点共用
 src/services/assistant.js     AI 顾问：意图/题材/尺寸/国家识别 → 实拍参考 + 报价 + 物流（chat 纯规则，advise 可选带模型参数）
 src/services/advisor-llm.js   可选的大模型参数通道：OpenAI 兼容调用 + 参数白名单校验（无密钥即整段停用）
 views/                        home / works / custom / track / order / notfound + partials
@@ -326,7 +339,7 @@ public/js/app.js              渐进增强：实时报价预览、编号复制
 public/js/assistant.js        AI 客服交互：发消息、实拍参考图、报价卡、快捷问法、点外关闭
 public/js/account.js          买家账号面板：登录/注册/退出、即时前端校验、回显服务端本地化错误、随时清空密码
 public/js/entry.js            摘要照片跳入讲解后的落点校正（懒加载会顶偏锚点位置）
-test/smoke.test.mjs           node:test 领域/API 测试（39 项）
+test/smoke.test.mjs           node:test 领域/API 测试（41 项）
 test/e2e/*.spec.mjs           Playwright 浏览器流程（18 条：语言/询价/物流/AI/画廊/照片入口/账号）
 test/mcp/*.mjs                Playwright MCP 流程驱动（`npm run test:mcp`，不经 MCP 会话时的兜底）
 test/remote-smoke.mjs         线上冒烟脚本（BASE_URL 可指向任意部署）
@@ -340,7 +353,7 @@ playwright.config.mjs         浏览器测试配置（自动拉起服务、失�
 
 | 层 | 工具 | 覆盖 | 命令 |
 | --- | --- | --- | --- |
-| 领域与 API | `node:test` | i18n 键树、报价模型、物流合成、AI 顾问、大模型参数通道、账号接口（哈希 / CSRF / 限流）、作品讲解、照片入口、索引防护、HTTP 渲染（39 项） | `npm test` |
+| 领域与 API | `node:test` | i18n 键树、报价模型、物流合成、AI 顾问、大模型参数通道、账号接口（哈希 / CSRF / 限流）、业务端点限流（429 / 成功清零 / 分组独立）、作品讲解、照片入口、索引防护、HTTP 渲染（41 项） | `npm test` |
 | 浏览器流程 | Playwright | 语言切换、询价下单、物流查询、AI 对话、作品图加载与讲解可见、摘要照片点击进入讲解、买家账号面板（18 条） | `npm run test:e2e` |
 | 线上冒烟 | 原生 `fetch` | 6 语言页面、静态资源、AI 接口、`/robots.txt` 索引规则是否真的在线上生效（每 6 小时 + 手动） | `BASE_URL=… npm run test:prod` |
 

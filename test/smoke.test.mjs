@@ -5,7 +5,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { app } = require('../server.js');
+const { app, apiRate } = require('../server.js');
 const images = require('../src/images.js');
 const pricing = require('../src/services/pricing.js');
 const logistics = require('../src/services/logistics.js');
@@ -531,6 +531,73 @@ test('auth api: the login throttle locks out after repeated failures', async () 
   const fresh = cookieJar();
   await authCall(fresh, 'GET', '/api/v1/auth/csrf');
   assert.equal((await authCall(fresh, 'POST', '/api/v1/auth/login', { email: 'locked@studio.example', password: 'demo-password-2026' })).status, 401, 'the account store was reset, so the address is unknown again');
+});
+
+// The business endpoints are throttled the same way the auth ones are: refusals counted per visitor
+// and per endpoint group, any accepted call clearing that window. These two cases pin both halves —
+// the lock-out, and the reason the ceiling is safe for a visitor who is merely typing.
+async function apiCall(method, path, payload) {
+  const init = { method, headers: { Accept: 'application/json' } };
+  if (payload !== undefined) {
+    init.headers['Content-Type'] = 'application/json';
+    init.body = JSON.stringify(payload);
+  }
+  const response = await fetch(`${origin()}${path}`, init);
+  return { status: response.status, headers: response.headers, json: await response.json() };
+}
+
+// The guard counts on the response 'finish' event, which lands a beat after the client has the body.
+const settle = () => new Promise((resolve) => setTimeout(resolve, 20));
+
+const UNQUOTEABLE = { width: 1, height: 1, grade: 'Z', theme: 'nope', framing: 'nope', quantity: 0, country: 'ZZ' };
+const QUOTABLE = { width: 60, height: 90, grade: 'AA', theme: 'floral', framing: 'wood', quantity: 2, country: 'DE' };
+
+test('api rate limit: a run of refusals on one endpoint is refused with 429 and a localized key', async () => {
+  apiRate.reset();
+  try {
+    for (let attempt = 0; attempt < apiRate.max; attempt += 1) {
+      const refused = await apiCall('POST', '/api/v1/quote', UNQUOTEABLE);
+      assert.equal(refused.status, 422, `attempt ${attempt + 1} should still read as a bad quote`);
+    }
+    await settle();
+
+    const blockedCall = await apiCall('POST', '/api/v1/quote', QUOTABLE);
+    assert.equal(blockedCall.status, 429, 'a valid quote is refused too — the visitor crossed the line, the parameters are not the question');
+    assert.equal(blockedCall.json.error, 'common.rateLimited');
+    assert.ok(blockedCall.json.retryAfterMs > 0, 'the body has to say how long to wait');
+    assert.ok(Number(blockedCall.headers.get('retry-after')) > 0, 'so does Retry-After, for a client that only reads headers');
+
+    // Each endpoint group carries its own window, and the un-throttled ones stay open.
+    assert.equal((await apiCall('GET', '/api/v1/track/WSA-2026-8842')).status, 200, 'tracking keeps its own counter');
+    assert.equal((await apiCall('GET', '/api/v1/countries')).status, 200, 'the reference list is not guarded at all');
+    assert.equal((await apiCall('GET', '/api/health')).status, 200, 'health must stay reachable or the platform looks down');
+
+    for (const locale of i18n.SUPPORTED) {
+      const copy = i18n.dictionary(locale).common.rateLimited;
+      assert.ok(copy && copy !== 'common.rateLimited', `${locale} common.rateLimited is missing`);
+    }
+  } finally {
+    apiRate.reset();
+  }
+});
+
+test('api rate limit: one accepted call clears the window, so filling in the form never trips it', async () => {
+  apiRate.reset();
+  try {
+    // The live quote preview posts half-typed sizes on every keystroke, so refusals are normal here.
+    // Two full ceilings, each broken by one accepted quote, must never reach 429.
+    for (let round = 0; round < 2; round += 1) {
+      for (let attempt = 0; attempt < apiRate.max - 1; attempt += 1) {
+        assert.equal((await apiCall('POST', '/api/v1/quote', UNQUOTEABLE)).status, 422, `round ${round + 1} attempt ${attempt + 1}`);
+      }
+      await settle();
+      assert.equal((await apiCall('POST', '/api/v1/quote', QUOTABLE)).status, 200, 'the quote itself has to work');
+      await settle();
+      assert.equal(apiRate.stats().failures, 0, 'an accepted request wipes that visitor\'s window');
+    }
+  } finally {
+    apiRate.reset();
+  }
 });
 
 test('works: every case is a real photograph with an attribution', () => {

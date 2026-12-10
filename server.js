@@ -11,6 +11,7 @@ const logistics = require('./src/services/logistics');
 const orderService = require('./src/services/orders');
 const accounts = require('./src/services/accounts');
 const assistant = require('./src/services/assistant');
+const throttle = require('./src/services/throttle');
 
 const LOCALE_COOKIE = 'wsa_locale';
 const app = express();
@@ -230,23 +231,59 @@ app.get('/api/v1/countries', (req, res) => {
   });
 });
 
-app.get('/api/v1/quote', (req, res) => {
+// ---------------------------------------------------------------- Request guard
+// The business endpoints stay anonymous — quoting and tracking must work without an account. What
+// they do not get is an unlimited run at the server: refusals are counted per visitor and per
+// endpoint group, and any accepted call clears that visitor's window.
+//
+// 20 refusals in 5 minutes is deliberately above what the live quote preview can generate by itself:
+// it posts half-typed sizes on every debounced keystroke, and a size under 10 cm is a 422. A ceiling
+// near the number of keystrokes a form takes would lock out the form, so the guard is sized for
+// "nobody produces twenty refusals in a row without a single success" instead of "a visitor never
+// mistypes". Clearing on success is what makes that safe.
+//
+// Only 4xx counts. A 5xx is this server's fault and must not be charged to the visitor.
+const API_RATE = throttle.createThrottle({ windowMs: 5 * 60 * 1000, max: 20 });
+
+// A best-guess visitor identity. On a hosted runtime the forwarded header is the only chain
+// available, and it can be spoofed — this limits casual abuse, not a determined one.
+function throttleKey(req) {
+  return String(req.headers['x-forwarded-for'] || req.ip || req.socket.remoteAddress || 'anon').split(',')[0].trim();
+}
+
+function rateLimit(scope) {
+  return (req, res, next) => {
+    const key = `${scope}:${throttleKey(req)}`;
+    const gate = API_RATE.blocked(key);
+    if (gate.blocked) {
+      res.set('Retry-After', String(Math.ceil(gate.retryAfterMs / 1000)));
+      return res.status(429).json({ ok: false, error: 'common.rateLimited', retryAfterMs: gate.retryAfterMs });
+    }
+    res.on('finish', () => {
+      if (res.statusCode >= 400 && res.statusCode < 500) API_RATE.noteFailure(key);
+      else if (res.statusCode < 400) API_RATE.clearFailures(key);
+    });
+    return next();
+  };
+}
+
+app.get('/api/v1/quote', rateLimit('quote'), (req, res) => {
   const result = pricing.quote(parseQuoteInput(req.query));
   return res.status(result.ok ? 200 : 422).json(result.ok ? { ok: true, ...result } : { ok: false, errors: result.errors });
 });
 
-app.post('/api/v1/quote', (req, res) => {
+app.post('/api/v1/quote', rateLimit('quote'), (req, res) => {
   const result = pricing.quote(parseQuoteInput(req.body || {}));
   return res.status(result.ok ? 200 : 422).json(result.ok ? { ok: true, ...result } : { ok: false, errors: result.errors });
 });
 
-app.post('/api/v1/orders', (req, res) => {
+app.post('/api/v1/orders', rateLimit('orders'), (req, res) => {
   const created = orderService.createOrder(parseQuoteInput(req.body || {}));
   if (!created.ok) return res.status(422).json({ ok: false, errors: created.errors });
   return res.status(201).json({ ok: true, order: created.order, trackingUrl: `/api/v1/track/${created.order.trackingNo}` });
 });
 
-app.get('/api/v1/track/:no', (req, res) => {
+app.get('/api/v1/track/:no', rateLimit('track'), (req, res) => {
   const lang = resolveLocale(req.query.lang) || i18n.DEFAULT_LOCALE;
   const result = logistics.track(req.params.no, lang);
   if (!result.ok) {
@@ -255,7 +292,7 @@ app.get('/api/v1/track/:no', (req, res) => {
   return res.json({ ok: true, shipment: result.shipment });
 });
 
-app.post('/api/v1/track', (req, res) => {
+app.post('/api/v1/track', rateLimit('track'), (req, res) => {
   const numbers = Array.isArray((req.body || {}).numbers) ? req.body.numbers : [];
   if (!numbers.length) return res.status(400).json({ ok: false, error: 'logistics.errors.empty', results: [] });
   const lang = resolveLocale(req.body.lang) || i18n.DEFAULT_LOCALE;
@@ -274,7 +311,7 @@ app.post('/api/v1/track', (req, res) => {
 // the API never disagree. Stateless on purpose: nothing is stored. assistant.advise() runs the
 // keyword engine and, only when ASSISTANT_LLM_API_KEY is set, one extra model pass that may
 // correct the extracted motif/size/country/quantity before the same local pipeline prices it.
-app.post('/api/v1/assistant/chat', async (req, res) => {
+app.post('/api/v1/assistant/chat', rateLimit('assistant'), async (req, res) => {
   const body = req.body || {};
   const lang = resolveLocale(body.lang) || resolveLocale(req.query.lang) || i18n.DEFAULT_LOCALE;
   const result = await assistant.advise({ message: body.message, lang });
@@ -282,7 +319,7 @@ app.post('/api/v1/assistant/chat', async (req, res) => {
 });
 
 // GET mirror so the advisor can be tried with curl like the other demo endpoints.
-app.get('/api/v1/assistant/chat', async (req, res) => {
+app.get('/api/v1/assistant/chat', rateLimit('assistant'), async (req, res) => {
   const lang = resolveLocale(req.query.lang) || i18n.DEFAULT_LOCALE;
   const result = await assistant.advise({ message: req.query.q, lang });
   return res.status(result.ok ? 200 : result.status || 400).json(result);
@@ -313,12 +350,6 @@ function wantsSecure(req) {
 
 function sessionCookieOptions(req) {
   return { httpOnly: true, sameSite: 'lax', path: '/', secure: wantsSecure(req), maxAge: accounts.SESSION_TTL_MS };
-}
-
-// A best-guess visitor identity for the throttle. On a hosted runtime the forwarded header is the
-// only chain available, and it can be spoofed — this limits casual abuse, not a determined one.
-function throttleKey(req) {
-  return String(req.headers['x-forwarded-for'] || req.ip || req.socket.remoteAddress || 'anon').split(',')[0].trim();
 }
 
 function rejectCsrf(req) {
@@ -420,3 +451,4 @@ module.exports = app;
 module.exports.app = app;
 module.exports.start = start;
 module.exports.parseQuoteInput = parseQuoteInput;
+module.exports.apiRate = API_RATE;
