@@ -550,8 +550,12 @@ input:focus, select:focus, textarea:focus { outline: 2px solid rgba(201, 162, 39
 .ai-disclaimer { margin: 0; padding: 0 1rem 0.75rem; font-size: 0.66rem; line-height: 1.45; color: var(--ink-soft); }
 
 /* ---------- header account entry ---------- */
-/* Login / sign-up sit next to the advisor and drop the same kind of panel from the nav bar. There is
-   no account system behind it, so the entry stays a header control instead of a nav link. */
+/* The panel is the buyer account surface: sign-up and log-in post to /api/v1/auth/* and the answer
+   decides what the visitor reads. It stays a header control rather than a nav link because quoting
+   and tracking still work without an account. */
+/* .btn carries its own display, which would beat the UA's [hidden] rule and leave a hidden submit
+   button on screen in the signed-in state. Scope the fix to the panel, not the document. */
+.account-panel [hidden] { display: none; }
 .account-widget { order: 2; position: static; z-index: 60; display: flex; align-items: center; gap: 0.4rem; }
 .account-btn {
   font: inherit; font-size: 0.8rem; font-weight: 600; white-space: nowrap; cursor: pointer;

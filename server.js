@@ -9,6 +9,7 @@ const countryData = require('./src/data/countries.json');
 const pricing = require('./src/services/pricing');
 const logistics = require('./src/services/logistics');
 const orderService = require('./src/services/orders');
+const accounts = require('./src/services/accounts');
 const assistant = require('./src/services/assistant');
 
 const LOCALE_COOKIE = 'wsa_locale';
@@ -285,6 +286,100 @@ app.get('/api/v1/assistant/chat', async (req, res) => {
   const lang = resolveLocale(req.query.lang) || i18n.DEFAULT_LOCALE;
   const result = await assistant.advise({ message: req.query.q, lang });
   return res.status(result.ok ? 200 : result.status || 400).json(result);
+});
+
+// ---------------------------------------------------------------- Buyer accounts
+// Login / sign-up for the header panel, backed by the in-memory store in
+// src/services/accounts.js: no database, so a restart clears every account and the panel keeps
+// telling visitors not to type a real password. Failures answer with a localized error key and the
+// field it belongs to — never with prose — so the browser renders the visitor's own language.
+const SESSION_COOKIE = 'wsa_session';
+const CSRF_COOKIE = 'wsa_csrf';
+const CSRF_HEADER = 'x-csrf-token';
+
+function readCookie(req, name) {
+  const hit = String(req.headers.cookie || '')
+    .split(';')
+    .map((part) => part.trim())
+    .find((part) => part.startsWith(`${name}=`));
+  return hit ? decodeURIComponent(hit.slice(name.length + 1)) : '';
+}
+
+// Behind Vercel the TLS termination is upstream, so the forwarded proto is what decides whether the
+// cookie may carry Secure.
+function wantsSecure(req) {
+  return req.secure || String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim() === 'https';
+}
+
+function sessionCookieOptions(req) {
+  return { httpOnly: true, sameSite: 'lax', path: '/', secure: wantsSecure(req), maxAge: accounts.SESSION_TTL_MS };
+}
+
+// A best-guess visitor identity for the throttle. On a hosted runtime the forwarded header is the
+// only chain available, and it can be spoofed — this limits casual abuse, not a determined one.
+function throttleKey(req) {
+  return String(req.headers['x-forwarded-for'] || req.ip || req.socket.remoteAddress || 'anon').split(',')[0].trim();
+}
+
+function rejectCsrf(req) {
+  return accounts.checkCsrf(String(req.get(CSRF_HEADER) || ''), readCookie(req, CSRF_COOKIE))
+    ? null
+    : { ok: false, status: 403, error: 'account.errors.csrf' };
+}
+
+function accountReply(res, result) {
+  if (!result.ok) return res.status(result.status || 400).json({ ok: false, error: result.error, field: result.field || null });
+  return result;
+}
+
+app.get('/api/v1/auth/csrf', (req, res) => {
+  const token = accounts.issueCsrf();
+  // Readable on purpose: the double-submit pattern needs the page to echo it back in a header.
+  res.cookie(CSRF_COOKIE, token, { sameSite: 'lax', path: '/', secure: wantsSecure(req), maxAge: accounts.CSRF_TTL_MS });
+  return res.json({ ok: true, token });
+});
+
+async function credentialsRoute(req, res, action) {
+  const guard = rejectCsrf(req);
+  if (guard) return res.status(guard.status).json({ ok: false, error: guard.error, field: null });
+
+  const body = req.body || {};
+  const confirm = typeof body.confirm === 'string' ? body.confirm : null;
+  if (action === 'register' && confirm !== null && confirm !== String(body.password == null ? '' : body.password)) {
+    return res.status(400).json({ ok: false, error: 'account.errors.match', field: 'confirm' });
+  }
+
+  let result;
+  try {
+    result = await accounts[action]({ email: body.email, password: body.password, key: throttleKey(req) });
+  } catch (err) {
+    console.error('[accounts] hash failed:', err && err.message);
+    return res.status(503).json({ ok: false, error: 'account.errors.server', field: null });
+  }
+
+  const replied = accountReply(res, result);
+  if (replied === result) {
+    const token = accounts.attachSession(result.user.email);
+    res.cookie(SESSION_COOKIE, token, sessionCookieOptions(req));
+    return res.json({ ok: true, user: result.user, signedInAt: new Date().toISOString() });
+  }
+  return replied;
+}
+
+app.post('/api/v1/auth/register', (req, res) => credentialsRoute(req, res, 'register'));
+app.post('/api/v1/auth/login', (req, res) => credentialsRoute(req, res, 'login'));
+
+app.post('/api/v1/auth/logout', (req, res) => {
+  const guard = rejectCsrf(req);
+  if (guard) return res.status(guard.status).json({ ok: false, error: guard.error, field: null });
+  accounts.dropSession(readCookie(req, SESSION_COOKIE));
+  res.clearCookie(SESSION_COOKIE, { path: '/' });
+  return res.json({ ok: true, signedOut: true });
+});
+
+app.get('/api/v1/auth/session', (req, res) => {
+  const user = accounts.readSession(readCookie(req, SESSION_COOKIE));
+  return res.json({ ok: true, signedIn: Boolean(user), user: user ? { email: user.email } : null });
 });
 
 app.use((req, res) => {

@@ -636,12 +636,20 @@
     "toRegister": "S'inscrire",
     "toLogin": "Se connecter",
     "close": "Fermer",
-    "notice": "Démonstration : aucun système de comptes n’existe. Ce que vous avez saisi n’est ni envoyé ni enregistré, et aucun compte n’est créé. Le devis et le suivi fonctionnent sans compte.",
-    "disclaimer": "N’utilisez pas votre mot de passe réel. Ce formulaire ne contacte aucun service d’authentification ; une mise en production exige une endpoint serveur avec jeton CSRF et limitation de débit.",
+    "signedTitle": "Compte acheteur connecté",
+    "logout": "Se déconnecter",
+    "noticeSignedIn": "Connecté en tant que {{email}}. Le devis et le suivi restent accessibles sans compte.",
+    "noticeSignedOut": "Déconnecté.",
+    "disclaimer": "N’utilisez pas votre mot de passe réel. Les comptes résident uniquement en mémoire du processus serveur, sans vérification par e-mail ; un redémarrage les efface.",
     "errors": {
       "email": "Saisissez une adresse e-mail valide, p. ex. buyer@studio.example",
       "password": "Au moins 8 caractères",
-      "match": "Les deux mots de passe diffèrent"
+      "match": "Les deux mots de passe diffèrent",
+      "emailTaken": "Cet e-mail a déjà un compte — connectez-vous.",
+      "credentials": "E-mail ou mot de passe incorrect.",
+      "rateLimited": "Trop de tentatives. Réessayez dans quelques minutes.",
+      "csrf": "Jeton de session expiré. Rechargez la page et réessayez.",
+      "server": "Service de comptes indisponible, veuillez réessayer."
     }
   }
 }

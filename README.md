@@ -33,7 +33,7 @@ AI 顾问默认是**本地规则引擎**：不调用外部大模型、不联网�
 ```bash
 npm install
 npm start            # http://localhost:3000  (PORT 可覆盖，端口被占用时自动顺延)
-npm test             # 36 项领域/API 测试（i18n / 报价 / 物流 / AI 顾问 / 大模型参数通道 / 实拍图 / 作品讲解 / 照片入口 / 索引防护 / HTTP）
+npm test             # 39 项领域/API 测试（i18n / 报价 / 物流 / AI 顾问 / 大模型参数通道 / 账号接口 / 实拍图 / 作品讲解 / 照片入口 / 索引防护 / HTTP）
 npm run test:e2e     # 18 条浏览器流程（首次先 npx playwright install chromium）
 npm run test:all     # 上面两层一起跑
 ```
@@ -53,7 +53,7 @@ npm run test:all     # 上面两层一起跑
 | `/:lang/track` | 物流查询服务：时间线、关务合规、箱内温湿度与震动、包装件重，含接口文档与 curl 示例 |
 | `/:lang/order/:no` | 报价明细（手工费 / 装裱 / 货值小计 / 折扣 / 包装 / 加急 / 运费 / 关税 / 合计）+ 交期 + 该单的轨迹摘要 |
 | 顶栏入口 | AI 客服：语言切换右侧常驻按钮，点开后从导航栏下方展开对话；输入一句话 → 同类实拍参考 + 报价 + 物流回答 |
-| 顶栏入口 | 买家账号：登录 / 注册两个按钮共用一个面板（邮箱 + 密码，注册多一个确认密码）。**演示站没有账号系统**，表单不提交到任何后端、不做真实性校验，面板关闭即清空密码字段 |
+| 顶栏入口 | 买家账号：登录 / 注册两个按钮共用一个面板（邮箱 + 密码，注册多一个确认密码）。接 `/api/v1/auth/*`，**账号只存在服务器内存里**、无邮箱验证、重启即清空；面板关闭即清空密码字段，底部始终提醒勿输入真实密码 |
 
 ## AI 客服（会找图的顾问）
 
@@ -122,23 +122,36 @@ curl -X POST http://localhost:3000/api/v1/assistant/chat -H "Content-Type: appli
 
 ---
 
-## 买家账号入口（演示版，不连后端）
+## 买家账号入口（后端接口，内存态）
 
-顶栏「登录 / 注册」只是**界面占位**，用来展示买家账号的交互形态，本身不产生任何账号：
+顶栏「登录 / 注册」接的是 `src/services/accounts.js` + `/api/v1/auth/*`。**账号只存在服务器进程的内存里**：
+没有数据库、没有邮箱验证，进程重启（或 Vercel 冷启动一个新实例）就全部清空。所以面板底部的
+`account.disclaimer` 仍然提醒访客**不要输入真实密码**——这句话不是因为"还没有接口"才留着，而是因为
+这个接口本就不该承载真密码。
 
-* `views/partials/account.ejs` 渲染两个入口按钮和同一个面板，文案全部走 `account.*` 键（6 种语言，键树由 `npm test` 对齐），
-  需要注入脚本的动态文案通过 `data-*` 属性传递，与 `assistant.ejs` 同一套做法。
-* `public/js/account.js` 只做前端校验——邮箱格式、密码至少 8 位、注册时两次输入一致——校验通过后只显示一条说明，
-  **不发请求、不写 Cookie、不写 localStorage**。测试同时从两个方向钉住这件事：`npm test` 断言脚本里没有
-  `fetch` / `XMLHttpRequest` / `sendBeacon`，`npm run test:e2e` 断言整条操作路径上不产生任何 `/api/*` 请求。
-* 面板支持登录 ↔ 注册互切（切换时清掉已有报错），`×` / `Esc` / 点面板外均可关闭，关闭时清空密码与确认密码；
-  关闭后焦点回到触发它的那个按钮。
-* 无障碍：`role="dialog"` + `aria-expanded` / `aria-controls` / `aria-invalid`，错误提示用 `role="alert"`，
-  状态说明用 `role="status"`，390px 视口下面板不溢出。
-
-真要接账号体系，缺的是服务端：带 CSRF 令牌与限流的注册 / 登录接口、密码用 argon2id 或 bcrypt 哈希、
-会话 cookie 加 `HttpOnly` + `Secure` + `SameSite=Lax`，再把 `account.js` 的本地判断换成回显服务端错误。
-面板底部的 `account.disclaimer` 提醒访客不要输入真实密码——在接口存在之前，这句话不能撤。
+* 五个端点：`GET /api/v1/auth/csrf`、`POST /api/v1/auth/register`、`POST /api/v1/auth/login`、
+  `POST /api/v1/auth/logout`、`GET /api/v1/auth/session`。邮箱统一 trim + 转小写后校验格式。
+* **密码用 Node 自带 scrypt 加盐哈希**（`crypto.scrypt`，N=16384/r=8/p=1，每账号 16 字节随机盐，
+  `timingSafeEqual` 比对）。选它而不是 bcrypt/argon2 是因为本项目零构建步骤、运行时依赖只有 express + ejs；
+  正式上线仍应换成 argon2id 或 bcrypt，并接真库——内存哈希表不是可以长期挂着的认证存储。
+  地址不存在时也会走一次同样的派生，避免用耗时区分"无此账号"与"密码错"。
+* **会话**：32 字节随机 token 存服务端 Map，浏览器只拿 cookie `wsa_session`，`HttpOnly` + `SameSite=Lax` +
+  `Path=/`，`Secure` 在 `x-forwarded-proto=https` 时自动加上。7 天过期。响应体永不包含 password / salt / hash。
+* **CSRF**：双提交令牌。`GET /csrf` 同时下发可读 cookie `wsa_csrf` 与 JSON 里的同一个 token，写操作必须把
+  token 放进 `X-CSRF-Token` 头，服务端拿它与 cookie 相等且已登记才放行。跨站表单带不了这对值。
+* **限流**：按 `x-forwarded-for` 第一段（否则 socket 地址）滑窗 5 分钟，失败 8 次即 429；登录成功清零。
+  托管环境上每个函数实例各算各的，这一条挡的是随手滥用，不是定向攻击。
+* **本地化**：服务端只返回错误键（`account.errors.emailTaken` / `credentials` / `rateLimited` / `csrf` /
+  `server` / `email` / `password` / `match`）与出错字段名，文案全部来自 6 份字典的 `account.errors.*`，
+  键树由 `npm test` 对齐。前端 `public/js/account.js` 仍先做即时校验（邮箱格式、≥8 位、两次一致），
+  纯客户端就能拒掉的输入**不发请求**；服务端返回的错误按字段渲染到对应的 `role="alert"` 槽位。
+* 面板支持登录 ↔ 注册互切，登录成功后切到已登录态（隐藏提交按钮、显示退出登录），`×` / `Esc` /
+  点面板外关闭；**密码与确认密码在任何一次回答之后立刻清空**，关闭后焦点回到触发它的按钮。
+* 无障碍：`role="dialog"` + `aria-expanded` / `aria-controls` / `aria-invalid`，错误提示 `role="alert"`，
+  状态说明 `role="status"`，390px 视口下面板不溢出。`.account-panel [hidden] { display: none; }` 是必需的：
+  `.btn` 自带 `display`，会盖掉浏览器对 `hidden` 属性的默认样式。
+* 仍缺的东西（有意为之）：邮箱验证、找回密码、真实持久化、`Content-Security-Policy`。真要上线，
+  需要带数据库 + argon2id 的账号体系替换 `src/services/accounts.js`，接口形状可以原样保留。
 
 ## 物流查询服务
 
@@ -171,10 +184,16 @@ POST /api/v1/orders                  创建定制订单，返回报价明细 + �
 GET  /api/v1/countries?lang=es       目的国、运输 zone、运费与税率口径
 POST /api/v1/assistant/chat          AI 顾问：{"message":"画一张菊花小鸟","lang":"zh-CN"}
 GET  /api/v1/assistant/chat?q=…      同上，便于 curl 试玩
+GET  /api/v1/auth/csrf               取 CSRF 令牌（同时下发可读 cookie）
+POST /api/v1/auth/register           {"email":"…","password":"…","confirm":"…"} → 200 + 会话 cookie
+POST /api/v1/auth/login              {"email":"…","password":"…"} → 200 / 401 / 429
+POST /api/v1/auth/logout             销毁会话并清 cookie
+GET  /api/v1/auth/session            {"signedIn":true,"user":{"email":"…"}}
 ```
 
 错误以可本地化的键返回（如 `logistics.errors.invalidFormat` → 422/400），前端与 API 共用一套文案。
-演示版未开启鉴权与限流；上线需补 HMAC/OAuth2、幂等键，并把合成轨迹替换为承运商 API 与关务系统回传。
+`/api/v1/auth/*` 自带 CSRF 双提交令牌、失败滑窗限流与 HttpOnly 会话 cookie；其余业务端点（询价、下单、
+物流）仍是**无鉴权的演示接口**，上线需补 HMAC/OAuth2、幂等键，并把合成轨迹替换为承运商 API 与关务系统回传。
 
 ## 报价模型（`src/services/pricing.js`）
 
@@ -294,6 +313,7 @@ src/data/shipments.json       演示物流数据（日期按请求时刻相对�
 src/services/pricing.js       报价与交期模型
 src/services/logistics.js     轨迹装配、合成、环境告警
 src/services/orders.js        订单登记（内存，最多 200 条）
+src/services/accounts.js      买家账号（内存）：scrypt 加盐哈希、会话与 CSRF 令牌、登录失败滑窗限流
 src/services/assistant.js     AI 顾问：意图/题材/尺寸/国家识别 → 实拍参考 + 报价 + 物流（chat 纯规则，advise 可选带模型参数）
 src/services/advisor-llm.js   可选的大模型参数通道：OpenAI 兼容调用 + 参数白名单校验（无密钥即整段停用）
 views/                        home / works / custom / track / order / notfound + partials
@@ -304,9 +324,9 @@ public/images/works/          8 张实拍图 + credits.json（署名与许可）
 public/robots.txt             把未授权的实拍图目录挡在搜索索引之外（线上主控）
 public/js/app.js              渐进增强：实时报价预览、编号复制
 public/js/assistant.js        AI 客服交互：发消息、实拍参考图、报价卡、快捷问法、点外关闭
-public/js/account.js          买家账号面板：登录/注册切换、前端校验、关闭清空密码（不联网）
+public/js/account.js          买家账号面板：登录/注册/退出、即时前端校验、回显服务端本地化错误、随时清空密码
 public/js/entry.js            摘要照片跳入讲解后的落点校正（懒加载会顶偏锚点位置）
-test/smoke.test.mjs           node:test 领域/API 测试（36 项）
+test/smoke.test.mjs           node:test 领域/API 测试（39 项）
 test/e2e/*.spec.mjs           Playwright 浏览器流程（18 条：语言/询价/物流/AI/画廊/照片入口/账号）
 test/mcp/*.mjs                Playwright MCP 流程驱动（`npm run test:mcp`，不经 MCP 会话时的兜底）
 test/remote-smoke.mjs         线上冒烟脚本（BASE_URL 可指向任意部署）
@@ -320,7 +340,7 @@ playwright.config.mjs         浏览器测试配置（自动拉起服务、失�
 
 | 层 | 工具 | 覆盖 | 命令 |
 | --- | --- | --- | --- |
-| 领域与 API | `node:test` | i18n 键树、报价模型、物流合成、AI 顾问、大模型参数通道、作品讲解、照片入口、索引防护、账号入口不联网、HTTP 渲染（36 项） | `npm test` |
+| 领域与 API | `node:test` | i18n 键树、报价模型、物流合成、AI 顾问、大模型参数通道、账号接口（哈希 / CSRF / 限流）、作品讲解、照片入口、索引防护、HTTP 渲染（39 项） | `npm test` |
 | 浏览器流程 | Playwright | 语言切换、询价下单、物流查询、AI 对话、作品图加载与讲解可见、摘要照片点击进入讲解、买家账号面板（18 条） | `npm run test:e2e` |
 | 线上冒烟 | 原生 `fetch` | 6 语言页面、静态资源、AI 接口、`/robots.txt` 索引规则是否真的在线上生效（每 6 小时 + 手动） | `BASE_URL=… npm run test:prod` |
 
@@ -334,7 +354,7 @@ playwright.config.mjs         浏览器测试配置（自动拉起服务、失�
 * `/zh-CN/custom` 填 60×90 并提交 → `/order/WSA-…`：断言合计、国际运费、作品编号，再点进物流页；
 * `/en/track?no=WSA-2026-8842`：断言 8 个节点、HS 编码、温湿度曲线；`WSA-2026-1007` 断言清关保留；
 * 顶栏 AI 客服：中文/日文提问 → 断言返回实拍图 `/images/works/*.jpg` 与报价卡，点外关闭、再打开；
-* 顶栏买家账号：登录 / 注册 → 断言空提交的本地化校验文案、成功后密码字段被清空、`Esc` 与点外部关闭，并记录整条路径没有任何 `/api/*` 请求；
+* 顶栏买家账号：登录 / 注册 → 断言空提交与不匹配只在本地被拒（**不产生任何请求**）、注册成功后面板切到已登录态并显示服务端回来的 `Signed in as …`、失败时渲染服务端返回的本地化错误键、任何一次回答之后密码字段即被清空、`Esc` 与点外部关闭，并核对这一路打到的正是 `/api/v1/auth/{csrf,register,login,logout,session}`；
 * `/ko/works`：滚动过整页后 8 张图全部 `naturalWidth > 0`、无占位角标（卡片带讲解后更高，靠下的图首屏仍是懒加载）；
   `/en/works` 8 张卡各显示三段讲解，首页摘要卡不就地展开；从首页点摘要照片 → 落到 `/zh-CN/works#peacock-detail`
   且讲解区块在视口内、不被顶栏遮住（`/fr` 另测一条：目标上方有懒加载图片时落点仍被校正到位）；

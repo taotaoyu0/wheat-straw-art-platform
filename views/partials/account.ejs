@@ -10,7 +10,16 @@
      data-error-email="<%= t('account.errors.email') %>"
      data-error-password="<%= t('account.errors.password') %>"
      data-error-match="<%= t('account.errors.match') %>"
-     data-notice="<%= t('account.notice') %>">
+     data-error-email-taken="<%= t('account.errors.emailTaken') %>"
+     data-error-credentials="<%= t('account.errors.credentials') %>"
+     data-error-rate-limited="<%= t('account.errors.rateLimited') %>"
+     data-error-csrf="<%= t('account.errors.csrf') %>"
+     data-error-server="<%= t('account.errors.server') %>"
+     data-endpoint="/api/v1/auth"
+     data-signed-title="<%= t('account.signedTitle') %>"
+     data-logout="<%= t('account.logout') %>"
+     data-notice-signed-in="<%= t('account.noticeSignedIn') %>"
+     data-notice-signed-out="<%= t('account.noticeSignedOut') %>">
   <button class="account-btn" type="button" data-account-mode="login" aria-expanded="false" aria-controls="account-panel"><%= t('account.login') %></button>
   <button class="account-btn is-primary" type="button" data-account-mode="register" aria-expanded="false" aria-controls="account-panel"><%= t('account.register') %></button>
 

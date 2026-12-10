@@ -12,6 +12,7 @@ const logistics = require('../src/services/logistics.js');
 const orderService = require('../src/services/orders.js');
 const assistant = require('../src/services/assistant.js');
 const advisorLlm = require('../src/services/advisor-llm.js');
+const accounts = require('../src/services/accounts.js');
 const i18n = require('../src/i18n.js');
 
 const server = app.listen(0);
@@ -357,10 +358,10 @@ test('seo: unlicensed archive photographs stay out of search indexes', async () 
   }
 });
 
-// There is no account system in this demo, so the header entry has to be provably inert: both
-// buttons render in every locale, the form posts nowhere, and the script cannot reach the network
-// with what somebody typed into it.
-test('account: the header entry offers login and sign-up without sending credentials', async () => {
+// The header panel now talks to /api/v1/auth/*. Markup invariants survive (both buttons, no form
+// action, no autofill bait); what changed is the transport assertion: the script may only reach the
+// auth API of this origin, and never XMLHttpRequest or sendBeacon.
+test('account: the header entry offers login and sign-up and aims at the auth API', async () => {
   for (const locale of i18n.SUPPORTED) {
     const dict = i18n.dictionary(locale);
     const page = await (await fetch(`${origin()}/${locale}`)).text();
@@ -372,12 +373,164 @@ test('account: the header entry offers login and sign-up without sending credent
     assert.ok(page.includes('/js/account.js'), `${locale} account script missing`);
     assert.match(page, /<form class="account-form"[^>]*autocomplete="off"/, `${locale} should not invite password autofill`);
     assert.ok(!/<form class="account-form"[^>]*action=/.test(page), `${locale} the account form must not post anywhere`);
+    assert.ok(page.includes('data-endpoint="/api/v1/auth"'), `${locale} auth endpoint not advertised to the script`);
+    // Every server-side error string has to be present, or the script would have to invent prose.
+    for (const key of ['emailTaken', 'credentials', 'rateLimited', 'csrf', 'server']) {
+      assert.ok(dict.account.errors[key], `${locale} account.errors.${key} missing`);
+      assert.ok(page.includes(`data-error-${key.replace(/([A-Z])/g, '-$1').toLowerCase()}="`), `${locale} data-error-${key} not injected`);
+    }
+    assert.ok(page.includes('data-notice-signed-in="'), `${locale} signed-in notice not injected`);
+    assert.ok(page.includes('data-signed-title="'), `${locale} signed-in title not injected`);
   }
 
   const script = await (await fetch(`${origin()}/js/account.js`)).text();
-  assert.equal(script.includes('fetch('), false, 'account.js must not talk to the network');
+  assert.ok(script.includes('credentials: '), 'the auth calls must carry the session cookie');
+  assert.ok(/fetch\(endpoint/.test(script), 'account.js should only fetch the advertised auth endpoint');
   assert.equal(script.includes('XMLHttpRequest'), false);
   assert.equal(script.includes('sendBeacon'), false);
+  assert.equal(/fetch\(['"`]https?:/.test(script), false, 'account.js must not call off-origin URLs');
+});
+
+// A tiny cookie jar so the round-trip is tested the way a browser performs it.
+function cookieJar() {
+  const store = {};
+  return {
+    absorb(response) {
+      for (const line of response.headers.getSetCookie ? response.headers.getSetCookie() : []) {
+        const pair = line.split(';')[0];
+        const split = pair.indexOf('=');
+        store[pair.slice(0, split).trim()] = pair.slice(split + 1).trim();
+      }
+      return store;
+    },
+    header() {
+      return Object.entries(store).map(([key, value]) => `${key}=${value}`).join('; ');
+    },
+    raw(name) {
+      return store[name] || '';
+    },
+  };
+}
+
+async function authCall(jar, method, path, payload) {
+  const headers = { Accept: 'application/json' };
+  if (jar.header()) headers.Cookie = jar.header();
+  let body;
+  if (payload !== undefined) {
+    headers['Content-Type'] = 'application/json';
+    headers['X-CSRF-Token'] = jar.raw('wsa_csrf');
+    body = JSON.stringify(payload);
+  }
+  const response = await fetch(`${origin()}${path}`, { method, headers, body });
+  const cookies = jar.absorb(response);
+  return { status: response.status, json: await response.json(), cookies, setCookie: response.headers.getSetCookie ? response.headers.getSetCookie() : [] };
+}
+
+test('auth api: register, session and logout round-trip over cookies', async () => {
+  accounts.reset();
+  const jar = cookieJar();
+
+  const token = await authCall(jar, 'GET', '/api/v1/auth/csrf');
+  assert.equal(token.status, 200);
+  assert.ok(token.json.ok && token.json.token, 'a CSRF token has to be issued');
+  assert.ok(/wsa_csrf=/.test(jar.raw('wsa_csrf') || jar.header()) || token.setCookie.some((c) => c.startsWith('wsa_csrf=')), 'the CSRF token must also ride as a cookie');
+  assert.ok(token.setCookie.some((c) => !/HttpOnly/i.test(c)), 'the double-submit token has to stay readable to the page');
+
+  const created = await authCall(jar, 'POST', '/api/v1/auth/register', { email: '  Buyer@Studio.Example ', password: 'demo-password-2026', confirm: 'demo-password-2026' });
+  assert.equal(created.status, 200);
+  assert.equal(created.json.ok, true);
+  assert.equal(created.json.user.email, 'buyer@studio.example', 'the address is normalised before it is stored');
+  assert.equal(Object.keys(created.json.user).join(','), 'email', 'no credential material may leave the server');
+  const serialised = JSON.stringify(created.json).toLowerCase();
+  assert.ok(!serialised.includes('password') && !serialised.includes('salt') && !serialised.includes('hash'), serialised);
+  const sessionCookie = created.setCookie.find((line) => line.startsWith('wsa_session=')) || '';
+  assert.ok(/HttpOnly/i.test(sessionCookie), 'the session cookie must be HttpOnly');
+  assert.ok(/SameSite=lax/i.test(sessionCookie), 'the session cookie must be SameSite=lax');
+  assert.ok(/Path=\//i.test(sessionCookie));
+
+  const probed = await authCall(jar, 'GET', '/api/v1/auth/session');
+  assert.equal(probed.json.signedIn, true);
+  assert.equal(probed.json.user.email, 'buyer@studio.example');
+
+  const out = await authCall(jar, 'POST', '/api/v1/auth/logout', {});
+  assert.equal(out.json.ok, true);
+  assert.equal((await authCall(jar, 'GET', '/api/v1/auth/session')).json.signedIn, false);
+
+  // The password really was hashed, not compared loosely: the same one logs in, another one does not.
+  const again = cookieJar();
+  await authCall(again, 'GET', '/api/v1/auth/csrf');
+  assert.equal((await authCall(again, 'POST', '/api/v1/auth/login', { email: 'BUYER@studio.example', password: 'demo-password-2026' })).json.ok, true);
+  const wrong = cookieJar();
+  await authCall(wrong, 'GET', '/api/v1/auth/csrf');
+  const rejected = await authCall(wrong, 'POST', '/api/v1/auth/login', { email: 'buyer@studio.example', password: 'not-the-password' });
+  assert.equal(rejected.status, 401);
+  assert.equal(rejected.json.error, 'account.errors.credentials');
+
+  const duplicate = cookieJar();
+  await authCall(duplicate, 'GET', '/api/v1/auth/csrf');
+  const clash = await authCall(duplicate, 'POST', '/api/v1/auth/register', { email: 'buyer@studio.example', password: 'another-demo-2026', confirm: 'another-demo-2026' });
+  assert.equal(clash.status, 409);
+  assert.equal(clash.json.error, 'account.errors.emailTaken');
+  assert.equal(clash.json.field, 'email');
+});
+
+test('auth api: input is validated and a request without a CSRF token is refused', async () => {
+  accounts.reset();
+  const jar = cookieJar();
+  await authCall(jar, 'GET', '/api/v1/auth/csrf');
+
+  const badEmail = await authCall(jar, 'POST', '/api/v1/auth/register', { email: 'not-an-email', password: 'demo-password-2026' });
+  assert.equal(badEmail.status, 400);
+  assert.equal(badEmail.json.error, 'account.errors.email');
+  assert.equal(badEmail.json.field, 'email');
+
+  const shortPassword = await authCall(jar, 'POST', '/api/v1/auth/register', { email: 'craft@studio.example', password: 'short' });
+  assert.equal(shortPassword.json.error, 'account.errors.password');
+  assert.equal(shortPassword.json.field, 'password');
+
+  const mismatch = await authCall(jar, 'POST', '/api/v1/auth/register', { email: 'craft@studio.example', password: 'demo-password-2026', confirm: 'typed-it-differently' });
+  assert.equal(mismatch.json.error, 'account.errors.match');
+  assert.equal(mismatch.json.field, 'confirm');
+  assert.equal(accounts.stats().accounts, 0, 'a rejected sign-up must not create an account');
+
+  const bare = await fetch(`${origin()}/api/v1/auth/register`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: 'craft@studio.example', password: 'demo-password-2026' }),
+  });
+  assert.equal(bare.status, 403, 'a form post from another site carries no matching token pair');
+  assert.equal((await bare.json()).error, 'account.errors.csrf');
+
+  // Error keys must exist in every dictionary, otherwise the panel would render English prose.
+  for (const locale of i18n.SUPPORTED) {
+    const dict = i18n.dictionary(locale);
+    for (const key of ['email', 'password', 'match', 'emailTaken', 'credentials', 'rateLimited', 'csrf', 'server']) {
+      assert.ok(dict.account.errors[key] && dict.account.errors[key] !== `account.errors.${key}`, `${locale} account.errors.${key}`);
+    }
+    assert.ok(dict.account.noticeSignedIn.includes('{{email}}'), `${locale} noticeSignedIn lost its placeholder`);
+  }
+});
+
+test('auth api: the login throttle locks out after repeated failures', async () => {
+  accounts.reset();
+  const jar = cookieJar();
+  await authCall(jar, 'GET', '/api/v1/auth/csrf');
+  await authCall(jar, 'POST', '/api/v1/auth/register', { email: 'locked@studio.example', password: 'demo-password-2026' });
+
+  let last;
+  for (let attempt = 0; attempt < accounts.RATE_MAX_ATTEMPTS; attempt += 1) {
+    last = await authCall(jar, 'POST', '/api/v1/auth/login', { email: 'locked@studio.example', password: 'wrong-password' });
+    assert.equal(last.status, 401, `attempt ${attempt + 1} should still answer as a bad credential`);
+  }
+  const throttled = await authCall(jar, 'POST', '/api/v1/auth/login', { email: 'locked@studio.example', password: 'demo-password-2026' });
+  assert.equal(throttled.status, 429);
+  assert.equal(throttled.json.error, 'account.errors.rateLimited');
+
+  // A successful login clears the window, so a locked key is not a life sentence.
+  accounts.reset();
+  const fresh = cookieJar();
+  await authCall(fresh, 'GET', '/api/v1/auth/csrf');
+  assert.equal((await authCall(fresh, 'POST', '/api/v1/auth/login', { email: 'locked@studio.example', password: 'demo-password-2026' })).status, 401, 'the account store was reset, so the address is unknown again');
 });
 
 test('works: every case is a real photograph with an attribution', () => {

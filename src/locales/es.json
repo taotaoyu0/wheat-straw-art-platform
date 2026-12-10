@@ -636,12 +636,20 @@
     "toRegister": "Registrarse",
     "toLogin": "Iniciar sesión",
     "close": "Cerrar",
-    "notice": "Esto es una demostración: no hay sistema de cuentas, así que nada de lo escrito se envía, se guarda o crea una cuenta. El presupuesto y el seguimiento funcionan sin cuenta.",
-    "disclaimer": "No escribas tu contraseña real. Este formulario no contacta ningún servicio de autenticación; una versión definitiva necesita un endpoint con token CSRF y limitación de peticiones.",
+    "signedTitle": "Cuenta de comprador conectada",
+    "logout": "Cerrar sesión",
+    "noticeSignedIn": "Conectado como {{email}}. El presupuesto y el seguimiento siguen funcionando sin cuenta.",
+    "noticeSignedOut": "Sesión cerrada.",
+    "disclaimer": "No escribas tu contraseña real. Las cuentas viven solo en la memoria del proceso del servidor, sin verificación por correo; un reinicio las borra.",
     "errors": {
       "email": "Escribe un correo válido, p. ej. buyer@studio.example",
       "password": "Usa al menos 8 caracteres",
-      "match": "Las dos contraseñas no coinciden"
+      "match": "Las dos contraseñas no coinciden",
+      "emailTaken": "Ese correo ya tiene una cuenta — inicia sesión.",
+      "credentials": "Correo o contraseña incorrectos.",
+      "rateLimited": "Demasiados intentos. Vuelve a probar en unos minutos.",
+      "csrf": "El token de sesión caducó. Recarga la página e inténtalo otra vez.",
+      "server": "El servicio de cuentas no está disponible ahora, reintenta."
     }
   }
 }

@@ -636,12 +636,20 @@
     "toRegister": "Sign up",
     "toLogin": "Log in",
     "close": "Close",
-    "notice": "This is a demo: there is no account system, so nothing you typed was sent, stored or turned into an account. Quoting and shipment tracking work without one.",
-    "disclaimer": "Please do not enter a real password. This form connects to no authentication service and performs no verification; a real rollout needs a server endpoint with a CSRF token and rate limiting.",
+    "signedTitle": "Buyer account signed in",
+    "logout": "Sign out",
+    "noticeSignedIn": "Signed in as {{email}}. Quoting and shipment tracking still work without an account.",
+    "noticeSignedOut": "Signed out.",
+    "disclaimer": "Please do not enter a real password. Accounts live only in this server process's memory, there is no email verification, and a restart clears them.",
     "errors": {
       "email": "Enter a valid email, e.g. buyer@studio.example",
       "password": "Use at least 8 characters",
-      "match": "The two passwords do not match"
+      "match": "The two passwords do not match",
+      "emailTaken": "That email already has an account — log in instead.",
+      "credentials": "Email or password is not right.",
+      "rateLimited": "Too many attempts. Please try again in a few minutes.",
+      "csrf": "Your session token expired. Reload the page and try again.",
+      "server": "The account service is unavailable right now, please retry."
     }
   }
 }
