@@ -33,7 +33,7 @@ AI 顾问默认是**本地规则引擎**：不调用外部大模型、不联网�
 ```bash
 npm install
 npm start            # http://localhost:3000  (PORT 可覆盖，端口被占用时自动顺延)
-npm test             # 41 项领域/API 测试（i18n / 报价 / 物流 / AI 顾问 / 大模型参数通道 / 账号接口 / 业务端点限流 / 实拍图 / 作品讲解 / 照片入口 / 索引防护 / HTTP）
+npm test             # 42 项领域/API 测试（i18n / 报价 / 物流 / AI 顾问 / 大模型参数通道 / 账号接口 / 业务端点限流 / 错误键 / 实拍图 / 作品讲解 / 照片入口 / 索引防护 / HTTP）
 npm run test:e2e     # 18 条浏览器流程（首次先 npx playwright install chromium）
 npm run test:all     # 上面两层一起跑
 ```
@@ -193,6 +193,8 @@ GET  /api/v1/auth/session            {"signedIn":true,"user":{"email":"…"}}
 ```
 
 错误以可本地化的键返回（如 `logistics.errors.invalidFormat` → 422/400），前端与 API 共用一套文案。
+连兜底的 500 也一样返回键（`common.serverError`），不往外抛未经翻译的字面量——注意它会把管道里的错误
+一律压成 500，body 超限这类本该是 413 的情况也走这里。
 
 **业务端点限流（`src/services/throttle.js`）**：`/api/v1/quote`、`/api/v1/orders`、`/api/v1/track`、
 `/api/v1/assistant/chat` 各自一个滑窗（5 分钟 / 20 次被拒），按 `x-forwarded-for` 第一段（否则 socket
@@ -339,7 +341,7 @@ public/js/app.js              渐进增强：实时报价预览、编号复制
 public/js/assistant.js        AI 客服交互：发消息、实拍参考图、报价卡、快捷问法、点外关闭
 public/js/account.js          买家账号面板：登录/注册/退出、即时前端校验、回显服务端本地化错误、随时清空密码
 public/js/entry.js            摘要照片跳入讲解后的落点校正（懒加载会顶偏锚点位置）
-test/smoke.test.mjs           node:test 领域/API 测试（41 项）
+test/smoke.test.mjs           node:test 领域/API 测试（42 项）
 test/e2e/*.spec.mjs           Playwright 浏览器流程（18 条：语言/询价/物流/AI/画廊/照片入口/账号）
 test/mcp/*.mjs                Playwright MCP 流程驱动（`npm run test:mcp`，不经 MCP 会话时的兜底）
 test/remote-smoke.mjs         线上冒烟脚本（BASE_URL 可指向任意部署）
@@ -353,7 +355,7 @@ playwright.config.mjs         浏览器测试配置（自动拉起服务、失�
 
 | 层 | 工具 | 覆盖 | 命令 |
 | --- | --- | --- | --- |
-| 领域与 API | `node:test` | i18n 键树、报价模型、物流合成、AI 顾问、大模型参数通道、账号接口（哈希 / CSRF / 限流）、业务端点限流（429 / 成功清零 / 分组独立）、作品讲解、照片入口、索引防护、HTTP 渲染（41 项） | `npm test` |
+| 领域与 API | `node:test` | i18n 键树、报价模型、物流合成、AI 顾问、大模型参数通道、账号接口（哈希 / CSRF / 限流）、业务端点限流（429 / 成功清零 / 分组独立）、错误键（含 500 兜底）、作品讲解、照片入口、索引防护、HTTP 渲染（42 项） | `npm test` |
 | 浏览器流程 | Playwright | 语言切换、询价下单、物流查询、AI 对话、作品图加载与讲解可见、摘要照片点击进入讲解、买家账号面板（18 条） | `npm run test:e2e` |
 | 线上冒烟 | 原生 `fetch` | 6 语言页面、静态资源、AI 接口、`/robots.txt` 索引规则是否真的在线上生效（每 6 小时 + 手动） | `BASE_URL=… npm run test:prod` |
 

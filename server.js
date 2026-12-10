@@ -421,7 +421,7 @@ app.use((req, res) => {
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
   console.error('[platform] request failed:', err);
-  return res.status(500).json({ ok: false, error: 'server_error', message: err.message });
+  return res.status(500).json({ ok: false, error: 'common.serverError', message: err.message });
 });
 
 function start(port, attemptsLeft = 8) {
