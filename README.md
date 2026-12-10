@@ -358,6 +358,12 @@ test/mcp/*.mjs                Playwright MCP 流程驱动（`npm run test:mcp`�
 test/remote-smoke.mjs         线上冒烟脚本（BASE_URL 可指向任意部署）
 playwright.config.mjs         浏览器测试配置（自动拉起服务、失败留 trace）
 docs/integration/             第三方前端（Next.js + TanStack Query）的接入参考实现与踩坑清单
+lib/                          同一套客户端的另一份拷贝（api / types / track / TrackPanel，相对导入，自成一目录）
+```
+
+> `lib/` 与 `docs/integration/nextjs/` 是**同一份代码的两个拷贝**：本仓库没有 TypeScript 工具链，两者都从未
+> 被编译，也不被任何运行时 import，改动其中一份不会同步另一份。真要接前端，请把其中一份整体搬进那个项目
+> 并在那里跑 `tsc`，而不是让两边各自漂移。
 .github/workflows/            CI（push/PR）与线上定时冒烟
 ```
 

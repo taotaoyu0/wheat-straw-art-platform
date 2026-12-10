@@ -8,17 +8,20 @@
 // README.md next to this file for which keys to copy.
 
 import { useState } from 'react';
-import { useQueryClient } from '@tanstack/react-query';
 import { describeFailure } from './api';
 import { TRACKING_RE, useTrackInfo } from './queries';
+import type { Locale } from './types';
 
 interface Props {
   /** the app's translator for these keys: next-intl's useTranslations, or a plain lookup */
   t: (key: string) => string;
-  lang: 'zh-CN' | 'en' | 'fr' | 'es' | 'ja' | 'ko';
+  lang: Locale;
 }
 
-const money = new Intl.NumberFormat('zh-CN', { style: 'currency', currency: 'CNY', maximumFractionDigits: 0 });
+// Built per render from the active lang: a module-level formatter pinned to one locale would show a
+// Korean visitor Chinese currency grouping.
+const money = (lang: Locale) =>
+  new Intl.NumberFormat(lang, { style: 'currency', currency: 'CNY', maximumFractionDigits: 0 });
 
 export function TrackPanel({ t, lang }: Props) {
   const [input, setInput] = useState('');
@@ -26,6 +29,7 @@ export function TrackPanel({ t, lang }: Props) {
   const { data, isPending, error } = useTrackInfo(tracked || undefined, lang);
 
   const shipment = data?.shipment;
+  const formatMoney = money(lang);
   const format = (value: string | null) =>
     value ? new Date(value).toLocaleString(lang, { dateStyle: 'medium', timeStyle: 'short' }) : '—';
 
@@ -42,7 +46,7 @@ export function TrackPanel({ t, lang }: Props) {
           value={input}
           onChange={(event) => setInput(event.target.value)}
           placeholder={t('logistics.formPlaceholder')}
-          pattern="WSA-\\d{4}-\\d{4}"
+          pattern="WSA-\d{4}-\d{4}"
           aria-label={t('logistics.formLabel')}
         />
         <button type="submit" disabled={!TRACKING_RE.test(input.trim())}>
@@ -83,7 +87,7 @@ export function TrackPanel({ t, lang }: Props) {
 
           <h4>{t('logistics.sections.customs')}</h4>
           <p>
-            HS {shipment.customs.hsCode} · {money.format(shipment.customs.declaredCny)} ·{' '}
+            HS {shipment.customs.hsCode} · {formatMoney.format(shipment.customs.declaredCny)} ·{' '}
             {shipment.customs.fumigation}
           </p>
 
